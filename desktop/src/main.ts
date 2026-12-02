@@ -1500,8 +1500,7 @@ function ensureRuntimePyvenvCfg(envDir: string, binDir: string): void {
 }
 
 function getSupervisorEnvironment(
-  managedEnvironment: ManagedEnvironment,
-  folderPath: string
+  managedEnvironment: ManagedEnvironment
 ): NodeJS.ProcessEnv {
   const environment: NodeJS.ProcessEnv = {
     ...process.env,
@@ -1509,7 +1508,6 @@ function getSupervisorEnvironment(
     PYTHONNOUSERSITE: '1'
   };
   clearInheritedPythonEnvironment(environment);
-  exportPythonEnvironmentRoot(environment, folderPath);
 
   const jupyterStateRoot = path.join(app.getPath('userData'), 'jupyter');
   const jupyterDataDir = path.join(jupyterStateRoot, 'data');
@@ -1525,45 +1523,6 @@ function getSupervisorEnvironment(
   delete environment.JUPYTER_PATH;
 
   return environment;
-}
-
-function exportPythonEnvironmentRoot(
-  environment: NodeJS.ProcessEnv,
-  folderPath: string
-): void {
-  // Point ty at the environment of the Python 3 kernel, which the server
-  // finds in the same order (xtralab/kernelspecs.py). VIRTUAL_ENV or
-  // CONDA_PREFIX beats ty's own `.venv` discovery, and VIRTUAL_ENV without a
-  // pyvenv.cfg breaks ty.
-  const environmentRoots = ['.venv', 'venv', 'env', '.conda'].map(name =>
-    path.join(folderPath, name)
-  );
-  const pixiEnvironmentsDir = path.join(folderPath, '.pixi', 'envs');
-  try {
-    for (const name of readdirSync(pixiEnvironmentsDir).sort()) {
-      environmentRoots.push(path.join(pixiEnvironmentsDir, name));
-    }
-  } catch {
-    // Projects without pixi environments are expected.
-  }
-
-  for (const environmentRoot of environmentRoots) {
-    if (
-      !existsSync(
-        path.join(environmentRoot, 'share', 'jupyter', 'kernels', 'python3')
-      )
-    ) {
-      continue;
-    }
-    if (existsSync(path.join(environmentRoot, 'pyvenv.cfg'))) {
-      environment.VIRTUAL_ENV = environmentRoot;
-      return;
-    }
-    if (existsSync(path.join(environmentRoot, 'conda-meta'))) {
-      environment.CONDA_PREFIX = environmentRoot;
-      return;
-    }
-  }
 }
 
 function startSupervisor(
@@ -1591,7 +1550,7 @@ function startSupervisor(
 
   const child = spawn(command, args, {
     cwd: folderPath,
-    env: getSupervisorEnvironment(managedEnvironment, folderPath),
+    env: getSupervisorEnvironment(managedEnvironment),
     stdio: ['pipe', 'pipe', 'pipe']
   });
 

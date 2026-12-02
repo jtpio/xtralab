@@ -76,6 +76,8 @@ class ProjectKernelSpecManager(KernelSpecManager):
             env = {"PATH": os.pathsep.join([bin_dir, "${PATH}"])}
             if os.path.isfile(os.path.join(root, "pyvenv.cfg")):
                 env["VIRTUAL_ENV"] = root
+            elif os.path.isdir(os.path.join(root, "conda-meta")):
+                env["CONDA_PREFIX"] = root
             spec.env = {**env, **spec.env}
             label = os.path.relpath(root, self.root_dir).replace(os.sep, "/")
             spec.display_name += f" [{label}]"
