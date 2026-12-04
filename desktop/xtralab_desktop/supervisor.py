@@ -17,6 +17,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import IO, Any
 
+from xtralab.kernelspecs import ProjectKernelSpecManager
+
 
 @dataclass(frozen=True)
 class ServerInfo:
@@ -135,6 +137,21 @@ def terminate_process_tree(
         pass
 
 
+def kernel_environment(cwd: str | os.PathLike[str] | None) -> dict[str, str]:
+    """
+    The variables that name the environment of the Python 3 kernel of a folder.
+
+    The ty language server reads them: VIRTUAL_ENV or CONDA_PREFIX beats its
+    own `.venv` discovery.
+    """
+    manager = ProjectKernelSpecManager(root_dir=os.fspath(cwd or os.getcwd()))
+    try:
+        env = manager.get_kernel_spec("python3").env
+    except (KeyError, OSError, ValueError):
+        return {}
+    return {key: env[key] for key in ("VIRTUAL_ENV", "CONDA_PREFIX") if key in env}
+
+
 class JupyterLabSupervisor:
     """Own the lifecycle of a local JupyterLab child process."""
 
@@ -203,6 +220,7 @@ class JupyterLabSupervisor:
         # connects to this server's port instead of runtime-file discovery.
         child_env = dict(os.environ if self.env is None else self.env)
         child_env["JUPYTER_SERVER_MCP_URL"] = self.mcp_url
+        child_env.update(kernel_environment(self.cwd))
 
         try:
             self.process = subprocess.Popen(

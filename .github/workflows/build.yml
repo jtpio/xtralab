@@ -38,6 +38,12 @@ jobs:
           set -eux
           python -m pip install ./python/xtralab ./python/xtralite
 
+      - name: Test the Python package
+        run: |
+          set -eux
+          python -m pip install pytest
+          python -m pytest python/xtralab/tests
+
       - name: Validate metapackage
         run: |
           set -eux
