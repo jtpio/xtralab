@@ -995,15 +995,15 @@ wheels = [
 
 [[package]]
 name = "jupyter-builder"
-version = "1.3.0"
+version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jupyter-core" },
     { name = "traitlets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/96/a4/9c21aace0287bcc19000e7b73088bfeb60a4536daeef49f51902344c25a5/jupyter_builder-1.3.0.tar.gz", hash = "sha256:dc0a3cdc27be674f29de2b4aecfdd55190fffa65199846bbdf4ceaf31a56b7d1", size = 1032676, upload-time = "2026-11-11T17:48:29.844Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/a1/533866cded44e88dfaf222e6200f4a07de1c0f36145bcb759024227fd14c/jupyter_builder-1.3.1.tar.gz", hash = "sha256:88379a0cf27caa674e360ac2478ff19c6238535f0fe8c66187da419e5de41c82", size = 1034041, upload-time = "2026-11-27T05:45:01.362Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9f/b0/d5e9a3634400461388590e672ff0df07b856150ce9231d1446e0adfe42b6/jupyter_builder-1.3.0-py3-none-any.whl", hash = "sha256:87148399852377bea07ca77660e497b387c365558d187673eeacd583cfd6cf95", size = 950335, upload-time = "2026-11-11T17:48:25.603Z" },
+    { url = "https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl", hash = "sha256:710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3", size = 950931, upload-time = "2026-11-27T05:44:57.797Z" },
 ]
 
 [[package]]
@@ -1177,7 +1177,7 @@ wheels = [
 
 [[package]]
 name = "jupyterlab"
-version = "4.7.0b2"
+version = "4.7.0rc0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "async-lru" },
@@ -1194,9 +1194,9 @@ dependencies = [
     { name = "tornado" },
     { name = "traitlets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/25/e8c60761c1f6a94b383ee1b248195610b4de0f814535475f07d843211c14/jupyterlab-4.7.0b2.tar.gz", hash = "sha256:ca573a761174cd2b54c1c4770e8caba075b565c1a08d5cdcd910a709aef1c084", size = 29231831, upload-time = "2026-11-16T17:14:40.433Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/0e/76d4c54da2508d5301cce8fa9397ff174e07111098fc407091d297e7a92f/jupyterlab-4.7.0rc0.tar.gz", hash = "sha256:149d5b5a026bae10565aaebca4c493a0d1016638781d5ce8aa88dab9c18e5584", size = 29319045, upload-time = "2026-12-03T19:02:31.633Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/c8/62b8088174ab09224d92d8166357653e6b0485fa58694d84968d4f25c7c2/jupyterlab-4.7.0b2-py3-none-any.whl", hash = "sha256:f3fe69051200518484e16079f7dc8821ef9311a842b81a769e837338ca6ea5a5", size = 17447527, upload-time = "2026-11-16T17:14:28.383Z" },
+    { url = "https://files.pythonhosted.org/packages/50/8c/39016fcbee49109c860753173f8a352fba9a7b66a82bad227e1026e77e88/jupyterlab-4.7.0rc0-py3-none-any.whl", hash = "sha256:35e3a99cb6ac16a6a7880937c10bf58fbd93dc4c980db8ea34bc535e51b614c5", size = 17313302, upload-time = "2026-12-03T19:02:26.237Z" },
 ]
 
 [[package]]
@@ -2911,7 +2911,7 @@ dependencies = [
 requires-dist = [
     { name = "ajlab", specifier = ">=0.1.11" },
     { name = "jupyter-server-mcp", specifier = ">=0.4.1" },
-    { name = "jupyterlab", specifier = ">=4.7.0b2" },
+    { name = "jupyterlab", specifier = ">=4.7.0rc0" },
     { name = "jupyterlab-commands-toolkit", specifier = ">=0.3.0" },
     { name = "jupyterlab-cursor-dark", specifier = ">=1.0.2" },
     { name = "jupyterlab-cursor-light", specifier = ">=1.0.2" },
