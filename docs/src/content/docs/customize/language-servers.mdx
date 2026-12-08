@@ -23,6 +23,25 @@ gives completions, diagnostics, and code navigation in editors and notebooks.
 | Desktop app             | The [project environment](../../desktop/#project-environments) that the Python 3 kernel uses. Without a project environment, the bundled runtime.                                                         |
 | pip, conda, Pixi, or uv | The environment that was active when the server started. Otherwise, a `.venv` folder at the root of the server folder. See the [ty documentation](https://docs.astral.sh/ty/modules/#python-environment). |
 
+## Configure ty
+
+`ty` reads its configuration from the server folder: the `[tool.ty]` table of
+`pyproject.toml`, or a `ty.toml` file. For example, to show names that are not
+defined as warnings:
+
+```toml
+[tool.ty.rules]
+unresolved-reference = "warn"
+```
+
+Restart JupyterLab to apply a change. See the
+[ty configuration reference](https://docs.astral.sh/ty/reference/configuration/)
+for the options.
+
+JupyterLab does not send the
+[editor settings](https://docs.astral.sh/ty/reference/editor-settings/) of
+`ty` to the server. Thus, you cannot change them.
+
 ## Install the TypeScript server
 
 <Steps>
