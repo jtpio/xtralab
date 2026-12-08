@@ -42,6 +42,15 @@ JupyterLab does not send the
 [editor settings](https://docs.astral.sh/ty/reference/editor-settings/) of
 `ty` to the server. Thus, you cannot change them.
 
+## Notebooks
+
+In a notebook, the language server starts after the kernel starts. xtralab
+[starts no kernel](../../features/defaults/#editor-and-notebook-defaults) when
+you open a notebook, so select a kernel first.
+
+IPython magics and shell commands, such as `%timeit` and `!ls`, show no error:
+xtralab hides the `get_ipython` diagnostic of `ty`.
+
 ## Install the TypeScript server
 
 <Steps>

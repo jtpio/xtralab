@@ -236,6 +236,23 @@ Step 2 (xtralab only — vim is disabled by default): re-enable it
 }
 ```
 
+### Hide a language server diagnostic
+
+**Surface:** default setting overrides
+
+xtralab hides the `get_ipython` error that `ty` reports for IPython magics in notebooks. A file with this key replaces the list, so keep that pattern when you add another:
+
+```json
+{
+  "@jupyter-lsp/jupyterlab-lsp:diagnostics": {
+    "ignoreMessagesPatterns": [
+      "^Name `get_ipython` used when not defined$",
+      "^Cannot resolve imported module `.*`$"
+    ]
+  }
+}
+```
+
 ---
 
 ## Terminal

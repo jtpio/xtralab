@@ -40,6 +40,7 @@ These are the plugins users most often configure in `default_setting_overrides.d
 | `@jupyterlab/terminal-extension:plugin`     | `fontFamily`, `fontSize`, `lineHeight`, `theme`                                                                                                         |
 | `@jupyterlab/completer-extension:manager`   | `autoCompletion`, `showDocumentationPanel`, `providerTimeout`                                                                                           |
 | `@jupyter-lsp/jupyterlab-lsp:completion`    | `continuousHinting`, `caseSensitive`, `kernelResponseTimeout`                                                                                           |
+| `@jupyter-lsp/jupyterlab-lsp:diagnostics`   | `ignoreMessagesPatterns`, `ignoreCodes`, `ignoreSeverities`, `defaultSeverity`                                                                          |
 | `@jupyter-lsp/jupyterlab-lsp:plugin`        | `language_servers`, `loggingLevel`, `setTrace`                                                                                                          |
 | `@jupyterlab/git:plugin`                    | `fileClickAction`, `disableBranchWithChanges`, `simpleStaging`, `historyCount`, `commitAndPush`                                                         |
 | `@jupyterlab/shortcuts-extension:shortcuts` | `shortcuts[]` (array of `{command, keys, selector, disabled?}`)                                                                                         |

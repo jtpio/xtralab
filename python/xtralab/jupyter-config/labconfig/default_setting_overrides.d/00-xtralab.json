@@ -47,6 +47,9 @@
   "@jupyter-lsp/jupyterlab-lsp:completion": {
     "continuousHinting": true
   },
+  "@jupyter-lsp/jupyterlab-lsp:diagnostics": {
+    "ignoreMessagesPatterns": ["^Name `get_ipython` used when not defined$"]
+  },
   "@jupyterlab/codemirror-extension:plugin": {
     "defaultConfig": {
       "autoClosingBrackets": true,
