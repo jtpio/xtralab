@@ -17,6 +17,13 @@ export const MIN_SPLIT_RATIO = 0.1;
 export const MAX_SPLIT_RATIO = 0.9;
 export const DEFAULT_SPLIT_RATIO = 0.5;
 
+/**
+ * Keep a split ratio inside the allowed pane widths.
+ */
+export function clampSplitRatio(ratio: number): number {
+  return Math.max(MIN_SPLIT_RATIO, Math.min(MAX_SPLIT_RATIO, ratio));
+}
+
 const SPLIT_RATIO_STATE_KEY = 'xtralab:git-diff:split-ratio';
 
 /**

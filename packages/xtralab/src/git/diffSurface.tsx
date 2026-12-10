@@ -33,6 +33,7 @@ import {
   type INotebookDiffResult
 } from './notebookDiff';
 import {
+  clampSplitRatio,
   DEFAULT_SPLIT_RATIO,
   MAX_SPLIT_RATIO,
   MIN_SPLIT_RATIO,
@@ -80,7 +81,7 @@ interface IHunkActionAnnotation {
  * Extension-only check; a false positive is harmless because
  * {@link buildNotebookDiff} validates the JSON and the file diff is the fallback.
  */
-function isNotebookPath(path: string): boolean {
+export function isNotebookPath(path: string): boolean {
   return path.toLowerCase().endsWith('.ipynb');
 }
 
@@ -638,12 +639,9 @@ function DiffSurfaceContent(props: IDiffSurfaceProps): React.ReactElement {
         if (rect.width <= 0) {
           return;
         }
-        const next = startRatio + (ev.clientX - startX) / rect.width;
-        const clamped = Math.max(
-          MIN_SPLIT_RATIO,
-          Math.min(MAX_SPLIT_RATIO, next)
+        setLeftRatio(
+          clampSplitRatio(startRatio + (ev.clientX - startX) / rect.width)
         );
-        setLeftRatio(clamped);
       };
       const onPointerEnd = (ev: PointerEvent): void => {
         handle.releasePointerCapture(ev.pointerId);
@@ -687,10 +685,7 @@ function DiffSurfaceContent(props: IDiffSurfaceProps): React.ReactElement {
         return;
       }
       event.preventDefault();
-      const clamped = Math.max(
-        MIN_SPLIT_RATIO,
-        Math.min(MAX_SPLIT_RATIO, next)
-      );
+      const clamped = clampSplitRatio(next);
       setLeftRatio(clamped);
       onSplitRatioChange(clamped);
     },

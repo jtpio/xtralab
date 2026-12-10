@@ -28,6 +28,7 @@ import {
   LineWrapControl,
   NotebookViewModeControl,
   isDarkTheme,
+  isNotebookPath,
   isPierreTheme,
   reportEditError,
   type EditSaveState,
@@ -528,7 +529,7 @@ function ModelDiffView(props: {
     !state.workingMissing &&
     !isImage &&
     !isBinary &&
-    !model.filename.toLowerCase().endsWith('.ipynb');
+    !isNotebookPath(model.filename);
 
   // Only close after a reload, not for a file that opens already empty, and
   // never for an editable diff: the tab must not close under the user.
@@ -700,23 +701,25 @@ function ModelDiffView(props: {
 }
 
 /**
- * Notebook/JSON toggle mounted into a host-owned toolbar.
+ * Track a widget value that a signal reports.
  */
-class NotebookViewModeToolbarItem extends ReactWidget {
-  constructor(widget: XtralabDiffWidget) {
-    super();
-    this._widget = widget;
-    this.addClass('jp-xtralab-DiffWidget-viewModeToolbarItem');
-  }
-
-  /**
-   * Render the Notebook/JSON toggle.
-   */
-  protected render(): React.ReactElement {
-    return <NotebookViewModeToolbarControl widget={this._widget} />;
-  }
-
-  private _widget: XtralabDiffWidget;
+function useSignalValue<T>(
+  signal: ISignal<XtralabDiffWidget, T>,
+  read: () => T
+): T {
+  const [value, setValue] = React.useState<T>(read);
+  React.useEffect(() => {
+    const onChange = (sender: XtralabDiffWidget, next: T): void => {
+      setValue(next);
+    };
+    signal.connect(onChange);
+    // The value can change between the first render and this effect.
+    setValue(read());
+    return () => {
+      signal.disconnect(onChange);
+    };
+  }, [signal]);
+  return value;
 }
 
 function NotebookViewModeToolbarControl(props: {
@@ -725,20 +728,10 @@ function NotebookViewModeToolbarControl(props: {
   const { widget } = props;
   const { preferences, trans } = widget.context;
   const { notebookViewMode } = useDiffPreferences(preferences);
-  const [available, setAvailable] = React.useState<boolean>(
+  const available = useSignalValue(
+    widget.hasNotebookViewChanged,
     () => widget.hasNotebookView
   );
-  React.useEffect(() => {
-    const onAvailable = (sender: XtralabDiffWidget, next: boolean): void => {
-      setAvailable(next);
-    };
-    widget.hasNotebookViewChanged.connect(onAvailable);
-    setAvailable(widget.hasNotebookView);
-    return () => {
-      widget.hasNotebookViewChanged.disconnect(onAvailable);
-    };
-  }, [widget]);
-
   return (
     <NotebookViewModeControl
       mode={notebookViewMode}
@@ -749,33 +742,16 @@ function NotebookViewModeToolbarControl(props: {
   );
 }
 
-/**
- * Split/Unified toggle mounted into a host-owned toolbar.
- */
-class DiffStyleToolbarItem extends ReactWidget {
-  constructor(widget: XtralabDiffWidget) {
-    super();
-    this._widget = widget;
-    this.addClass('jp-xtralab-DiffWidget-diffStyleToolbarItem');
-  }
-
-  /**
-   * Render the Split/Unified toggle.
-   */
-  protected render(): React.ReactElement {
-    return <DiffStyleToolbarControl widget={this._widget} />;
-  }
-
-  private _widget: XtralabDiffWidget;
-}
-
 function DiffStyleToolbarControl(props: {
   widget: XtralabDiffWidget;
 }): React.ReactElement {
   const { widget } = props;
   const { preferences, trans } = widget.context;
   const { diffStyle, diffStyleControl } = useDiffPreferences(preferences);
-  const available = useFileDiffActive(widget);
+  const available = useSignalValue(
+    widget.fileDiffActiveChanged,
+    () => widget.fileDiffActive
+  );
   return (
     <DiffStyleControl
       diffStyle={diffStyle}
@@ -787,33 +763,16 @@ function DiffStyleToolbarControl(props: {
   );
 }
 
-/**
- * Line-wrap toggle mounted into a host-owned toolbar.
- */
-class LineWrapToolbarItem extends ReactWidget {
-  constructor(widget: XtralabDiffWidget) {
-    super();
-    this._widget = widget;
-    this.addClass('jp-xtralab-DiffWidget-lineWrapToolbarItem');
-  }
-
-  /**
-   * Render the line-wrap toggle.
-   */
-  protected render(): React.ReactElement {
-    return <LineWrapToolbarControl widget={this._widget} />;
-  }
-
-  private _widget: XtralabDiffWidget;
-}
-
 function LineWrapToolbarControl(props: {
   widget: XtralabDiffWidget;
 }): React.ReactElement {
   const { widget } = props;
   const { preferences, trans } = widget.context;
   const { lineWrap } = useDiffPreferences(preferences);
-  const available = useFileDiffActive(widget);
+  const available = useSignalValue(
+    widget.fileDiffActiveChanged,
+    () => widget.fileDiffActive
+  );
   return (
     <LineWrapControl
       lineWrap={lineWrap}
@@ -824,65 +783,21 @@ function LineWrapToolbarControl(props: {
   );
 }
 
-/**
- * Save-state indicator mounted into a host-owned toolbar.
- */
-class SaveStatusToolbarItem extends ReactWidget {
-  constructor(widget: XtralabDiffWidget) {
-    super();
-    this._widget = widget;
-    this.addClass('jp-xtralab-DiffWidget-saveStatusToolbarItem');
-  }
-
-  /**
-   * Render the save-state indicator.
-   */
-  protected render(): React.ReactElement {
-    return <SaveStatusToolbarControl widget={this._widget} />;
-  }
-
-  private _widget: XtralabDiffWidget;
-}
-
 function SaveStatusToolbarControl(props: {
   widget: XtralabDiffWidget;
 }): React.ReactElement {
   const { widget } = props;
-  const [state, setState] = React.useState<EditSaveState>(
-    () => widget.saveState
-  );
-  React.useEffect(() => {
-    const onState = (sender: XtralabDiffWidget, next: EditSaveState): void => {
-      setState(next);
-    };
-    widget.saveStateChanged.connect(onState);
-    setState(widget.saveState);
-    return () => {
-      widget.saveStateChanged.disconnect(onState);
-    };
-  }, [widget]);
+  const state = useSignalValue(widget.saveStateChanged, () => widget.saveState);
   return <EditSaveStatus state={state} trans={widget.context.trans} />;
 }
 
 /**
- * Track {@link XtralabDiffWidget.fileDiffActive} for the split/unified and
- * line-wrap controls.
+ * Wrap a toolbar control in a widget with the given CSS class.
  */
-function useFileDiffActive(widget: XtralabDiffWidget): boolean {
-  const [active, setActive] = React.useState<boolean>(
-    () => widget.fileDiffActive
-  );
-  React.useEffect(() => {
-    const onActive = (sender: XtralabDiffWidget, next: boolean): void => {
-      setActive(next);
-    };
-    widget.fileDiffActiveChanged.connect(onActive);
-    setActive(widget.fileDiffActive);
-    return () => {
-      widget.fileDiffActiveChanged.disconnect(onActive);
-    };
-  }, [widget]);
-  return active;
+function toolbarItem(className: string, element: React.ReactElement): Widget {
+  const item = ReactWidget.create(element);
+  item.addClass(className);
+  return item;
 }
 
 /**
@@ -906,12 +821,30 @@ export function addDiffToolbarItems(
   // popup first (jupyterlab-git appends a spacer + its buttons after ours).
   toolbar.addItem(
     'xtralab-notebook-view-mode',
-    new NotebookViewModeToolbarItem(widget)
+    toolbarItem(
+      'jp-xtralab-DiffWidget-viewModeToolbarItem',
+      <NotebookViewModeToolbarControl widget={widget} />
+    )
   );
-  toolbar.addItem('xtralab-diff-style', new DiffStyleToolbarItem(widget));
-  toolbar.addItem('xtralab-diff-line-wrap', new LineWrapToolbarItem(widget));
+  toolbar.addItem(
+    'xtralab-diff-style',
+    toolbarItem(
+      'jp-xtralab-DiffWidget-diffStyleToolbarItem',
+      <DiffStyleToolbarControl widget={widget} />
+    )
+  );
+  toolbar.addItem(
+    'xtralab-diff-line-wrap',
+    toolbarItem(
+      'jp-xtralab-DiffWidget-lineWrapToolbarItem',
+      <LineWrapToolbarControl widget={widget} />
+    )
+  );
   toolbar.addItem(
     'xtralab-diff-save-status',
-    new SaveStatusToolbarItem(widget)
+    toolbarItem(
+      'jp-xtralab-DiffWidget-saveStatusToolbarItem',
+      <SaveStatusToolbarControl widget={widget} />
+    )
   );
 }
