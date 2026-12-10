@@ -74,8 +74,7 @@ export interface IGitStatusResult {
  * copy, `INDEX` the staged copy, `git` any commit-ish.
  */
 export type GitReference =
-  | { special: 'WORKING' | 'INDEX' | 'BASE' }
-  | { git: string };
+  { special: 'WORKING' | 'INDEX' | 'BASE' } | { git: string };
 
 /**
  * Response shape of `POST /git/<path>/content`.
