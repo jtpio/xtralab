@@ -10,7 +10,8 @@ import { FileDiff } from '@pierre/diffs/react';
 import {
   parseDiffFromFile,
   type DiffsThemeNames,
-  type FileDiffMetadata
+  type FileDiffMetadata,
+  type FileDiffOptions
 } from '@pierre/diffs';
 
 import { DIFF_SCROLLBAR_CSS, resolveDiffTheme } from './diffTheme';
@@ -162,9 +163,9 @@ export interface INotebookDiffResult {
    */
   cells: NotebookCellDiff[];
   /**
-   * Kernel language from `metadata.language_info.name`; picks the highlighting filename.
+   * File name whose extension picks the highlighting of code cells.
    */
-  language: string | undefined;
+  codeFilename: string;
   /**
    * Diff of notebook-level metadata when it differs between revisions; `null` otherwise.
    */
@@ -426,7 +427,10 @@ export function buildNotebookDiff(
   if (oldNotebook === null || newNotebook === null) {
     return null;
   }
-  const language = detectLanguage(newNotebook) ?? detectLanguage(oldNotebook);
+  const codeFilename =
+    codeCellFilename(newNotebook) ??
+    codeCellFilename(oldNotebook) ??
+    'cell.txt';
   const cells = alignNotebookCells(oldNotebook.cells, newNotebook.cells);
   const oldMd = canonicalNotebookMetadata(oldNotebook);
   const newMd = canonicalNotebookMetadata(newNotebook);
@@ -441,53 +445,54 @@ export function buildNotebookDiff(
     oldNotebook,
     newNotebook,
     cells,
-    language,
+    codeFilename,
     notebookMetadataDiff
   };
 }
 
-function detectLanguage(notebook: INotebook): string | undefined {
-  const li = notebook.metadata?.language_info as { name?: unknown } | undefined;
-  if (li !== undefined && typeof li.name === 'string') {
-    return li.name;
-  }
-  return undefined;
-}
+/**
+ * Extensions for kernels whose `language_info` has no `file_extension`.
+ */
+const LANGUAGE_EXTENSIONS: Record<string, string> = {
+  python: '.py',
+  javascript: '.js',
+  node: '.js',
+  typescript: '.ts',
+  r: '.r',
+  julia: '.jl',
+  rust: '.rs',
+  bash: '.sh',
+  sh: '.sh'
+};
 
 /**
- * Pick a filename whose extension drives the `@pierre/diffs` highlighter;
- * the library never reads the file, only the extension matters.
+ * Pick a code-cell filename whose extension drives the `@pierre/diffs`
+ * highlighter. The kernel's `file_extension` covers every language the
+ * highlighter knows; older notebooks fall back to the language name.
  */
-function cellFilename(
-  cell: INotebookCell,
-  language: string | undefined
-): string {
+function codeCellFilename(notebook: INotebook): string | undefined {
+  const info = notebook.metadata.language_info as
+    { name?: unknown; file_extension?: unknown } | undefined;
+  let extension: string | undefined;
+  if (typeof info?.file_extension === 'string' && info.file_extension !== '') {
+    extension = info.file_extension;
+  } else if (typeof info?.name === 'string') {
+    extension = LANGUAGE_EXTENSIONS[info.name.toLowerCase()];
+  }
+  if (extension === undefined) {
+    return undefined;
+  }
+  return extension.startsWith('.') ? `cell${extension}` : `cell.${extension}`;
+}
+
+function cellFilename(cell: INotebookCell, codeFilename: string): string {
   if (cell.cell_type === 'markdown') {
     return 'cell.md';
   }
   if (cell.cell_type === 'raw') {
     return 'cell.txt';
   }
-  switch ((language ?? '').toLowerCase()) {
-    case 'python':
-      return 'cell.py';
-    case 'javascript':
-    case 'node':
-      return 'cell.js';
-    case 'typescript':
-      return 'cell.ts';
-    case 'r':
-      return 'cell.r';
-    case 'julia':
-      return 'cell.jl';
-    case 'rust':
-      return 'cell.rs';
-    case 'bash':
-    case 'sh':
-      return 'cell.sh';
-    default:
-      return 'cell.txt';
-  }
+  return codeFilename;
 }
 
 /**
@@ -511,7 +516,7 @@ interface ICellSubDiff {
  */
 function buildCellSubDiffs(
   entry: NotebookCellDiff,
-  language: string | undefined
+  codeFilename: string
 ): ICellSubDiff[] {
   if (entry.kind === 'unchanged') {
     return [];
@@ -520,7 +525,7 @@ function buildCellSubDiffs(
   const newCell = entry.kind === 'removed' ? null : entry.newCell;
   const sourceName = cellFilename(
     entry.kind === 'removed' ? entry.oldCell : entry.newCell,
-    language
+    codeFilename
   );
 
   const oldSource = oldCell !== null ? cellSource(oldCell) : '';
@@ -553,16 +558,6 @@ function buildCellSubDiffs(
   }
 
   return subdiffs;
-}
-
-function diffLibraryOptions(theme: DiffsThemeNames, dark: boolean) {
-  return {
-    diffStyle: 'split' as const,
-    disableFileHeader: true,
-    theme,
-    themeType: dark ? ('dark' as const) : ('light' as const),
-    unsafeCSS: DIFF_SCROLLBAR_CSS
-  };
 }
 
 /**
@@ -838,7 +833,7 @@ export function NotebookDiffView(
           <CellEntryRow
             key={cellEntryKey(entry)}
             entry={entry}
-            language={diff.language}
+            codeFilename={diff.codeFilename}
             theme={theme}
             dark={dark}
             rendermime={rendermime}
@@ -1004,9 +999,9 @@ interface ICellDiffBlockProps {
    */
   entry: NotebookCellDiff;
   /**
-   * The kernel language driving code-cell highlighting.
+   * File name whose extension picks the highlighting of code cells.
    */
-  language: string | undefined;
+  codeFilename: string;
   /**
    * The `@pierre/diffs` theme name.
    */
@@ -1038,21 +1033,25 @@ interface IPlacedCellDiffBlockProps extends ICellDiffBlockProps {
 }
 
 function CellDiffBlock(props: IPlacedCellDiffBlockProps): React.ReactElement {
-  const { entry, language, theme, dark, rendermime, placement, trans } = props;
+  const { entry, codeFilename, theme, dark, rendermime, placement, trans } =
+    props;
   const [collapsed, setCollapsed] = React.useState<boolean>(
     entry.kind === 'unchanged'
   );
 
   const subdiffs = React.useMemo(
-    () => (collapsed ? [] : buildCellSubDiffs(entry, language)),
-    [collapsed, entry, language]
+    () => (collapsed ? [] : buildCellSubDiffs(entry, codeFilename)),
+    [collapsed, entry, codeFilename]
   );
 
   const cellType = referenceCellType(entry);
-  const indexLabel = cellIndexLabel(entry);
-  const isCodeCell = cellType === 'code';
+  const indexLabel = cellIndexLabel(entry, trans);
   // Only code cells carry outputs in nbformat.
-  const showOutputs = isCodeCell && entry.kind !== 'unchanged';
+  const showOutputs =
+    cellType === 'code' &&
+    entry.kind !== 'unchanged' &&
+    (('oldCell' in entry && (entry.oldCell.outputs?.length ?? 0) > 0) ||
+      ('newCell' in entry && (entry.newCell.outputs?.length ?? 0) > 0));
 
   return (
     <section
@@ -1127,12 +1126,7 @@ function CellDiffBlock(props: IPlacedCellDiffBlockProps): React.ReactElement {
                   trans={trans}
                 />
               ) : null}
-              {subdiffs.length === 0 &&
-              !(
-                showOutputs &&
-                (('oldCell' in entry && entry.oldCell.outputs?.length) ||
-                  ('newCell' in entry && entry.newCell.outputs?.length))
-              ) ? (
+              {subdiffs.length === 0 && !showOutputs ? (
                 <div className={`${NOTEBOOK_DIFF_CSS_CLASS}-cellEmpty`}>
                   {trans.__('No content differences detected.')}
                 </div>
@@ -1154,19 +1148,24 @@ function CellSubDiff(props: {
   trans: TranslationBundle;
 }): React.ReactElement {
   const { kind, metadata, theme, dark, placement, trans } = props;
-  // Full-width cells align split mode with the outer old|new lanes;
-  // single-column cells read better unified.
-  const diffStyle: 'split' | 'unified' =
-    placement === 'full' ? 'split' : 'unified';
+  const options = React.useMemo<FileDiffOptions<undefined, undefined>>(
+    () => ({
+      // Full-width cells align split mode with the outer old|new lanes;
+      // single-column cells read better unified.
+      diffStyle: placement === 'full' ? 'split' : 'unified',
+      disableFileHeader: true,
+      theme,
+      themeType: dark ? 'dark' : 'light',
+      unsafeCSS: DIFF_SCROLLBAR_CSS
+    }),
+    [placement, theme, dark]
+  );
   return (
     <div className={`${NOTEBOOK_DIFF_CSS_CLASS}-subdiff`} data-section={kind}>
       <div className={`${NOTEBOOK_DIFF_CSS_CLASS}-subdiffLabel`}>
         {subdiffLabel(kind, trans)}
       </div>
-      <FileDiff
-        fileDiff={metadata}
-        options={{ ...diffLibraryOptions(theme, dark), diffStyle }}
-      />
+      <FileDiff fileDiff={metadata} options={options} />
     </div>
   );
 }
@@ -1261,17 +1260,20 @@ function referenceCellType(entry: NotebookCellDiff): string {
   return entry.newCell.cell_type;
 }
 
-function cellIndexLabel(entry: NotebookCellDiff): string {
+function cellIndexLabel(
+  entry: NotebookCellDiff,
+  trans: TranslationBundle
+): string {
   if (entry.kind === 'added') {
-    return `Cell ${entry.newIndex + 1}`;
+    return trans.__('Cell %1', entry.newIndex + 1);
   }
   if (entry.kind === 'removed') {
-    return `Cell ${entry.oldIndex + 1} (removed)`;
+    return trans.__('Cell %1 (removed)', entry.oldIndex + 1);
   }
   if (entry.newIndex === entry.oldIndex) {
-    return `Cell ${entry.newIndex + 1}`;
+    return trans.__('Cell %1', entry.newIndex + 1);
   }
-  return `Cell ${entry.oldIndex + 1} → ${entry.newIndex + 1}`;
+  return trans.__('Cell %1 → %2', entry.oldIndex + 1, entry.newIndex + 1);
 }
 
 function kindBadge(
