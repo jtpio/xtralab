@@ -2304,7 +2304,7 @@ packages:
   - jupyter-ai-pi-lite>=0.1.2
   - jupyterlite-core>=0.8.7
   - jupyterlite-terminal>=1.7.1
-  - xtralab==0.16.0
+  - xtralab==0.17.0
   requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
   name: jupyter-builder

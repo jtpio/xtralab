@@ -216,7 +216,7 @@ importers:
         specifier: ^2.8.0
         version: 2.11.0
       xtralab:
-        specifier: ^0.16.0
+        specifier: ^0.17.0
         version: link:../xtralab
     devDependencies:
       '@jupyter/builder':

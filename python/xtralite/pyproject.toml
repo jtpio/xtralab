@@ -34,7 +34,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "xtralab==0.16.0",
+    "xtralab==0.17.0",
     "jupyter-ai-lite>=0.21.0",
     "jupyter-ai-pi-lite>=0.1.2",
     "jupyter-ai-pi-lite-terminal>=0.1.2",

@@ -2,6 +2,48 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.17.0
+
+([Full Changelog](https://github.com/jtpio/xtralab/compare/v0.16.0...e604c071e7ff8dfec3c0b7623ff74c79f7a1fc32))
+
+### Enhancements made
+
+- Add the kernels of the project environments [#124](https://github.com/jtpio/xtralab/pull/124) ([@jtpio](https://github.com/jtpio))
+- Add xtralite [#119](https://github.com/jtpio/xtralab/pull/119) ([@jtpio](https://github.com/jtpio))
+- Editable diffs [#43](https://github.com/jtpio/xtralab/pull/43) ([@jtpio](https://github.com/jtpio))
+
+### Bugs fixed
+
+- Fix lite notebooks [#126](https://github.com/jtpio/xtralab/pull/126) ([@jtpio](https://github.com/jtpio))
+- Fix menu touch [#123](https://github.com/jtpio/xtralab/pull/123) ([@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update dependencies and clean ups [#130](https://github.com/jtpio/xtralab/pull/130) ([@jtpio](https://github.com/jtpio))
+- Update ty to 1.0 [#129](https://github.com/jtpio/xtralab/pull/129) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab 4.7.0rc0 [#128](https://github.com/jtpio/xtralab/pull/128) ([@jtpio](https://github.com/jtpio))
+- Use xeus-python and pixi for the lite demo [#127](https://github.com/jtpio/xtralab/pull/127) ([@jtpio](https://github.com/jtpio))
+- Update the desktop lock [#125](https://github.com/jtpio/xtralab/pull/125) ([@jtpio](https://github.com/jtpio))
+- Hide the JupyterLite logo in xtralite [#121](https://github.com/jtpio/xtralab/pull/121) ([@jtpio](https://github.com/jtpio))
+- Require Python 3.11 and update the desktop lock [#118](https://github.com/jtpio/xtralab/pull/118) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- Show the diff toolbar icons in the docs [#122](https://github.com/jtpio/xtralab/pull/122) ([@jtpio](https://github.com/jtpio))
+- Add a button to try xtralite on the docs home page [#120](https://github.com/jtpio/xtralab/pull/120) ([@jtpio](https://github.com/jtpio))
+- Document the conda-forge and Pixi installation [#117](https://github.com/jtpio/xtralab/pull/117) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jtpio/xtralab/graphs/contributors?from=2026-10-16&to=2026-12-11&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajtpio%2Fxtralab+involves%3Ajtpio+updated%3A2026-10-16..2026-12-11&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.16.0
 
 ([Full Changelog](https://github.com/jtpio/xtralab/compare/v0.15.4...4cca2bdb55d05653bf127407773324b34e254b5c))
@@ -18,8 +60,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jtpio/xtralab/graphs/contributors?from=2026-10-02&to=2026-10-16&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajtpio%2Fxtralab+involves%3Ajtpio+updated%3A2026-10-02..2026-10-16&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.15.4
 
