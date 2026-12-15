@@ -89,8 +89,8 @@ importers:
         specifier: ^4.7.0
         version: 4.7.0
       '@jupyterlab/git':
-        specifier: ^0.54.0
-        version: 0.54.1(@types/react@18.3.33)
+        specifier: ^0.55.0
+        version: 0.55.0(@types/react@18.3.33)
       '@jupyterlab/mainmenu':
         specifier: ^4.7.0
         version: 4.7.0(react@18.3.1)
@@ -585,8 +585,8 @@ packages:
   '@jupyterlab/fileeditor@4.7.0':
     resolution: {integrity: sha512-+lDYYcf8Z9gWnS40feSwQWPnRVCBxYxnT2in33R9HVcn92XaRpTh6YDD6hcnKa5jSjUx1W2Y2Vm/gQvlipSwsA==}
 
-  '@jupyterlab/git@0.54.1':
-    resolution: {integrity: sha512-dKfC7IwBU7DNZouqxSPAqwMCdKKI1E1iHFRBlDN3eTxYwtpuGTWaMCkpb9W4tQH761qvvLCqPmYnyqyF4dGuiA==}
+  '@jupyterlab/git@0.55.0':
+    resolution: {integrity: sha512-xu+i4RW2mgklCikjrJwQRA2zlpdZuf5CZJMEJB7Ll9z0RtlGos+Ph+z7ApM7+8KIvuDpKCuMyKXAlP0a8V8uZA==}
 
   '@jupyterlab/lsp@4.7.0':
     resolution: {integrity: sha512-mLfyuElBrbUQiJlOTg59oxhEPZiRYu8Q/xekyzqWagmDCBOzxuVcq3vFG7YijYiddjQV79PkJ3aysxUQs/WAqw==}
@@ -4444,7 +4444,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/git@0.54.1(@types/react@18.3.33)':
+  '@jupyterlab/git@0.55.0(@types/react@18.3.33)':
     dependencies:
       '@emotion/react': 11.14.0(@types/react@18.3.33)(react@18.3.1)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@18.3.33)(react@18.3.1))(@types/react@18.3.33)(react@18.3.1)
