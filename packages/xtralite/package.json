@@ -55,7 +55,7 @@
         "@jupyter/builder": "^1.4.0",
         "npm-run-all2": "^7.0.2",
         "rimraf": "^5.0.10",
-        "typescript": "~5.5.4"
+        "typescript": "~5.9.3"
     },
     "publishConfig": {
         "access": "public"
