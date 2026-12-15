@@ -66,14 +66,14 @@ jobs:
           done
 
           # jupyterlab-search-replace 1.1.3 requires @jupyter/react-components
-          # and @jupyter/web-components ~0.16, but JupyterLab 4.6.5 ships 0.17,
+          # and @jupyter/web-components ~0.16, but JupyterLab 4.7 ships 0.17,
           # so the list marks it X. It still works with 0.17. Require OK again
           # once a release supports 0.17.
           grep -e "jupyterlab-search-replace.*enabled" labextensions.txt
 
-          # @jupyter/docprovider-extension comes from ajlab's jupyter-docprovider
-          # (3.0.0), which targets @jupyter/ydoc ^4 to match JupyterLab 4.6, so
-          # it resolves cleanly against the host. Require the strict OK.
+          # @jupyter/docprovider-extension comes from ajlab's jupyter-docprovider,
+          # which targets @jupyter/ydoc ^4 like JupyterLab, so it resolves
+          # cleanly against the host. Require the strict OK.
           grep -e "@jupyter/docprovider-extension.*OK" labextensions.txt
 
           # xtralab keeps the @jupyterlab/git frontend enabled and only
@@ -146,7 +146,7 @@ jobs:
           sudo rm -rf $(which node)
           sudo rm -rf $(which node)
 
-          pip install "jupyterlab>=4.7.0rc0,<5" xtralab*.whl xtralite*.whl
+          pip install "jupyterlab>=4.7.0,<5" xtralab*.whl xtralite*.whl
 
           jupyter labextension list 2>&1 | tee labextensions.txt
           grep -e "xtralab.*OK" labextensions.txt
@@ -179,7 +179,7 @@ jobs:
           set -eux
           python -m pip install uv
           uv venv
-          uv pip install "jupyterlab>=4.7.0rc0,<5" xtralab*.whl
+          uv pip install "jupyterlab>=4.7.0,<5" xtralab*.whl
 
       - name: Run the UI tests
         working-directory: ui-tests

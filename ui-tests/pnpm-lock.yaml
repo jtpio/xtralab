@@ -9,19 +9,19 @@ importers:
   .:
     devDependencies:
       '@jupyterlab/galata':
-        specifier: ^5.7.0-rc.0
-        version: 5.7.0-rc.0(react@18.3.1)
+        specifier: ^5.7.0
+        version: 5.7.0(react@18.3.1)
       '@playwright/test':
-        specifier: ^1.65.0
-        version: 1.65.2
+        specifier: ^1.66.0
+        version: 1.66.0
       playwright-core:
-        specifier: ^1.65.0
-        version: 1.65.2
+        specifier: ^1.66.0
+        version: 1.66.0
 
 packages:
 
-  '@antfu/install-pkg@1.1.0':
-    resolution: {integrity: sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==}
+  '@antfu/install-pkg@2.1.0':
+    resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
 
   '@braintree/sanitize-url@7.1.2':
     resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}
@@ -29,11 +29,11 @@ packages:
   '@chevrotain/types@11.1.2':
     resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}
 
-  '@codemirror/autocomplete@6.20.3':
-    resolution: {integrity: sha512-tlosUqb+3BbxCxZdu4tKeRghPFC+QM7q4X5YhKV2eCmPG+1r2F3f4AaSz5sCrFqUtX4Jh20VFTKecl16MgiV9g==}
+  '@codemirror/autocomplete@6.20.4':
+    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}
 
-  '@codemirror/commands@6.10.4':
-    resolution: {integrity: sha512-Ryk9y9T0FFVF0cUGhAknveAyUOl/A1qReTFi+qPKtOh2Z9F4AUBz3XOrYD4ZEgZirdugVzHvd/2/Wcwy5OliTg==}
+  '@codemirror/commands@6.11.2':
+    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}
 
   '@codemirror/lang-cpp@6.0.3':
     resolution: {integrity: sha512-URM26M3vunFFn9/sm6rzqrBzDgfWuDixp85uTY49wKudToc2jTHUrKIGGKs+QWND+YLofNNZpxcNGRynFJfvgA==}
@@ -41,11 +41,11 @@ packages:
   '@codemirror/lang-css@6.3.1':
     resolution: {integrity: sha512-kr5fwBGiGtmz6l0LSJIbno9QrifNMUusivHbnA1H6Dmqy4HZFte3UAICix1VuKo0lMPKQr2rqB+0BkKi/S3Ejg==}
 
-  '@codemirror/lang-html@6.4.11':
-    resolution: {integrity: sha512-9NsXp7Nwp891pQchI7gPdTwBuSuT3K65NGTHWHNJ55HjYcHLllr0rbIZNdOzas9ztc1EUVBlHou85FFZS4BNnw==}
+  '@codemirror/lang-html@6.4.12':
+    resolution: {integrity: sha512-pw2ReWKUqSkbvh76RAT4NYxiogRu+PWkR2ukAwO9uOgrm8uipkzjtKKtNpyeAQwHOqxEeSvAXZ6vr3AfyB9y/w==}
 
-  '@codemirror/lang-java@6.0.2':
-    resolution: {integrity: sha512-m5Nt1mQ/cznJY7tMfQTJchmrjdjQ71IDs+55d1GAa8DGaB8JXWsVCkVT284C3RTASaY43YknrK2X3hPO/J3MOQ==}
+  '@codemirror/lang-java@6.0.3':
+    resolution: {integrity: sha512-/+/Y132y1aq2p/u09Ddzq7E4DrJ3XKppEgqoltk5mYxq7YnVEkqDEAC/62tPoWSivoMiUkkbVi7RwdnwvCOwGg==}
 
   '@codemirror/lang-javascript@6.2.5':
     resolution: {integrity: sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==}
@@ -53,8 +53,8 @@ packages:
   '@codemirror/lang-json@6.0.2':
     resolution: {integrity: sha512-x2OtO+AvwEHrEwR0FyyPtfDUiloG3rnVTSZV1W8UteaLL8/MajQd8DpvUb2YVzC+/T18aSDv0H9mu+xw0EStoQ==}
 
-  '@codemirror/lang-markdown@6.5.1':
-    resolution: {integrity: sha512-6re5avCNfyRMIoi3XNjbEfQM1vTeVD3JS3g/Fyegyso/eoANFM71Cyvbb66LDyYtQLMEcRFlzioywCqDo9SlLA==}
+  '@codemirror/lang-markdown@6.5.3':
+    resolution: {integrity: sha512-gNfFYi5jS6JkWD5kLW3cXB3g2uMYec9wzjYurMLDHeB0P2Ppc/Qe8UtDv7EBR5BzPQbkaW3/50+7qLtS//1Pqw==}
 
   '@codemirror/lang-php@6.0.2':
     resolution: {integrity: sha512-ZKy2v1n8Fc8oEXj0Th0PUMXzQJ0AIR6TaZU+PbDHExFwdu+guzOA4jmCHS1Nz4vbFezwD7LyBdDnddSJeScMCA==}
@@ -74,23 +74,26 @@ packages:
   '@codemirror/lang-xml@6.1.0':
     resolution: {integrity: sha512-3z0blhicHLfwi2UgkZYRPioSgVTo9PV5GP5ducFH6FaHy0IAJRg+ixj5gTR1gnT/glAIC8xv4w2VL1LoZfs+Jg==}
 
-  '@codemirror/language@6.12.4':
-    resolution: {integrity: sha512-1q4PaT+o6PbgpkJt4Q8Fv5XJxTy4FUZ4MWETtyiDw3J0Pyr9E2vqcKL+k9wcvjNTIsauxvE7OfmWj3FRPHQ76A==}
+  '@codemirror/language@6.13.1':
+    resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
 
-  '@codemirror/legacy-modes@6.5.3':
-    resolution: {integrity: sha512-xCsmIzH78MyWkib9jlPaaun57XNkfbMIhagfaZVd0iLTqlpw3jXaIcbZm72MTmmn64eTZpBVNjbyYh+QXnxRsg==}
+  '@codemirror/legacy-modes@6.5.5':
+    resolution: {integrity: sha512-9ltT214oMb3Y1w5eAZMSigzrjzZnMI2Wa3Feq73rU/i4C56MkwrpfswfQYOr28C5pXr6dWwspNTMyeHXlzWMxg==}
 
-  '@codemirror/lint@6.9.7':
-    resolution: {integrity: sha512-28/+iWLYxKxsvGYhSYL7zaCZqLz5+FFFDq9tVsvGv9kv8RY4fFAchJ5WX9M3YrrRlTIsECjsXPqeNgnSmNP2dg==}
+  '@codemirror/lint@6.9.8':
+    resolution: {integrity: sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==}
 
-  '@codemirror/search@6.7.1':
-    resolution: {integrity: sha512-uMe5UO6PamJtSHrXhhHOzSX3ReWtiJrva6GnPMwSOrZtiExb5X5eExhr2OUZQVvdxPsKpY3Ro2mFbQadpPWmHA==}
+  '@codemirror/search@6.7.3':
+    resolution: {integrity: sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Nggsc8MlZMkS1SKGzC7iFGh4YkUw==}
 
   '@codemirror/state@6.7.6':
     resolution: {integrity: sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==}
 
-  '@codemirror/view@6.44.2':
-    resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
+  '@codemirror/streamparser@6.0.0':
+    resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
+
+  '@codemirror/view@6.44.3':
+    resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
 
   '@fortawesome/fontawesome-free@5.15.4':
     resolution: {integrity: sha512-eYm8vijH/hpzr/6/1CJ/V/Eb1xQFW2nnUKArb3z+yUWv7HTwj6M7SP957oMjfZjAHU6qpoNc2wQvIxBLWYa/Jg==}
@@ -99,8 +102,8 @@ packages:
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
 
-  '@iconify/utils@3.1.4':
-    resolution: {integrity: sha512-b1S7B1k9ohZ+iNTi2ATxbRYG9fTrJmUT0rc46bvVnNxqNRGW7dyo/vRREwyniI5IRN2RSJHDcm+s3BjWrSAjHw==}
+  '@iconify/utils@3.1.8':
+    resolution: {integrity: sha512-+O6OVI44LJv3GEgH9SLfRiT0lII6WQtIaoUDj3/likUG8+Dc9DR6Q9UXs3d63wi7bYi+ogAlqZ/L2EhDeebHTA==}
 
   '@jupyter/react-components@0.17.1':
     resolution: {integrity: sha512-ZbXUnCUu4lhQDzxklac++P3LkqKkovb7NSoMOFEU2r+v+GZyhR/rOo6DP0IC/DauhtYjbrTodvGvqgWPoLCXjQ==}
@@ -108,157 +111,154 @@ packages:
   '@jupyter/web-components@0.17.1':
     resolution: {integrity: sha512-f+cJGGkfhQ7Y0dk3BntllEiLHsyY3abrTZuWg3eDiLKkm/B5pjboIPKMklv37XJOmVD7xd3YiT9g8G8/yoCwnQ==}
 
-  '@jupyter/ydoc@4.1.1':
-    resolution: {integrity: sha512-fO6WMy2j+Hu+/SjfLycCQZq2OIPBPJtdgrY02mgaHUAsGJ+THQ9JmVgm/Lbai4x1+npXT663FJwVm7z0zJd3Pw==}
+  '@jupyter/ydoc@4.2.1':
+    resolution: {integrity: sha512-xk+7yEEuAYu78J0kn4Z+qqwCtb1nhgtEkF+nrDfWz2lJNdKPiEiWbB2cpqjQmupVJWUJWI4LMBDQgXqoSHHnBg==}
 
-  '@jupyterlab/application@4.7.0-rc.0':
-    resolution: {integrity: sha512-y1Q0OnUdJ0snW/ojP9xzwXqvgMOBDgQEeRDNe98X2NHdbyyIWtRESGe8PeGl8RmcXCLTa3SBIWnF1Ftbuh4Ijw==}
+  '@jupyterlab/application@4.7.0':
+    resolution: {integrity: sha512-nmtwuGJ/saDF+/3+gqCp3cXz1dDjavEHQ8gkMw7+x1ElC6kKJ4U7YEYA/LpB8qplFULDyYfN9JA/25aSbCitcg==}
 
-  '@jupyterlab/apputils@4.8.0-rc.0':
-    resolution: {integrity: sha512-qkqTLyp+Ok+/W3/eHDiVl5He0MHwGi5DVRms4hTlUC1UPHRxq9n2YblWrHumk9trIomlGDrPgx+LbGaiDwr6qw==}
+  '@jupyterlab/apputils@4.8.0':
+    resolution: {integrity: sha512-zlDQCNYfXRucR3W31j2/CE1+y9S2UVFzCObmfn62NBdyhQlSNdMbrWGy/IFR3x40tYeXEsjTZIfkFBq06fFUbg==}
 
-  '@jupyterlab/attachments@4.7.0-rc.0':
-    resolution: {integrity: sha512-bBIfGBDK3k90PfUf1f7KTAp0RfAd+j3HwFfDyAMQyG82OTt0TjJLjpK0N7AvQodAyFsDrCqK+XCJCxnoDMLOkw==}
+  '@jupyterlab/attachments@4.7.0':
+    resolution: {integrity: sha512-vE40Cxf+iog8jfll0/14V3loCwwljIdMfNoF1hkzUazAZJl/SKxVMjsHJRN47oWMTvPbcgOZK63JsvkSxn5l6A==}
 
-  '@jupyterlab/cells@4.7.0-rc.0':
-    resolution: {integrity: sha512-sbYqrQA9W3yIWAFpC2TzpKLF04yXIfWv+L6gWH5glyPb5EDbKqhMp6s1ccWrd4zZcgbCbS15j16ZGbWNf0yVVA==}
+  '@jupyterlab/cells@4.7.0':
+    resolution: {integrity: sha512-W/cKkZkV4nRLeb88qawU54zPnWtYuDU9gkpD97CjTEDV1yoQFciiNr6ldkP9E4UxeTvPDtWDROBwHYZh1cH/Cw==}
 
-  '@jupyterlab/codeeditor@4.7.0-rc.0':
-    resolution: {integrity: sha512-4hcautujIW62xkVEEMLmPU68ndDwDEEnv6P8I3zxoP8NmMMuDjVWrdazZXVHtnnLHVoGNZ7Hb472x67/7lcriw==}
+  '@jupyterlab/codeeditor@4.7.0':
+    resolution: {integrity: sha512-k+kciIKWf3k5yidyZO1sB7MnbDQAewgNT+Lbr9d9jxTYleASxWZxJ5/m8fE9hw+witXrdMWQ8qLg18sj202LOg==}
 
-  '@jupyterlab/codemirror@4.7.0-rc.0':
-    resolution: {integrity: sha512-xWr9u2QvxdNNq7QpCNYQH9qXIHBCuBPhaRI6RdIWMu0RCXijko1r8Wiecb8cBo45vQgl3RDWS3NyseoiST/ZsA==}
+  '@jupyterlab/codemirror@4.7.0':
+    resolution: {integrity: sha512-dPGnFMAjzIgqIK+7AVfJcuPv5F1S+gRMHOGnFdwVI1MYMCgvkAe/myHjN6TsMVIIu+fLzx+ThlkbmejHggcDVw==}
 
-  '@jupyterlab/completer@4.7.0-rc.0':
-    resolution: {integrity: sha512-F81VkNZlNutJZBo8PGF3w43AIkxnDWVV+sCoRgwDOCKtEq7WPIbszNg8gXEI3M3+Yjy2dUAeC1xNnYnNEAqK0w==}
+  '@jupyterlab/completer@4.7.0':
+    resolution: {integrity: sha512-9pXId4OYOX0LznMfhvwaPlTTFmHFFujBOVo6Uy/X2QsLAcxX+tsyFGlBVWP5/xLbbcyNhz2JmvPbNH2kVuEoYw==}
 
-  '@jupyterlab/console@4.7.0-rc.0':
-    resolution: {integrity: sha512-4eM/DPGjYMt/sZtAKXk9eVzwmyq4i6P7+o6DlardSir8SeuokeI0wODZjPFl5uCrnbk0Bkg1nmkIGRPB2IBOgg==}
+  '@jupyterlab/console@4.7.0':
+    resolution: {integrity: sha512-/DIY4gHKhmosPLTamCT7yKis+5jtlIqaHMNQsP4h/KP9dPrAiy2+IyANspmxZSFismWJYajO1TYCwnlrQpz11w==}
 
-  '@jupyterlab/coreutils@6.7.0-rc.0':
-    resolution: {integrity: sha512-eh55maTmQ3lIxHqjEQ3PCyhPoz2VEt4s3PJyvdh/3fGZjYZLjA57iohF+Kc1DwknRVYYYri4zrBqYF9giS8hRg==}
+  '@jupyterlab/coreutils@6.7.0':
+    resolution: {integrity: sha512-0Kqdd1ql12i36tvfgMvyZ3y9g0ElRoIfqC3qOvj6VNcWg9vR+D3hkc0EDJHGPDATqpKUntXvIfPnIUEkDgc04Q==}
 
-  '@jupyterlab/debugger@4.7.0-rc.0':
-    resolution: {integrity: sha512-GinQEbRiPARiqXjYg3G2gwxv1Xb0SrU2rfgPRg0vjJQaEkFORKbsXnPly6kmZAICuUAQzmeJgNCNnam3XvCGiw==}
+  '@jupyterlab/debugger@4.7.0':
+    resolution: {integrity: sha512-XVG2MGzBxKaRbCpfxw+wFIRy50vOtn2jvH7Qb+NFdTno/so/Y88rpubc0rQpyMtwMVXc1T4k7zk31nrJkWGRdQ==}
 
-  '@jupyterlab/docmanager@4.7.0-rc.0':
-    resolution: {integrity: sha512-f/pwwigv9mIkXp0fjq9xw22a1oagA1cH2mgfaf1ALPpgDWGJ1/4S085iN8sOSBtFOIKyn1d7ThVsUCuL6IEuIg==}
+  '@jupyterlab/docmanager@4.7.0':
+    resolution: {integrity: sha512-bFKlPiYFWlN9uyGoWRh+flgnK5tfAIBU9I9iGa8HVemz5tK/qAVrfKSMl6JpAg40VwMJv5krMb7VP5XgY/f1SQ==}
 
-  '@jupyterlab/docregistry@4.7.0-rc.0':
-    resolution: {integrity: sha512-Npu5fBrTjZWgpPHNgTgO4IrIccLRHZrbpmYYI7fLR1dfFkdDVxcDBPOa01A8Z/zZcXnzo4HNowRXLNRzFlu73g==}
+  '@jupyterlab/docregistry@4.7.0':
+    resolution: {integrity: sha512-iksg264bzZFveMYRl14s/CPr4seRkdT2vdPjilLJZ9Z/elWIpW49jcFwYGxoCA4U1OakY33Fr50oMaBJJWHczQ==}
 
-  '@jupyterlab/documentsearch@4.7.0-rc.0':
-    resolution: {integrity: sha512-lVXHG6fyh8VfozifgHffYRVBB0uyBsVdBy2x/i2wf1G8ZQYmRxYpX7bRDk/ZYBKB3pE1BKaJy6yDSR8kkfZYpg==}
+  '@jupyterlab/documentsearch@4.7.0':
+    resolution: {integrity: sha512-ZsMvCSrU/oVY41tMwayNDdBbC7z/SiHhyGiMAWghZO5amB/Y6bmQ/q2NlLfIvcdVgh8I2BwYBQgVH+q0USS38g==}
 
-  '@jupyterlab/filebrowser@4.7.0-rc.0':
-    resolution: {integrity: sha512-aTNx/4VPyxN7PutvV8LzQgFJKpeCIov+VfgT2dJ+c2IBq7hYtZT4rUdbLlzQx55yD7n/nIFgBQ9YGnIdhxvIGg==}
+  '@jupyterlab/filebrowser@4.7.0':
+    resolution: {integrity: sha512-v7DQoNJeCUVO7YqRcb3FHtqwELKK4mBVm/WjaXliUhdxjyu32l4JC62Pd+FXkkM/18n2CzoDGhiPTGcFkpKdBg==}
 
-  '@jupyterlab/fileeditor@4.7.0-rc.0':
-    resolution: {integrity: sha512-sXUXz/smBsb7FeJsvR9GF+ZsRhuAIXZxDyBVgZP685J14kKUtoKmNOGywRqxnepPfvMN3UmR/MbBkku26jXdzQ==}
+  '@jupyterlab/fileeditor@4.7.0':
+    resolution: {integrity: sha512-+lDYYcf8Z9gWnS40feSwQWPnRVCBxYxnT2in33R9HVcn92XaRpTh6YDD6hcnKa5jSjUx1W2Y2Vm/gQvlipSwsA==}
 
-  '@jupyterlab/galata@5.7.0-rc.0':
-    resolution: {integrity: sha512-KVQtZpjE2Fq/6EaHvjQNs35ayq5ZVTOrDpjpuDyiyAX1edTnFZQQ3tNNuESjMW4eAy0sZ5z1x7yaKP8ctx2AHg==}
+  '@jupyterlab/galata@5.7.0':
+    resolution: {integrity: sha512-S4PffdcZBwZBABbN+xOUWhJu3xwPmjYcZQoq4AQLlStp+cVyL+PgSs4pj3ucGrVQ7Wgfcu7b0/ghcBBcweVE6A==}
 
-  '@jupyterlab/lsp@4.7.0-rc.0':
-    resolution: {integrity: sha512-igWYaG9v0p8yuMHXyK9IngKCONMYu/2+ouRiO8dH67q9YNpV80g5q7UMoHjboQpy62/gHhdLar9odpI30Dx5Ew==}
+  '@jupyterlab/lsp@4.7.0':
+    resolution: {integrity: sha512-mLfyuElBrbUQiJlOTg59oxhEPZiRYu8Q/xekyzqWagmDCBOzxuVcq3vFG7YijYiddjQV79PkJ3aysxUQs/WAqw==}
 
-  '@jupyterlab/markedparser-extension@4.7.0-rc.0':
-    resolution: {integrity: sha512-P+bUZfPDxTqr7bH/k5RPQpGxyAj74RJyE+5xiQPrdVz5K1Dr6C19MnO0H8ZAbRECX5poLz2UBkJ0h2QwmIenmA==}
+  '@jupyterlab/markedparser-extension@4.7.0':
+    resolution: {integrity: sha512-8N6ixKwgE2YIfns9SR5MxJ+DGAyhU07Lo3/BN7WVXy42qY+LR6glQ8GYFiuSsrjgB93LE3HOsTDqBwdsSaecHQ==}
 
-  '@jupyterlab/mermaid@4.7.0-rc.0':
-    resolution: {integrity: sha512-RopsgVjfsUyz0snPxeHpXaY9jtYb+8GiQuPoFSsTlWnmXpcve6ucWHk4HV1lwpGbflJUtv98Tnrw6gmHEhEcFA==}
+  '@jupyterlab/mermaid@4.7.0':
+    resolution: {integrity: sha512-GjPgliY7xzx9ivKLKnTCF0V2WmUoHKYEL1nG+eS0A2cwnVNBh5NBg30E17RP1g68Hrd/XNUK1YBSG6Da9A8wyA==}
 
-  '@jupyterlab/nbformat@4.6.1':
-    resolution: {integrity: sha512-+dB/edJjn7JDFiyN4nGw+quxBwUFGktgbR8udQeJweDne5mPMArpwCez/HBFkIW/816UX6+gSji01wTP4y10Lw==}
+  '@jupyterlab/nbformat@4.7.0':
+    resolution: {integrity: sha512-i44h8vyjzX9wd0j8pMuKzuvc1ATGVrChvkITk6Nf9sCNVVD8UNTXI5oQpvrQnioNEiDmQus8demQX5e44Q7ZoA==}
 
-  '@jupyterlab/nbformat@4.7.0-rc.0':
-    resolution: {integrity: sha512-wfiphpQ/yNeA0nGadOTnuTdVR2PZgz85SVvo5CocApl+3IEo5dhDutMui6Rq7YS8gKH9du/Hz9lw4ZMcTfO/bw==}
+  '@jupyterlab/notebook@4.7.0':
+    resolution: {integrity: sha512-gxNVj3HusvePT9jiVL0RdwkbziRVUSUO3aJxVs8f9uLSd+xjRRoIDk2XUwuVAY1t6sAprot+LPSCxKOKqHez1Q==}
 
-  '@jupyterlab/notebook@4.7.0-rc.0':
-    resolution: {integrity: sha512-/OehkmODbTozi3/BTukfcBfNGHC8huq2X5dI4rxMwWHv2O46vLCiciWTG0Pu3xwlDMlA+pB9DSdQbj2YyeGfWQ==}
+  '@jupyterlab/observables@5.7.0':
+    resolution: {integrity: sha512-4GceYGFaKJzbnrOJWt+HrzaxRKnQom5deEddfjKdJ7rr6PCqiNzbcs2mPOxTGTu38hOP/uyy3kzdn7Q5p6ORFw==}
 
-  '@jupyterlab/observables@5.7.0-rc.0':
-    resolution: {integrity: sha512-woNiA5THexXsQEt4BFnQl1CWY9kwsKg1fMLsJYAdsueDXEIVjxNb1ckhcY2nZQJos3mJlyCZShtAHS3RTmsbfg==}
+  '@jupyterlab/outputarea@4.7.0':
+    resolution: {integrity: sha512-pTsDYNKKeT4a6AXyKBksVVV0oLgaptMjQI6uEOgszKVFZT0QYG75/sjaxKFLZf/YSkwkseCcDy1MVWhk6p1PIA==}
 
-  '@jupyterlab/outputarea@4.7.0-rc.0':
-    resolution: {integrity: sha512-IB9CSb8e4/tVRQ43VWAYwq3eXDhQvZfIzJh6mDyTVjmjdZLV7N1KXcjcbQoVEBsjLg6nHHPcrWMd+5jJlJacEQ==}
+  '@jupyterlab/rendermime-interfaces@3.15.0':
+    resolution: {integrity: sha512-W6zxA05Kf7H3RiLaqeHrC3NX2ZfyDMl6fMpDw64G0OdQfZDjRWSG1QyBh22/YZIctu93xuqbXmj+DAcoe5eACA==}
 
-  '@jupyterlab/rendermime-interfaces@3.15.0-rc.0':
-    resolution: {integrity: sha512-Llv4Bm7wp8zpfn/KDJKPDUeKql84c6v2TIH0ACNtQcU8AMaJ9/7Hxbx3b4bA1T3DzV9gEgxJRRZEVqfDaikjxg==}
+  '@jupyterlab/rendermime@4.7.0':
+    resolution: {integrity: sha512-nXH0ur+5F9GrLTckzINF7y5R08fpZeWKtwRQM4X5Od2duEZ0/WgBt5ODyR6RBEtdT8dV8QOLqHPSD1/LPefRfA==}
 
-  '@jupyterlab/rendermime@4.7.0-rc.0':
-    resolution: {integrity: sha512-Ki2W3qaKpIRqDPOwpygIizdlVPCj+i0PAA1nfDRsl77XQmtirtXzC2zsWPyYkwnfWhw9UKfpGikoqvBmNr/VoQ==}
+  '@jupyterlab/services@7.7.0':
+    resolution: {integrity: sha512-pSXy1+tWPg/YuWtOmOhpNoiEs96b6E6ttDjUIuTn8BXGuSha6gTHS7rbR0imxZ2ZQUdlDSk4tcMxy6Sr1C6SEQ==}
 
-  '@jupyterlab/services@7.7.0-rc.0':
-    resolution: {integrity: sha512-W+4dIYxJCfy/QdKSaQb3B5r+wi1YzitKUjTiNF0EhojsTjTYjXhh5DIyrFtJbSloD5S9CsbJE5vGGXaX4pZpGg==}
-
-  '@jupyterlab/settingregistry@4.7.0-rc.0':
-    resolution: {integrity: sha512-DqXMGjIldOZTbC7zYglaFE1/+F5xao0mOA2EwkycfVgrDiDN6u/TD7FowDLfm9rWjYC0QgxBTETFkUYe2I9meQ==}
+  '@jupyterlab/settingregistry@4.7.0':
+    resolution: {integrity: sha512-PNLxbLjCLVSDg3giJTLAcvdiqeLLioovrkd+MGHdTJu8I+/D+YmNXxpNxyXso6YAFMrrwj3RIZvbsMAp3We/vA==}
     peerDependencies:
       react: '>=16'
 
-  '@jupyterlab/statedb@4.7.0-rc.0':
-    resolution: {integrity: sha512-Ghlcv/tQQ1KIkZgwxLvE+C7p4d4N0JU4L/e/02WwqswRIXIPfFvLV009CCryuvLaz/usEYMyzy7ScRZBTuROCQ==}
+  '@jupyterlab/statedb@4.7.0':
+    resolution: {integrity: sha512-iHSllKrcH86U0QfT+K9JpcC3qjqJjJPyBG2SXDxjNKkL+b2he1PhABmBrZs3YWGkM1yy2ByBVvsCtCoBd2s6Mw==}
 
-  '@jupyterlab/statusbar@4.7.0-rc.0':
-    resolution: {integrity: sha512-V6Fm6oKVA8YQV8OCR2Du4KaQGar85UeDK1a1HVaV7jyvjQa9/RJgAGl9VOAy45Z0BN9DpzcTXvn3KrQitay1Pg==}
+  '@jupyterlab/statusbar@4.7.0':
+    resolution: {integrity: sha512-8v2inWHxNRTSgUC1nzuDZD0Lec8t3dGAFfLJ0h96LFU8DH5AAjyk+97XEfo6hCJZ2DeySg9L8rpJVEeqHNlGTg==}
 
-  '@jupyterlab/toc@6.7.0-rc.0':
-    resolution: {integrity: sha512-XKDVAsfhygRyKY8sclRh+bcBnxnQ3GsDQTmO94reoNtf5rjYjSRs9TjRgaHXInrxk5jhgk1IMz7c0SXPicpLLg==}
+  '@jupyterlab/toc@6.7.0':
+    resolution: {integrity: sha512-+zQlY35uVwB27LqMxc7E1gAk5a+GqI58UwCsUKm6mZcrdOCgvGMKkUGfo2avgcxJCmVRrN6BX82WgSkz5Yk7Og==}
 
-  '@jupyterlab/translation@4.7.0-rc.0':
-    resolution: {integrity: sha512-E4BPkuPZYDX8j2bIZQ9BQgTPZJgJRIYsKkCq2CpL8iQmQbcOZeA8rUEbDxxXwn9ND7mGQomG9cypVML+uw+OYw==}
+  '@jupyterlab/translation@4.7.0':
+    resolution: {integrity: sha512-ye4A9SJfoM7AdncVlylKAY1OxgzSL2pBsUgBIZGZ0EEADeE2y/oKQRx7Lj5y+Y/TK/c21/4Y1QvkjuXcj+enWQ==}
 
-  '@jupyterlab/ui-components@4.7.0-rc.0':
-    resolution: {integrity: sha512-NKa9o1sr3c03S8PdvvK4AThJRNJr7Bajir30uqPGKJymqfL1ijmqL9oTfRqESIFN9geHrbnZNKfgpaQQ3/S7mA==}
+  '@jupyterlab/ui-components@4.7.0':
+    resolution: {integrity: sha512-NHUjVaMXxDGm0fSUrEqlsTSgRBDxC4hwQp3l6+T01t7AA+idlRwyB9eV/YkPxcDBBa/RGvyvmUF86+B55Lb+YA==}
     peerDependencies:
       react: ^18.2.0
 
-  '@lezer/common@1.5.2':
-    resolution: {integrity: sha512-sxQE460fPZyU3sdc8lafxiPwJHBzZRy/udNFynGQky1SePYBdhkBl1kOagA9uT3pxR8K09bOrmTUqA9wb/PjSQ==}
+  '@lezer/common@1.5.7':
+    resolution: {integrity: sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==}
 
   '@lezer/cpp@1.1.6':
     resolution: {integrity: sha512-vh9gWWJOXFVY8HBHK3Twzq8MgwG2iN4GSyzBP9sCGTe37P15x2R14VaBQk0VA0ezTRN1KHYBBsHhvpGZ2Xy/pA==}
 
-  '@lezer/css@1.3.4':
-    resolution: {integrity: sha512-N+tn9tej2hPvyKgHEApMOQfHczDJCwxrRFS3SPn9QjYN+uwHvEDnCgKRrb3mxDYxRS8sKMM8fhC3+lc04Abz5Q==}
+  '@lezer/css@1.3.9':
+    resolution: {integrity: sha512-ZmzgvTOBdJWGIsY/ItAfN7UW8DV802oZG+jeG6E508SwEzz5YhuAajptpWPICvIyqYAD2+VjMdOS40GgGkyEOQ==}
 
-  '@lezer/generator@1.8.0':
-    resolution: {integrity: sha512-/SF4EDWowPqV1jOgoGSGTIFsE7Ezdr7ZYxyihl5eMKVO5tlnpIhFcDavgm1hHY5GEonoOAEnJ0CU0x+tvuAuUg==}
+  '@lezer/generator@1.8.1':
+    resolution: {integrity: sha512-7q7szXqT7EPTs6SODBl58Qoz/4OrhNvm5pW4lbu1ZDnG5e0nn7drLzeN9Nxkm8j/1iMs5QZ9j3i4SV+W4Z6SQA==}
     hasBin: true
 
-  '@lezer/highlight@1.2.3':
-    resolution: {integrity: sha512-qXdH7UqTvGfdVBINrgKhDsVTJTxactNNxLk7+UMwZhU13lMHaOBlJe9Vqp907ya56Y3+ed2tlqzys7jDkTmW0g==}
+  '@lezer/highlight@1.2.5':
+    resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
 
-  '@lezer/html@1.3.13':
-    resolution: {integrity: sha512-oI7n6NJml729m7pjm9lvLvmXbdoMoi2f+1pwSDJkl9d68zGr7a9Btz8NdHTGQZtW2DA25ybeuv/SyDb9D5tseg==}
+  '@lezer/html@1.3.14':
+    resolution: {integrity: sha512-eX9cwtLgt4q+C+M0ILnAf83PWkoF4OWijkk7sJmmnHhG/hZNKi4CHS1Fsk2xrvL3LkpaBokNuK7awwyL/Hc6kA==}
 
-  '@lezer/java@1.1.3':
-    resolution: {integrity: sha512-yHquUfujwg6Yu4Fd1GNHCvidIvJwi/1Xu2DaKl/pfWIA2c1oXkVvawH3NyXhCaFx4OdlYBVX5wvz2f7Aoa/4Xw==}
+  '@lezer/java@1.2.4':
+    resolution: {integrity: sha512-fzq1gtpgUQG6s+VxTUexrGPyJqCC2zFF348P6NsvUH2p16IB7VpZAll4zRoYzjQR1Paf+HZQwYxYcs71Pdj3bg==}
 
-  '@lezer/javascript@1.5.4':
-    resolution: {integrity: sha512-vvYx3MhWqeZtGPwDStM2dwgljd5smolYD2lR2UyFcHfxbBQebqx8yjmFmxtJ/E6nN6u1D9srOiVWm3Rb4tmcUA==}
+  '@lezer/javascript@1.5.8':
+    resolution: {integrity: sha512-iUlrcmNPQNI4oK+a4dQsuswiLrXcUqXH2lWuVSxaRsLyWkQC/sla2qKwQQeiEL/lMDTwGNinQUQwRCvEjkiO8A==}
 
   '@lezer/json@1.0.3':
     resolution: {integrity: sha512-BP9KzdF9Y35PDpv04r0VeSTKDeox5vVr3efE7eBbx3r4s3oNLfunchejZhjArmeieBH+nVOpgIiBJpEAv8ilqQ==}
 
-  '@lezer/lr@1.4.10':
-    resolution: {integrity: sha512-rnCpTIBafOx4mRp43xOxDJbFipJm/c0cia/V5TiGlhmMa+wsSdoGmUN3w5Bqrks/09Q/D4tNAmWaT8p6NRi77A==}
+  '@lezer/lr@1.4.14':
+    resolution: {integrity: sha512-f1RBJ41YrcpBXZZyQ29T47mF0QiMlkyPzmAfjejqBIl4pbtsF2lXMVcxI6KR4JjDvT4Jn3Jl2KlQECP74L8r3Q==}
 
-  '@lezer/markdown@1.7.2':
-    resolution: {integrity: sha512-iTkYvoVcKt3WkeL7qUDyXHONZEwLio4wj8KTNi2dnjQEXBZKMV63BpQrPqfsM+OkvuRbiSTAcycYAsQzLhRNoQ==}
+  '@lezer/markdown@1.8.3':
+    resolution: {integrity: sha512-rI5BN6IpWmigtUPwvWvFck8/nptMhyYshEKCnyponMu8B+lBlt1d9rMbwHm4ejS+wd1fwd6P7hgAWZirfZ1lYg==}
 
-  '@lezer/php@1.0.5':
-    resolution: {integrity: sha512-W7asp9DhM6q0W6DYNwIkLSKOvxlXRrif+UXBMxzsJUuqmhE7oVU+gS3THO4S/Puh7Xzgm858UNaFi6dxTP8dJA==}
+  '@lezer/php@1.0.6':
+    resolution: {integrity: sha512-QJ2xNXPmsm/Z3IpThq8fnJrEIVpxhsIoj6GZBW0JYEd/l9zxpJZW216X4fzqQY4vgpdGIumypvI4uQjd4tnYtw==}
 
-  '@lezer/python@1.1.19':
-    resolution: {integrity: sha512-MhQIURHRytsNzP/YXnqpYKW6la6voAH3kyplTOOiCdjyFY6cWWGFVmYVdHIPrElqSDf4iCDktQCockB9FxuhzQ==}
+  '@lezer/python@1.1.22':
+    resolution: {integrity: sha512-GWrnkZE2KAHPIcuMXiWlYsqR8yMj/1Nb2zQCeA4KpdmQWoJLPnXAVHRL2sZlJVCsgEfgAuyQF/n2hVmPyn7zEw==}
 
-  '@lezer/rust@1.0.2':
-    resolution: {integrity: sha512-Lz5sIPBdF2FUXcWeCu1//ojFAZqzTQNRga0aYv6dYXqJqPfMdCAI0NzajWUd4Xijj1IKJLtjoXRPMvTKWBcqKg==}
+  '@lezer/rust@1.0.3':
+    resolution: {integrity: sha512-XxErOjZzQ7yJt1agUT4fu9qQvESZ3acgoxpPaPTPOiUx+duCjaVAtZGFIgphkHxlN05djdVAIOy/wItShMEjqQ==}
 
-  '@lezer/xml@1.0.6':
-    resolution: {integrity: sha512-CdDwirL0OEaStFue/66ZmFSeppuL6Dwjlk8qk153mSQwiSH/Dlri4GNymrNWnUmPl2Um7QfV1FO9KFUyX3Twww==}
+  '@lezer/xml@1.0.7':
+    resolution: {integrity: sha512-hsbTCF0KaRBCdr51nZckW0LWyuv5tD9gvW1wHYHfesCsp7OCR7Y48Vs+tAKW8E2fKU+LcCBoI9eziZkLwOH72w==}
 
   '@lumino/algorithm@2.0.5':
     resolution: {integrity: sha512-yW5k0IRrNlNDL9/hLOPr0XaMYf7YSZ5a/uJ++a92ziBe7v7a3xzBJ1+Awhb6fMyanE0Mz97UOQIsHa3vWB0UQA==}
@@ -308,16 +308,16 @@ packages:
   '@lumino/widgets@2.11.0':
     resolution: {integrity: sha512-daVUxzezbjrwi6/VN1YH6wE0sFWzY2WJYfeYdRYd1ZGuYrfKU6Y4MT4vwQGQzwxD8/QQXhf1tqKM3ZFAEt8itw==}
 
-  '@marijn/find-cluster-break@1.0.3':
-    resolution: {integrity: sha512-FY+MKLBoTsLNJF/eLWaOsXGdz6uh3Iu1axjPf6TUq92IYumcTcXWHoS747JARLkcdlJ/Waiaxc5wQfFO8jC6NA==}
+  '@marijn/find-cluster-break@1.0.4':
+    resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
-  '@mermaid-js/layout-elk@0.2.2':
-    resolution: {integrity: sha512-vnH3gtqfhyBiRVKNpT8iDENTw18q/OF0GF/SfYfHN43KZpu+6eZDEOMHTfNYAkpmUWJNgtRQFIS6BTc7vH/DYQ==}
+  '@mermaid-js/layout-elk@0.2.3':
+    resolution: {integrity: sha512-m46RVGfvKK1PSMdAFGDz2nksI4jusEkFxvf0lb48bYWmqLQxZpjtpruiw29MbOy9rlWJtuMf9EzG9fAF8CVZbg==}
     peerDependencies:
       mermaid: ^11.0.2
 
-  '@mermaid-js/parser@1.2.0':
-    resolution: {integrity: sha512-oYPyv8A4As1yH5Bx+04iQEQxXuIQDe0GKCNSRgao6z8AM9jixXIfP0vsppRLvGf+nKIOb9/LdpWA4YuJiVvESA==}
+  '@mermaid-js/parser@1.2.1':
+    resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
 
   '@microsoft/fast-colors@5.3.1':
     resolution: {integrity: sha512-72RZXVfCbwQzvo5sXXkuLXLT7rMeYaSf5r/6ewQiv/trBtqpWRm4DEH2EilHw/iWTBKOXs1qZNQndgUMa5n4LA==}
@@ -331,8 +331,8 @@ packages:
   '@microsoft/fast-web-utilities@5.4.1':
     resolution: {integrity: sha512-ReWYncndjV3c8D8iq9tp7NcFNc1vbVHvcBFPME2nNFKNbS1XCesYZGlIlf3ot5EmuOXPlrzUHOWzQ2vFpIkqDg==}
 
-  '@playwright/test@1.65.2':
-    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+  '@playwright/test@1.66.0':
+    resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -397,8 +397,8 @@ packages:
   '@types/d3-format@3.0.4':
     resolution: {integrity: sha512-fALi2aI6shfg7vM5KiR1wNJnZ7r6UuggVqtDA+xiEdPZQwy/trcQaHnwShLuLdta2rTymCNpxYTiMZX/e09F4g==}
 
-  '@types/d3-geo@3.1.0':
-    resolution: {integrity: sha512-856sckF0oP/diXtS4jNsiQw/UuK5fQG8l/a9VVLeSouf1/PPbBE1i1W852zVwKwYCBkFJJB7nCFTbk6UMEXBOQ==}
+  '@types/d3-geo@3.1.1':
+    resolution: {integrity: sha512-65Emv9fQiQQqphLlRkuQ5ypPsOmWPhtBGCMv61JDPEPMvsx+gzhGf74yw1a78xFKPj6zw4AgQICJoQv0vK9M2w==}
 
   '@types/d3-hierarchy@3.1.7':
     resolution: {integrity: sha512-tJFtNoYBtRtkNysX1Xq4sxtjK8YgoWUNpIiUee0/jHGRwqvzYxkq0hGVbbOGSz+JgFxxRu4K8nb3YpG3CMARtg==}
@@ -424,11 +424,11 @@ packages:
   '@types/d3-scale@4.0.9':
     resolution: {integrity: sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw==}
 
-  '@types/d3-selection@3.0.11':
-    resolution: {integrity: sha512-bhAXu23DJWsrI45xafYpkQ4NtcKMwWnAC/vKrd2l+nxMFuvOT3XMYTIj2opv8vq8AO5Yh7Qac/nSeP/3zjTK0w==}
+  '@types/d3-selection@3.0.14':
+    resolution: {integrity: sha512-MNPlh+N6rSlRKvFXYpjof2vI5jplJcKrupkztVPbILLXHGTuP1UruCpAwEFZcfDuV4WBy86dENp6tEhQcfwSEg==}
 
-  '@types/d3-shape@3.1.8':
-    resolution: {integrity: sha512-lae0iWfcDeR7qt7rA88BNiqdvPS5pFVPpo5OfjElwNaT2yyekbM0C9vK+yqBqEmHr6lDkRnYNoTBYlAgJa7a4w==}
+  '@types/d3-shape@3.2.0':
+    resolution: {integrity: sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw==}
 
   '@types/d3-time-format@4.0.3':
     resolution: {integrity: sha512-5xg9rC+wWL8kdDj153qZcsJ0FWiFt0J5RB6LYUNZjwSnesfblqrI/bJ1wBdJ8OQfncgbJG5+2F+qfqnqyzYxyg==}
@@ -442,14 +442,14 @@ packages:
   '@types/d3-transition@3.0.9':
     resolution: {integrity: sha512-uZS5shfxzO3rGlu0cC3bjmMFKsXv+SmZZcgp0KD22ts4uGXp5EVYGzu/0YdwZeKmddhcAccYtREJKkPfXkZuCg==}
 
-  '@types/d3-zoom@3.0.8':
-    resolution: {integrity: sha512-iqMC4/YlFCSlO8+2Ii1GGGliCAY4XdeG748w5vQUbevlbDu0zSjH/+jojorQVBK/se0j6DUFNPBGSqD3YWYnDw==}
+  '@types/d3-zoom@3.0.9':
+    resolution: {integrity: sha512-0sE1406XBYJGiqD3AusTl9ZqC//2mIXix51tbom25gDCA8ri4xnSZg28CaSE8Srl6FClqABUKfsn0qghgdepMA==}
 
   '@types/d3@7.4.3':
     resolution: {integrity: sha512-lZXZ9ckh5R8uiFVt8ogUNf+pIrK4EsWrx2Np75WvF/eTpJ0FMHNhjXk8CKEx/+gpHbNQyJWehbFaTvqmHWB3ww==}
 
-  '@types/estree@1.0.9':
-    resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
+  '@types/estree@1.0.11':
+    resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
@@ -460,8 +460,8 @@ packages:
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
 
-  '@types/react@18.3.31':
-    resolution: {integrity: sha512-vfEqpXTvwT91yhmwdfouStN2hSKwTvyRs8qpLfADyrq/kxDw0hZM7Wk9Ug1FELj8hIby+S/+kQCSRFF32nv2Qw==}
+  '@types/react@18.3.33':
+    resolution: {integrity: sha512-+Ytb0uX6HEePdv//VP1wwFa2HmJQRJ3avEI6afVUcnpgBDPw25+7nFJMov3sVDqBigSPz+RaPRNrAqYKeAFXDw==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -523,8 +523,8 @@ packages:
   csstype@3.0.10:
     resolution: {integrity: sha512-2u44ZG2OcNUO9HDp/Jl8C07x6pU/eTR3ncV91SiK3dhG9TWvRVsCoJw14Ckx5DgWkzGA3waZWO3d7pgqpUI/XA==}
 
-  csstype@3.2.3:
-    resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
   cytoscape-cose-bilkent@4.1.0:
     resolution: {integrity: sha512-wgQlVIUJF13Quxiv5e1gstZ08rnZj2XaLHGoFMYXz7SkNfCDOOteKBE6SYRfA9WxxI/iBc3ajfDoc6hb/MRAHQ==}
@@ -536,8 +536,8 @@ packages:
     peerDependencies:
       cytoscape: ^3.2.0
 
-  cytoscape@3.34.0:
-    resolution: {integrity: sha512-62rNSrioXw93uliKFBwjukeQyeWwH2PqDrTac31r2P6464u3AUvTk0xS4LVvT251g7IgkFunrI48ZEZGjywSOg==}
+  cytoscape@3.35.1:
+    resolution: {integrity: sha512-Eq7vF+RzjDVmUrfm/FpgVHHhnHKEjHLhbLlvbLfsUnDYgQHZ3WoQzMUWPz5F5OCDSBmoobMmL5xGqvrPOmzcAg==}
     engines: {node: '>=0.10'}
 
   d3-array@2.12.1:
@@ -547,148 +547,149 @@ packages:
     resolution: {integrity: sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==}
     engines: {node: '>=12'}
 
-  d3-axis@3.0.0:
-    resolution: {integrity: sha512-IH5tgjV4jE/GhHkRV0HiVYPDtvfjHQlQfJHs0usq7M30XcSBvOotpmH1IgkcXsO/5gEQZD43B//fc7SRT5S+xw==}
+  d3-array@3.2.5:
+    resolution: {integrity: sha512-Th8qGXoBalmWsstpkuhmBuTsBQIFqYOJtjlBvNVvBfJ8E3uYusBUwUR8HU20U0qKKQkgCvKyR1YjiozWadk5QA==}
     engines: {node: '>=12'}
 
-  d3-brush@3.0.0:
-    resolution: {integrity: sha512-ALnjWlVYkXsVIGlOsuWH1+3udkYFI48Ljihfnh8FZPF2QS9o+PzGLBslO0PjzVoHLZ2KCVgAM8NVkXPJB2aNnQ==}
+  d3-axis@3.0.1:
+    resolution: {integrity: sha512-E5QCXfaf/uJZEHHiqoWRq+bQEm2PzoVFv2rDC7CZ3wwI0MjfMW3w83J3ubobG4IJj3lShAI5eiPJhOu/8wHofA==}
     engines: {node: '>=12'}
 
-  d3-chord@3.0.1:
-    resolution: {integrity: sha512-VE5S6TNa+j8msksl7HwjxMHDM2yNK3XCkusIlpX5kwauBfXuyLAtNg9jCp/iHH61tgI4sb6R/EIMWCqEIdjT/g==}
+  d3-brush@3.0.1:
+    resolution: {integrity: sha512-L5Glqa/Gb7LU3ndIOMtA5mDzlJ0aXKp5ELP2X09ctWF23jO7+faIUVDbmaIi+D6k3EemXFWn1F3lkfguExoVhA==}
     engines: {node: '>=12'}
 
-  d3-color@3.1.0:
-    resolution: {integrity: sha512-zg/chbXyeBtMQ1LbD/WSoW2DpC3I0mpmPdW+ynRTj/x2DAWYrIY7qeZIHidozwV24m4iavr15lNwIwLxRmOxhA==}
+  d3-chord@3.0.2:
+    resolution: {integrity: sha512-cGmADo5M2PTi3ewJZ2lcE32eURd4JmHtQ5JwRIUcas5L1SXqufG9yPyjWp8fW0gRi7aZi9bgbZPFZO1eyZ+1CQ==}
     engines: {node: '>=12'}
 
-  d3-contour@4.0.2:
-    resolution: {integrity: sha512-4EzFTRIikzs47RGmdxbeUvLWtGedDUNkTcmzoeyg4sP/dvCexO47AaQL7VKy/gul85TOxw+IBgA8US2xwbToNA==}
+  d3-color@3.1.1:
+    resolution: {integrity: sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA==}
     engines: {node: '>=12'}
 
-  d3-delaunay@6.0.4:
-    resolution: {integrity: sha512-mdjtIZ1XLAM8bm/hx3WwjfHt6Sggek7qH043O8KEjDXN40xi3vx/6pYSVTwLjEgiXQTbvaouWKynLBiUZ6SK6A==}
+  d3-contour@4.0.3:
+    resolution: {integrity: sha512-5DYURc8KwXPOhSUBblU0P9rVcArsSPxPOxsfO0Eud0s28oU0sB2e80aRHRL9AZW3usT8ikFKyIHpHHLNWLdRVA==}
     engines: {node: '>=12'}
 
-  d3-dispatch@3.0.1:
-    resolution: {integrity: sha512-rzUyPU/S7rwUflMyLc1ETDeBj0NRuHKKAcvukozwhshr6g6c5d8zh4c2gQjY2bZ0dXeGLWc1PF174P2tVvKhfg==}
+  d3-delaunay@6.0.6:
+    resolution: {integrity: sha512-DMQIEvSJhZCB6pwedcXaAlQ+MeKU5LlM2XakKtc73b/VM+RBiI1SRXycOEOKg2jsKj4zZ9F0KGYG6nCGwwWu/g==}
     engines: {node: '>=12'}
 
-  d3-drag@3.0.0:
-    resolution: {integrity: sha512-pWbUJLdETVA8lQNJecMxoXfH6x+mO2UQo8rSmZ+QqxcbyA3hfeprFgIT//HW2nlHChWeIIMwS2Fq+gEARkhTkg==}
+  d3-dispatch@3.0.2:
+    resolution: {integrity: sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg==}
     engines: {node: '>=12'}
 
-  d3-dsv@3.0.1:
-    resolution: {integrity: sha512-UG6OvdI5afDIFP9w4G0mNq50dSOsXHJaRE8arAS5o9ApWnIElp8GZw1Dun8vP8OyHOZ/QJUKUJwxiiCCnUwm+Q==}
-    engines: {node: '>=12'}
-    hasBin: true
-
-  d3-ease@3.0.1:
-    resolution: {integrity: sha512-wR/XK3D3XcLIZwpbvQwQ5fK+8Ykds1ip7A2Txe0yxncXSdq1L9skcG7blcedkOX+ZcgxGAmLX1FrRGbADwzi0w==}
+  d3-drag@3.0.1:
+    resolution: {integrity: sha512-OWeoayCq8J69hUIjvL+Mb6Q6Oaj/fyHV5XaXByEUAG+JUjIfTGDnk3qGpcXrD3VmQ3BSV96fcbM6fqq7C0tbPA==}
     engines: {node: '>=12'}
 
-  d3-fetch@3.0.1:
-    resolution: {integrity: sha512-kpkQIM20n3oLVBKGg6oHrUchHM3xODkTzjMoj7aWQFq5QEM+R6E4WkzT5+tojDY7yjez8KgCBRoj4aEr99Fdqw==}
-    engines: {node: '>=12'}
-
-  d3-force@3.0.0:
-    resolution: {integrity: sha512-zxV/SsA+U4yte8051P4ECydjD/S+qeYtnaIyAs9tgHCqfguma/aAQDjo85A9Z6EKhBirHRJHXIgJUlffT4wdLg==}
-    engines: {node: '>=12'}
-
-  d3-format@3.1.2:
-    resolution: {integrity: sha512-AJDdYOdnyRDV5b6ArilzCPPwc1ejkHcoyFarqlPqT7zRYjhavcT3uSrqcMvsgh2CgoPbK3RCwyHaVyxYcP2Arg==}
-    engines: {node: '>=12'}
-
-  d3-geo-projection@4.0.0:
-    resolution: {integrity: sha512-p0bK60CEzph1iqmnxut7d/1kyTmm3UWtPlwdkM31AU+LW+BXazd5zJdoCn7VFxNCHXRngPHRnsNn5uGjLRGndg==}
+  d3-dsv@3.0.2:
+    resolution: {integrity: sha512-FUnXhX7I4/AXyRCZzwfZTDGSq8PGZ4oR0tiCBqNGOZMsDrQ+6sIWNQnBzcCGhzJKZ6uCvCezTwflUqI209RRiQ==}
     engines: {node: '>=12'}
     hasBin: true
 
-  d3-geo@3.1.1:
-    resolution: {integrity: sha512-637ln3gXKXOwhalDzinUgY83KzNWZRKbYubaG+fGVuc/dxO64RRljtCTnf5ecMyE1RIdtqpkVcq0IbtU2S8j2Q==}
+  d3-ease@3.0.2:
+    resolution: {integrity: sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==}
     engines: {node: '>=12'}
 
-  d3-hierarchy@3.1.2:
-    resolution: {integrity: sha512-FX/9frcub54beBdugHjDCdikxThEqjnR93Qt7PvQTOHxyiNCAlvMrHhclk3cD5VeAaq9fxmfRp+CnWw9rEMBuA==}
+  d3-fetch@3.0.2:
+    resolution: {integrity: sha512-1wGF62bgjMRbF6mqbD+6rRWBL2hwWVYQjFO2UP3Wm1nIAvJZKaQxXM5caVY7athoCa8wIq9lCf7g44lPWFk50g==}
     engines: {node: '>=12'}
 
-  d3-interpolate@3.0.1:
-    resolution: {integrity: sha512-3bYs1rOD33uo8aqJfKP3JWPAibgw8Zm2+L9vBKEHJ2Rg+viTR7o5Mmv5mZcieN+FRYaAOWX5SJATX6k1PWz72g==}
+  d3-force@3.0.1:
+    resolution: {integrity: sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ==}
+    engines: {node: '>=12'}
+
+  d3-format@3.1.3:
+    resolution: {integrity: sha512-+F+/49swqmGuQJmSKnVMIDH/QkEFV5li9QRj0xm/KhyAUBv099O5PrvpQFxBp24PYph17Mnvt9mjKQV0ii0nMA==}
+    engines: {node: '>=12'}
+
+  d3-geo-projection@4.0.1:
+    resolution: {integrity: sha512-lGRKTs7gUHBzCjGusXUUKvMQddXiFVpVO1Et8n71E3fPNb8SU7c+1vGhtuiL/cqZhcOzmqMk126fKpE8V0pC4w==}
+    engines: {node: '>=12'}
+    hasBin: true
+
+  d3-geo@3.1.2:
+    resolution: {integrity: sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg==}
+    engines: {node: '>=12'}
+
+  d3-hierarchy@3.1.3:
+    resolution: {integrity: sha512-GRajN5ZcnEwYFWqqdzhG1qJ3+fDg6WWzk47TJg7ePY7yvYAgRfD2r1mUx+wviBOWuCwamCUzjwMSdato43jbGA==}
+    engines: {node: '>=12'}
+
+  d3-interpolate@3.0.2:
+    resolution: {integrity: sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==}
     engines: {node: '>=12'}
 
   d3-path@1.0.9:
     resolution: {integrity: sha512-VLaYcn81dtHVTjEHd8B+pbe9yHWpXKZUC87PzoFmsFrJqgFwDe/qxfp5MlfsfM1V5E/iVt0MmEbWQ7FVIXh/bg==}
 
-  d3-path@3.1.0:
-    resolution: {integrity: sha512-p3KP5HCf/bvjBSSKuXid6Zqijx7wIfNW+J/maPs+iwR35at5JCbLUT0LzF1cnjbCHWhqzQTIN2Jpe8pRebIEFQ==}
+  d3-path@3.1.1:
+    resolution: {integrity: sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg==}
     engines: {node: '>=12'}
 
-  d3-polygon@3.0.1:
-    resolution: {integrity: sha512-3vbA7vXYwfe1SYhED++fPUQlWSYTTGmFmQiany/gdbiWgU/iEyQzyymwL9SkJjFFuCS4902BSzewVGsHHmHtXg==}
+  d3-polygon@3.0.2:
+    resolution: {integrity: sha512-WAUvPudGU1Dn4mDPfb6+JnnbeVEV53hG/BoT+bxts6AkZsOpTEiV1jHYX+2vtwCICNFG9Wxv8QS+eW1zE/Dwfg==}
     engines: {node: '>=12'}
 
-  d3-quadtree@3.0.1:
-    resolution: {integrity: sha512-04xDrxQTDTCFwP5H6hRhsRcb9xxv2RzkcsygFzmkSIOJy3PeRJP7sNk3VRIbKXcog561P9oU0/rVH6vDROAgUw==}
+  d3-quadtree@3.0.2:
+    resolution: {integrity: sha512-9Lu9mqJKRbIk0d6mKDjpvPURaPdwHVK5CYbcdd0/4vBgz4ldz/7TIOse3kNERsByGNfld58KEco507AztJWyTQ==}
     engines: {node: '>=12'}
 
-  d3-random@3.0.1:
-    resolution: {integrity: sha512-FXMe9GfxTxqd5D6jFsQ+DJ8BJS4E/fT5mqqdjovykEB2oFbTMDVdg1MGFxfQW+FBOGoB++k8swBrgwSHT1cUXQ==}
+  d3-random@3.0.2:
+    resolution: {integrity: sha512-PxJi9LNV+7mulaYO77nd+oGurXGL1fhedXjHnB3pWLUcqDnQtF4VASoqnQGHgoXLByVdv5QJ/2kfwkGn5HTS8g==}
     engines: {node: '>=12'}
 
   d3-sankey@0.12.3:
     resolution: {integrity: sha512-nQhsBRmM19Ax5xEIPLMY9ZmJ/cDvd1BG3UVvt5h3WRxKg5zGRbvnteTyWAbzeSvlh3tW7ZEmq4VwR5mB3tutmQ==}
 
-  d3-scale-chromatic@3.1.0:
-    resolution: {integrity: sha512-A3s5PWiZ9YCXFye1o246KoscMWqf8BsD9eRiJ3He7C9OBaxKhAd5TFCdEx/7VbKtxxTsu//1mMJFrEt572cEyQ==}
+  d3-scale-chromatic@3.1.1:
+    resolution: {integrity: sha512-lA5gfN2yMvmChubmptnDiBfeGpHD7Yb1EbvCz0TZE0WHXhyR6W2allPuhKtzV5ILQRqeOdefF0qYtERReLUBDg==}
     engines: {node: '>=12'}
 
-  d3-scale@4.0.2:
-    resolution: {integrity: sha512-GZW464g1SH7ag3Y7hXjf8RoUuAFIqklOAq3MRl4OaWabTFJY9PN/E1YklhXLh+OQ3fM9yS2nOkCoS+WLZ6kvxQ==}
+  d3-scale@4.0.3:
+    resolution: {integrity: sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==}
     engines: {node: '>=12'}
 
-  d3-selection@3.0.0:
-    resolution: {integrity: sha512-fmTRWbNMmsmWq6xJV8D19U/gw/bwrHfNXxrIN+HfZgnzqTHp9jOmKMhsTUjXOJnZOdZY9Q28y4yebKzqDKlxlQ==}
+  d3-selection@3.0.1:
+    resolution: {integrity: sha512-ODSf35vqCrlCfp7hrm0eZjvOosSXSYLjqvIlhMBV9q9VOx7EBJG6pc+uXBswEZNJgCGJ+qnKYcWutbZDIxe/Xg==}
     engines: {node: '>=12'}
 
   d3-shape@1.3.7:
     resolution: {integrity: sha512-EUkvKjqPFUAZyOlhY5gzCxCeI0Aep04LwIRpsZ/mLFelJiUfnK56jo5JMDSE7yyP2kLSb6LtF+S5chMk7uqPqw==}
 
-  d3-shape@3.2.0:
-    resolution: {integrity: sha512-SaLBuwGm3MOViRq2ABk3eLoxwZELpH6zhl3FbAoJ7Vm1gofKx6El1Ib5z23NUEhF9AsGl7y+dzLe5Cw2AArGTA==}
+  d3-shape@3.2.1:
+    resolution: {integrity: sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==}
     engines: {node: '>=12'}
 
-  d3-time-format@4.1.0:
-    resolution: {integrity: sha512-dJxPBlzC7NugB2PDLwo9Q8JiTR3M3e4/XANkreKSUxF8vvXKqm1Yfq4Q5dl8budlunRVlUUaDUgFt7eA8D6NLg==}
+  d3-time-format@4.1.1:
+    resolution: {integrity: sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA==}
     engines: {node: '>=12'}
 
-  d3-time@3.1.0:
-    resolution: {integrity: sha512-VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==}
+  d3-time@3.1.1:
+    resolution: {integrity: sha512-Ze7rjrhMzdeulh0/hjcfFj7XLAHOfowtEMfsoG6DU866HPynQNW7Wfen6hzXcqKTv8XzxvF6Hzr5XD6bMHr2ug==}
     engines: {node: '>=12'}
 
-  d3-timer@3.0.1:
-    resolution: {integrity: sha512-ndfJ/JxxMd3nw31uyKoY2naivF+r29V+Lc0svZxe1JvvIRmi8hUsrMvdOwgS1o6uBHmiz91geQ0ylPP0aj1VUA==}
+  d3-timer@3.0.2:
+    resolution: {integrity: sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==}
     engines: {node: '>=12'}
 
-  d3-transition@3.0.1:
-    resolution: {integrity: sha512-ApKvfjsSR6tg06xrL434C0WydLr7JewBB3V+/39RMHsaXTOG0zmt/OAXeng5M5LBm0ojmxJrpomQVZ1aPvBL4w==}
+  d3-transition@3.0.2:
+    resolution: {integrity: sha512-RcjCsdFgyFoDB+QXLC5m60ZkTN0k9zH+ovoLlTdJnDS1AbfbcuowiM4pCKSTOclNibS4f4J4cbv2m7O7y8NTOQ==}
     engines: {node: '>=12'}
     peerDependencies:
       d3-selection: 2 - 3
 
-  d3-zoom@3.0.0:
-    resolution: {integrity: sha512-b8AmV3kfQaqWAuacbPuNbL6vahnOJflOhexLzMMNLga62+/nh0JzvJ0aO/5a5MVgUFGS7Hu1P9P03o3fJkDCyw==}
+  d3-zoom@3.0.1:
+    resolution: {integrity: sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==}
     engines: {node: '>=12'}
 
-  d3@7.9.0:
-    resolution: {integrity: sha512-e1U46jVP+w7Iut8Jt8ri1YsPOvFpg46k+K8TpCb0P+zjCkjkPnV7WzfDJzMHy1LnA+wj5pLT1wjO901gLXeEhA==}
+  d3@7.9.2:
+    resolution: {integrity: sha512-ZKb/mONPVKzaO5UlcWcwN8bS4ezvQaYu+bsou+XgNABdGC800kwH651ADTbbTxMPHW13UlvbQafdmJQDk1w7Mg==}
     engines: {node: '>=12'}
 
   dagre-d3-es@7.0.14:
     resolution: {integrity: sha512-P4rFMVq9ESWqmOgK+dlXvOtLwYg0i7u0HBGJER0LZDJT2VHIPAMZ/riPxqJceWMStH5+E61QxFra9kIS3AqdMg==}
-
-  dayjs@1.11.21:
-    resolution: {integrity: sha512-98IT+HOahAisibz/yjKbzuOBwYcjJ7BCLPzARyHiyEBmRz4fatF+KPJszEHXsGYjUG234aH/cOjW1wwTbKUZlA==}
 
   dayjs@1.11.23:
     resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
@@ -708,8 +709,8 @@ packages:
     resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
     engines: {node: '>=20.19.0'}
 
-  dompurify@3.4.12:
-    resolution: {integrity: sha512-zQvGet8Z2sWbQhCmfFz/T5QWH2oBmjnqK3qvOjaqaNLrLEF912WamU+ohnTp0TCep/MFVHpdJuCZEdFOdTnEFg==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   domutils@4.1.2:
     resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
@@ -729,8 +730,8 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-  es-toolkit@1.49.0:
-    resolution: {integrity: sha512-G5iZ6Pc/FNRY/soKZHC+TxGDD83rHUDXxzaWhGCX44vAv/tMs56WMusnm/KMNK+luUPsgA9U28cGr4RDlSzL2g==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
@@ -747,8 +748,11 @@ packages:
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
-  fast-uri@3.1.3:
-    resolution: {integrity: sha512-i70LwGWUduXqzicKXWshooq+sWL1K3WUU5rKZNG/0i3a1OSoX3HqhH5WbWwTmqWfor4urUakGPiRQcleRZTwOg==}
+  fast-uri@3.1.9:
+    resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
+
+  fastdom@1.0.12:
+    resolution: {integrity: sha512-LB+xjSTEbjHE1cWsxu+tN2Xqr1kpi+V9aADI7sVM5ZMaXyYGPHULQMzpJMYqOTULK/73pUkWVzzObFRBkPr+hg==}
 
   free-style@3.1.0:
     resolution: {integrity: sha512-vJujYSIyT30iDoaoeigNAxX4yB1RUrh+N2ZMhIElMr3BvCuGXOw7XNJMEEJkDUeamK2Rnb/IKFGKRKlTWIGRWA==}
@@ -764,8 +768,8 @@ packages:
   github-slugger@2.0.0:
     resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
 
-  graceful-fs@4.2.11:
-    resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
+  graceful-fs@4.2.12:
+    resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
   hachure-fill@0.5.2:
     resolution: {integrity: sha512-3GKBOn+m2LX9iq+JC1064cSFprJY4jL1jCXTcpnfER5HYE2l/4EfWSGzkPa/ZDBmYI0ZOEj5VHV/eKnPGkHuOg==}
@@ -846,8 +850,8 @@ packages:
   layout-base@2.0.1:
     resolution: {integrity: sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg==}
 
-  lib0@0.2.117:
-    resolution: {integrity: sha512-DeXj9X5xDCjgKLU/7RR+/HQEVzuuEUiwldwOGsHK/sfAfELGWEyTcf0x+uOvCvK3O2zPmZePXWL85vtia6GyZw==}
+  lib0@0.2.121:
+    resolution: {integrity: sha512-w86wgI9XTeaTaqkl7SRAKE18in8zsPsYXmAEZZddCNj2LiqPk8x76w8ukr6Y4SroVdPJ35Bq2JqG+rJW3GR+tQ==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -870,8 +874,8 @@ packages:
       react:
         optional: true
 
-  marked-gfm-heading-id@4.1.4:
-    resolution: {integrity: sha512-CspnvVfHSkb/znqdPS4jUR8HtCjq3M/DnrsJCrfLBLvdrgbemmoINKpeWKQYkBiXAoBGejw0cV7xzqrPdup3WA==}
+  marked-gfm-heading-id@4.1.5:
+    resolution: {integrity: sha512-Qv/k3kXnD/gayPsG0xXCke6vWPxs/rAKfqpu6HUE5/hJCD75TCRQJjcCLwXwR3YlFKT8WGi3l3zreIMLSDRV+Q==}
     peerDependencies:
       marked: '>=13 <19'
 
@@ -885,8 +889,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  mermaid@11.16.0:
-    resolution: {integrity: sha512-Zvm3kbstgdpvIJPPItlL7fppIZ3kibvc1oZIGxdvk9t6UFz6flv+Jw7FtRGKwfcI8OckmH04LqG6LlS6X4B1pA==}
+  mermaid@11.17.2:
+    resolution: {integrity: sha512-V6K3C8EBdEsPFZXSKMJe6ppQOENxuHARr9GvHX4hh47lAbhMRD9qf4oEK7LoaRQxULMa80/qt5gHO73aCleBBg==}
 
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
@@ -906,8 +910,8 @@ packages:
     resolution: {integrity: sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==}
     engines: {node: '>=0.10.0'}
 
-  package-manager-detector@1.7.0:
-    resolution: {integrity: sha512-xg1eHpwYL/D/HEdWw2goFZP6vV0FH7W+PZ5rFkGjdIDLtxq7EkzBUeT3m+lndYCt8wKbmofUu1MUdMCXkCk9ZQ==}
+  package-manager-detector@1.10.0:
+    resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
 
   parse-srcset@1.0.2:
     resolution: {integrity: sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q==}
@@ -924,13 +928,13 @@ packages:
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -940,8 +944,8 @@ packages:
   points-on-path@0.2.1:
     resolution: {integrity: sha512-25ClnWWuw7JbWZcgqY/gJ4FQWadKxGWk+3kR/7kD0tCaDtPPMj7oHu2ToLaVhfpnHrZzYby2w6tUA0eOIuUg8g==}
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   process@0.11.10:
@@ -1003,6 +1007,9 @@ packages:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
 
+  strictdom@1.0.1:
+    resolution: {integrity: sha512-cEmp9QeXXRmjj/rVp9oyiqcvyocWab/HaoN4+bwFeZ7QzykJD6L3yD4v12K1x0tHpqRqVpJevN3gW7kyM39Bqg==}
+
   string-width@4.2.3:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
@@ -1011,8 +1018,8 @@ packages:
     resolution: {integrity: sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==}
     engines: {node: '>=8'}
 
-  style-mod@4.1.3:
-    resolution: {integrity: sha512-i/n8VsZydrugj3Iuzll8+x/00GH2vnYsk1eomD8QiRrSAeW6ItbCQDtfXCeJHd0iwiNagqjQkvpvREEPtW3IoQ==}
+  style-mod@4.1.5:
+    resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
 
   stylis@4.4.0:
     resolution: {integrity: sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA==}
@@ -1020,8 +1027,8 @@ packages:
   tabbable@5.3.3:
     resolution: {integrity: sha512-QD9qKY3StfbZqWOPLp0++pOrAVb/HbUi5xCc8cUo4XjP19808oaMiDzn0leBY5mCespIBM0CIZePzZjgzR83kA==}
 
-  tinyexec@1.2.4:
-    resolution: {integrity: sha512-SHf/r48b7vOrjve9PxJo3MN5v5yuyjHvdUcrQffT3WXMUfnGmHDVbC4k3sHJaJTgZCwpUplIaAo5ANtMyp3YHg==}
+  tinyexec@1.5.1:
+    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
 
   topojson-client@3.1.0:
@@ -1054,8 +1061,8 @@ packages:
   util@0.10.4:
     resolution: {integrity: sha512-0Pm9hTQ3se5ll1XihRic3FDIku70C+iHUdT/W926rSgHV5QgXsYbKZN8MSC3tJtSkhuROzvsQjAaFENRXr+19A==}
 
-  uuid@14.0.1:
-    resolution: {integrity: sha512-6ZxzVpzDXDa3bJWaHilVayA+BH/1zmxCJoVgvmqJnid/gPoKHxUrS/aC/T6LGQtNHT+XHG9fXPJB4d+IrU30Ew==}
+  uuid@14.0.3:
+    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
 
   validate.io-array@1.0.6:
@@ -1173,19 +1180,19 @@ packages:
   vega@5.33.1:
     resolution: {integrity: sha512-1fArfVDUqVbb5z8n+/nVQb+VNBzx8svY6CrsyTK4Ujm4yrd9I1auoKxBAPXLCavY1LcrbHUskQbGUP8gXOzyQw==}
 
+  vscode-jsonrpc@10.0.2:
+    resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
+    engines: {node: '>=14.17.0'}
+
   vscode-jsonrpc@8.2.1:
     resolution: {integrity: sha512-kdjOSJ2lLIn7r1rtrMbbNCHjyMPfRnowdKjBQ+mGq6NAW5QY2bEZC/khaC5OR8svbbjvLEaIXkOq45e2X9BIbQ==}
     engines: {node: '>=14.0.0'}
 
-  vscode-jsonrpc@9.0.1:
-    resolution: {integrity: sha512-rfuA6T75H6m5EkbhtEPzre9pT0HPcDI2MMy4+nPFIBks5J8JBAUHD4tRYSgaBOijIEC7SRkC1kKyXTLqbmh9jw==}
-    engines: {node: '>=14.0.0'}
+  vscode-languageserver-protocol@3.18.7:
+    resolution: {integrity: sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g==}
 
-  vscode-languageserver-protocol@3.18.2:
-    resolution: {integrity: sha512-XRyDbT0Pp3sSNti3JmxVEUMySWCSi1hhM+/KUlCy1hV1zmrqpM1OwO12EAki8blhmLuIMpaJrYbo0OzGVfK2Qg==}
-
-  vscode-languageserver-types@3.18.0:
-    resolution: {integrity: sha512-8TsGPNMIMiiBdkORgRSvLjuiEIiAFtO+KssmYWxQ+uSVvlf7RjK8YKCOjPzZ+YA04jXEV7+7LvkSmHkhpNS99g==}
+  vscode-languageserver-types@3.18.6:
+    resolution: {integrity: sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==}
 
   vscode-ws-jsonrpc@1.0.2:
     resolution: {integrity: sha512-09OpRC0RcqZs4DleJRgs+R+7gQkwb4tgvsL43lzVZwW4N5NO3H/9sLNeKPBt83k7WyA8qBZjrzM6X7tKFpFrjQ==}
@@ -1203,8 +1210,8 @@ packages:
     resolution: {integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==}
     engines: {node: '>=10'}
 
-  ws@8.21.1:
-    resolution: {integrity: sha512-+0NTnW77fFN/DjQi6k/Sq/Yvk4Sgajw7urW8V+asjXnRgDs9gyGkdb7EzgfhA4goXsRIZKE28fzIXBHEzhuiWw==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1233,179 +1240,182 @@ packages:
     resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
     engines: {node: '>=12'}
 
-  yjs@13.6.31:
-    resolution: {integrity: sha512-Eq+5BRfbeGyqGVrTJL3bEcr8gKkxPuyuoHmAwpk52fDb8kOVMrfVSTRPd6yiGgX5Fskb96qCRjzjbRjrL4YEnw==}
+  yjs@13.6.33:
+    resolution: {integrity: sha512-q/UYvr1gOk4XII+Cu1CW2dINjYqJJFifTzogEaIARznrvX7uOlHsdTEXcnOBMuIsrCGEEKdNxi74kyMLZlKVfw==}
     engines: {node: '>=16.0.0', npm: '>=8.0.0'}
 
 snapshots:
 
-  '@antfu/install-pkg@1.1.0':
+  '@antfu/install-pkg@2.1.0':
     dependencies:
-      package-manager-detector: 1.7.0
-      tinyexec: 1.2.4
+      package-manager-detector: 1.10.0
+      tinyexec: 1.5.1
 
   '@braintree/sanitize-url@7.1.2': {}
 
   '@chevrotain/types@11.1.2': {}
 
-  '@codemirror/autocomplete@6.20.3':
+  '@codemirror/autocomplete@6.20.4':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
 
-  '@codemirror/commands@6.10.4':
+  '@codemirror/commands@6.11.2':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
 
   '@codemirror/lang-cpp@6.0.3':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@lezer/cpp': 1.1.6
 
   '@codemirror/lang-css@6.3.1':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@lezer/common': 1.5.2
-      '@lezer/css': 1.3.4
+      '@lezer/common': 1.5.7
+      '@lezer/css': 1.3.9
 
-  '@codemirror/lang-html@6.4.11':
+  '@codemirror/lang-html@6.4.12':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
+      '@codemirror/autocomplete': 6.20.4
       '@codemirror/lang-css': 6.3.1
       '@codemirror/lang-javascript': 6.2.5
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
-      '@lezer/css': 1.3.4
-      '@lezer/html': 1.3.13
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/css': 1.3.9
+      '@lezer/html': 1.3.14
 
-  '@codemirror/lang-java@6.0.2':
+  '@codemirror/lang-java@6.0.3':
     dependencies:
-      '@codemirror/language': 6.12.4
-      '@lezer/java': 1.1.3
+      '@codemirror/language': 6.13.1
+      '@lezer/java': 1.2.4
 
   '@codemirror/lang-javascript@6.2.5':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
-      '@codemirror/lint': 6.9.7
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.8
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
-      '@lezer/javascript': 1.5.4
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/javascript': 1.5.8
 
   '@codemirror/lang-json@6.0.2':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@lezer/json': 1.0.3
 
-  '@codemirror/lang-markdown@6.5.1':
+  '@codemirror/lang-markdown@6.5.3':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/lang-html': 6.4.11
-      '@codemirror/language': 6.12.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/lang-html': 6.4.12
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
-      '@lezer/markdown': 1.7.2
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/markdown': 1.8.3
 
   '@codemirror/lang-php@6.0.2':
     dependencies:
-      '@codemirror/lang-html': 6.4.11
-      '@codemirror/language': 6.12.4
+      '@codemirror/lang-html': 6.4.12
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@lezer/common': 1.5.2
-      '@lezer/php': 1.0.5
+      '@lezer/common': 1.5.7
+      '@lezer/php': 1.0.6
 
   '@codemirror/lang-python@6.2.1':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@lezer/common': 1.5.2
-      '@lezer/python': 1.1.19
+      '@lezer/common': 1.5.7
+      '@lezer/python': 1.1.22
 
   '@codemirror/lang-rust@6.0.2':
     dependencies:
-      '@codemirror/language': 6.12.4
-      '@lezer/rust': 1.0.2
+      '@codemirror/language': 6.13.1
+      '@lezer/rust': 1.0.3
 
   '@codemirror/lang-sql@6.10.0':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
   '@codemirror/lang-wast@6.0.2':
     dependencies:
-      '@codemirror/language': 6.12.4
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@codemirror/language': 6.13.1
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
   '@codemirror/lang-xml@6.1.0':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
-      '@lezer/xml': 1.0.6
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/xml': 1.0.7
 
-  '@codemirror/language@6.12.4':
+  '@codemirror/language@6.13.1':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
-      style-mod: 4.1.3
+      '@codemirror/streamparser': 6.0.0
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
+      style-mod: 4.1.5
 
-  '@codemirror/legacy-modes@6.5.3':
+  '@codemirror/legacy-modes@6.5.5':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/streamparser': 6.0.0
 
-  '@codemirror/lint@6.9.7':
+  '@codemirror/lint@6.9.8':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       crelt: 1.0.7
 
-  '@codemirror/search@6.7.1':
+  '@codemirror/search@6.7.3':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
     dependencies:
-      '@marijn/find-cluster-break': 1.0.3
+      '@marijn/find-cluster-break': 1.0.4
 
-  '@codemirror/view@6.44.2':
+  '@codemirror/streamparser@6.0.0': {}
+
+  '@codemirror/view@6.44.3':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
-      style-mod: 4.1.3
+      style-mod: 4.1.5
       w3c-keyname: 2.2.8
 
   '@fortawesome/fontawesome-free@5.15.4': {}
 
   '@iconify/types@2.0.0': {}
 
-  '@iconify/utils@3.1.4':
+  '@iconify/utils@3.1.8':
     dependencies:
-      '@antfu/install-pkg': 1.1.0
+      '@antfu/install-pkg': 2.1.0
       '@iconify/types': 2.0.0
       import-meta-resolve: 4.2.0
 
@@ -1421,27 +1431,27 @@ snapshots:
       '@microsoft/fast-foundation': 2.50.0
       '@microsoft/fast-web-utilities': 5.4.1
 
-  '@jupyter/ydoc@4.1.1':
+  '@jupyter/ydoc@4.2.1':
     dependencies:
-      '@jupyterlab/nbformat': 4.6.1
+      '@jupyterlab/nbformat': 4.7.0
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/signaling': 2.1.6
-      y-protocols: 1.0.7(yjs@13.6.31)
-      yjs: 13.6.31
+      y-protocols: 1.0.7(yjs@13.6.33)
+      yjs: 13.6.33
 
-  '@jupyterlab/application@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/application@4.7.0(react@18.3.1)':
     dependencies:
       '@fortawesome/fontawesome-free': 5.15.4
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/application': 2.4.12
       '@lumino/commands': 2.3.4
@@ -1457,17 +1467,17 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/apputils@4.8.0-rc.0':
+  '@jupyterlab/apputils@4.8.0':
     dependencies:
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
@@ -1477,19 +1487,19 @@ snapshots:
       '@lumino/signaling': 2.1.6
       '@lumino/virtualdom': 2.0.5
       '@lumino/widgets': 2.11.0
-      '@types/react': 18.3.31
+      '@types/react': 18.3.33
       react: 18.3.1
       sanitize-html: 2.18.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/attachments@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/attachments@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime-interfaces': 3.15.0
       '@lumino/disposable': 2.1.6
       '@lumino/signaling': 2.1.6
     transitivePeerDependencies:
@@ -1497,26 +1507,26 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/cells@4.7.0-rc.0':
+  '@jupyterlab/cells@4.7.0':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/attachments': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/documentsearch': 4.7.0-rc.0
-      '@jupyterlab/filebrowser': 4.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/outputarea': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/toc': 6.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@codemirror/view': 6.44.3
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/attachments': 4.7.0(react@18.3.1)
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/documentsearch': 4.7.0
+      '@jupyterlab/filebrowser': 4.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/outputarea': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/toc': 6.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/domutils': 2.0.5
@@ -1531,17 +1541,17 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/codeeditor@4.7.0-rc.0':
+  '@jupyterlab/codeeditor@4.7.0':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/dragdrop': 2.1.9
@@ -1553,65 +1563,65 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/codemirror@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/codemirror@4.7.0(react@18.3.1)':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/commands': 6.10.4
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.2
       '@codemirror/lang-cpp': 6.0.3
       '@codemirror/lang-css': 6.3.1
-      '@codemirror/lang-html': 6.4.11
-      '@codemirror/lang-java': 6.0.2
+      '@codemirror/lang-html': 6.4.12
+      '@codemirror/lang-java': 6.0.3
       '@codemirror/lang-javascript': 6.2.5
       '@codemirror/lang-json': 6.0.2
-      '@codemirror/lang-markdown': 6.5.1
+      '@codemirror/lang-markdown': 6.5.3
       '@codemirror/lang-php': 6.0.2
       '@codemirror/lang-python': 6.2.1
       '@codemirror/lang-rust': 6.0.2
       '@codemirror/lang-sql': 6.10.0
       '@codemirror/lang-wast': 6.0.2
       '@codemirror/lang-xml': 6.1.0
-      '@codemirror/language': 6.12.4
-      '@codemirror/legacy-modes': 6.5.3
-      '@codemirror/search': 6.7.1
+      '@codemirror/language': 6.13.1
+      '@codemirror/legacy-modes': 6.5.5
+      '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/documentsearch': 4.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@lezer/common': 1.5.2
-      '@lezer/generator': 1.8.0
-      '@lezer/highlight': 1.2.3
-      '@lezer/markdown': 1.7.2
+      '@codemirror/view': 6.44.3
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/documentsearch': 4.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@lezer/common': 1.5.7
+      '@lezer/generator': 1.8.1
+      '@lezer/highlight': 1.2.5
+      '@lezer/markdown': 1.8.3
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/signaling': 2.1.6
       '@plutojl/lang-julia': 1.2.0
-      yjs: 13.6.31
+      yjs: 13.6.33
     transitivePeerDependencies:
       - bufferutil
       - react
       - utf-8-validate
 
-  '@jupyterlab/completer@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/completer@4.7.0(react@18.3.1)':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@codemirror/view': 6.44.3
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1624,21 +1634,21 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/console@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/console@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/cells': 4.7.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/outputarea': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/cells': 4.7.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/outputarea': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/dragdrop': 2.1.9
@@ -1650,7 +1660,7 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/coreutils@6.7.0-rc.0':
+  '@jupyterlab/coreutils@6.7.0':
     dependencies:
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1658,29 +1668,29 @@ snapshots:
       path-browserify: 1.0.1
       url-parse: 1.5.10
 
-  '@jupyterlab/debugger@4.7.0-rc.0':
+  '@jupyterlab/debugger@4.7.0':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       '@jupyter/react-components': 0.17.1
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/application': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/cells': 4.7.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/completer': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/console': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/fileeditor': 4.7.0-rc.0
-      '@jupyterlab/notebook': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/application': 4.7.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/cells': 4.7.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/completer': 4.7.0(react@18.3.1)
+      '@jupyterlab/console': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/fileeditor': 4.7.0
+      '@jupyterlab/notebook': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
@@ -1696,17 +1706,17 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/docmanager@4.7.0-rc.0':
+  '@jupyterlab/docmanager@4.7.0':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1720,18 +1730,18 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/docregistry@4.7.0-rc.0':
+  '@jupyterlab/docregistry@4.7.0':
     dependencies:
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1744,11 +1754,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/documentsearch@4.7.0-rc.0':
+  '@jupyterlab/documentsearch@4.7.0':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1761,17 +1771,17 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/filebrowser@4.7.0-rc.0':
+  '@jupyterlab/filebrowser@4.7.0':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docmanager': 4.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docmanager': 4.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1787,21 +1797,21 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/fileeditor@4.7.0-rc.0':
+  '@jupyterlab/fileeditor@4.7.0':
     dependencies:
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/documentsearch': 4.7.0-rc.0
-      '@jupyterlab/lsp': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/toc': 6.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/documentsearch': 4.7.0
+      '@jupyterlab/lsp': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/toc': 6.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
       '@lumino/messaging': 2.0.5
@@ -1811,19 +1821,19 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/galata@5.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/galata@5.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/application': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/debugger': 4.7.0-rc.0
-      '@jupyterlab/docmanager': 4.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/notebook': 4.7.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/application': 4.7.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/debugger': 4.7.0
+      '@jupyterlab/docmanager': 4.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/notebook': 4.7.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
-      '@playwright/test': 1.65.2
+      '@playwright/test': 1.66.0
       fs-extra: 10.1.0
       json5: 2.2.3
       path: 0.12.7
@@ -1836,86 +1846,82 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/lsp@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/lsp@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/signaling': 2.1.6
       '@lumino/widgets': 2.11.0
       vscode-jsonrpc: 8.2.1
-      vscode-languageserver-protocol: 3.18.2
+      vscode-languageserver-protocol: 3.18.7
       vscode-ws-jsonrpc: 1.0.2
     transitivePeerDependencies:
       - bufferutil
       - react
       - utf-8-validate
 
-  '@jupyterlab/markedparser-extension@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/markedparser-extension@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/application': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/mermaid': 4.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/application': 4.7.0(react@18.3.1)
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/mermaid': 4.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       marked: 17.0.6
-      marked-gfm-heading-id: 4.1.4(marked@17.0.6)
+      marked-gfm-heading-id: 4.1.5(marked@17.0.6)
     transitivePeerDependencies:
       - bufferutil
       - react
       - utf-8-validate
 
-  '@jupyterlab/mermaid@4.7.0-rc.0':
+  '@jupyterlab/mermaid@4.7.0':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
       '@lumino/coreutils': 2.2.3
       '@lumino/signaling': 2.1.6
       '@lumino/widgets': 2.11.0
-      '@mermaid-js/layout-elk': 0.2.2(mermaid@11.16.0)
-      mermaid: 11.16.0
+      '@mermaid-js/layout-elk': 0.2.3(mermaid@11.17.2)
+      mermaid: 11.17.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/nbformat@4.6.1':
+  '@jupyterlab/nbformat@4.7.0':
     dependencies:
       '@lumino/coreutils': 2.2.3
 
-  '@jupyterlab/nbformat@4.7.0-rc.0':
+  '@jupyterlab/notebook@4.7.0':
     dependencies:
-      '@lumino/coreutils': 2.2.3
-
-  '@jupyterlab/notebook@4.7.0-rc.0':
-    dependencies:
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/cells': 4.7.0-rc.0
-      '@jupyterlab/codeeditor': 4.7.0-rc.0
-      '@jupyterlab/codemirror': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/documentsearch': 4.7.0-rc.0
-      '@jupyterlab/lsp': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/markedparser-extension': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/outputarea': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statusbar': 4.7.0-rc.0
-      '@jupyterlab/toc': 6.7.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/cells': 4.7.0
+      '@jupyterlab/codeeditor': 4.7.0
+      '@jupyterlab/codemirror': 4.7.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/documentsearch': 4.7.0
+      '@jupyterlab/lsp': 4.7.0(react@18.3.1)
+      '@jupyterlab/markedparser-extension': 4.7.0(react@18.3.1)
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/outputarea': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
+      '@jupyterlab/statusbar': 4.7.0
+      '@jupyterlab/toc': 6.7.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
@@ -1933,7 +1939,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/observables@5.7.0-rc.0':
+  '@jupyterlab/observables@5.7.0':
     dependencies:
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
@@ -1941,15 +1947,15 @@ snapshots:
       '@lumino/messaging': 2.0.5
       '@lumino/signaling': 2.1.6
 
-  '@jupyterlab/outputarea@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/outputarea@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -1962,20 +1968,20 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/rendermime-interfaces@3.15.0-rc.0':
+  '@jupyterlab/rendermime-interfaces@3.15.0':
     dependencies:
       '@lumino/coreutils': 2.2.3
       '@lumino/widgets': 2.11.0
 
-  '@jupyterlab/rendermime@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/rendermime@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       '@lumino/messaging': 2.0.5
       '@lumino/signaling': 2.1.6
@@ -1985,30 +1991,30 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@jupyterlab/services@7.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/services@7.7.0(react@18.3.1)':
     dependencies:
-      '@jupyter/ydoc': 4.1.1
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/settingregistry': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
+      '@jupyter/ydoc': 4.2.1
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/settingregistry': 4.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/polling': 2.1.6
       '@lumino/properties': 2.0.5
       '@lumino/signaling': 2.1.6
-      ws: 8.21.1
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - react
       - utf-8-validate
 
-  '@jupyterlab/settingregistry@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/settingregistry@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/nbformat': 4.7.0-rc.0
-      '@jupyterlab/statedb': 4.7.0-rc.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/nbformat': 4.7.0
+      '@jupyterlab/statedb': 4.7.0
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -2019,7 +2025,7 @@ snapshots:
       json5: 2.2.3
       react: 18.3.1
 
-  '@jupyterlab/statedb@4.7.0-rc.0':
+  '@jupyterlab/statedb@4.7.0':
     dependencies:
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
@@ -2027,10 +2033,10 @@ snapshots:
       '@lumino/properties': 2.0.5
       '@lumino/signaling': 2.1.6
 
-  '@jupyterlab/statusbar@4.7.0-rc.0':
+  '@jupyterlab/statusbar@4.7.0':
     dependencies:
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
@@ -2042,17 +2048,17 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/toc@6.7.0-rc.0':
+  '@jupyterlab/toc@6.7.0':
     dependencies:
       '@jupyter/react-components': 0.17.1
-      '@jupyterlab/apputils': 4.8.0-rc.0
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/docregistry': 4.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/ui-components': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/apputils': 4.8.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/docregistry': 4.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime': 4.7.0(react@18.3.1)
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
+      '@jupyterlab/ui-components': 4.7.0(react@18.3.1)
       '@lumino/coreutils': 2.2.3
       '@lumino/disposable': 2.1.6
       '@lumino/messaging': 2.0.5
@@ -2063,26 +2069,26 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@jupyterlab/translation@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/translation@4.7.0(react@18.3.1)':
     dependencies:
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/services': 7.7.0-rc.0(react@18.3.1)
-      '@jupyterlab/statedb': 4.7.0-rc.0
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/services': 7.7.0(react@18.3.1)
+      '@jupyterlab/statedb': 4.7.0
       '@lumino/coreutils': 2.2.3
     transitivePeerDependencies:
       - bufferutil
       - react
       - utf-8-validate
 
-  '@jupyterlab/ui-components@4.7.0-rc.0(react@18.3.1)':
+  '@jupyterlab/ui-components@4.7.0(react@18.3.1)':
     dependencies:
       '@jupyter/react-components': 0.17.1
       '@jupyter/web-components': 0.17.1
-      '@jupyterlab/coreutils': 6.7.0-rc.0
-      '@jupyterlab/observables': 5.7.0-rc.0
-      '@jupyterlab/rendermime-interfaces': 3.15.0-rc.0
-      '@jupyterlab/translation': 4.7.0-rc.0(react@18.3.1)
+      '@jupyterlab/coreutils': 6.7.0
+      '@jupyterlab/observables': 5.7.0
+      '@jupyterlab/rendermime-interfaces': 3.15.0
+      '@jupyterlab/translation': 4.7.0(react@18.3.1)
       '@lumino/algorithm': 2.0.5
       '@lumino/commands': 2.3.4
       '@lumino/coreutils': 2.2.3
@@ -2102,85 +2108,85 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@lezer/common@1.5.2': {}
+  '@lezer/common@1.5.7': {}
 
   '@lezer/cpp@1.1.6':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/css@1.3.4':
+  '@lezer/css@1.3.9':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/generator@1.8.0':
+  '@lezer/generator@1.8.1':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/lr': 1.4.14
 
-  '@lezer/highlight@1.2.3':
+  '@lezer/highlight@1.2.5':
     dependencies:
-      '@lezer/common': 1.5.2
+      '@lezer/common': 1.5.7
 
-  '@lezer/html@1.3.13':
+  '@lezer/html@1.3.14':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/java@1.1.3':
+  '@lezer/java@1.2.4':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/javascript@1.5.4':
+  '@lezer/javascript@1.5.8':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
   '@lezer/json@1.0.3':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/lr@1.4.10':
+  '@lezer/lr@1.4.14':
     dependencies:
-      '@lezer/common': 1.5.2
+      '@lezer/common': 1.5.7
 
-  '@lezer/markdown@1.7.2':
+  '@lezer/markdown@1.8.3':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
 
-  '@lezer/php@1.0.5':
+  '@lezer/php@1.0.6':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/python@1.1.19':
+  '@lezer/python@1.1.22':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/rust@1.0.2':
+  '@lezer/rust@1.0.3':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
-  '@lezer/xml@1.0.6':
+  '@lezer/xml@1.0.7':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
   '@lumino/algorithm@2.0.5': {}
 
@@ -2269,15 +2275,15 @@ snapshots:
       '@lumino/signaling': 2.1.6
       '@lumino/virtualdom': 2.0.5
 
-  '@marijn/find-cluster-break@1.0.3': {}
+  '@marijn/find-cluster-break@1.0.4': {}
 
-  '@mermaid-js/layout-elk@0.2.2(mermaid@11.16.0)':
+  '@mermaid-js/layout-elk@0.2.3(mermaid@11.17.2)':
     dependencies:
-      d3: 7.9.0
+      d3: 7.9.2
       elkjs: 0.9.3
-      mermaid: 11.16.0
+      mermaid: 11.17.2
 
-  '@mermaid-js/parser@1.2.0':
+  '@mermaid-js/parser@1.2.1':
     dependencies:
       '@chevrotain/types': 11.1.2
 
@@ -2296,22 +2302,22 @@ snapshots:
     dependencies:
       exenv-es6: 1.1.1
 
-  '@playwright/test@1.65.2':
+  '@playwright/test@1.66.0':
     dependencies:
-      playwright: 1.65.2
+      playwright: 1.66.0
 
   '@plutojl/lang-julia@1.2.0':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
-      '@lezer/common': 1.5.2
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@lezer/common': 1.5.7
       '@plutojl/lezer-julia': 1.2.0
 
   '@plutojl/lezer-julia@1.2.0':
     dependencies:
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.14
 
   '@rjsf/core@5.24.13(@rjsf/utils@5.24.13(react@18.3.1))(react@18.3.1)':
     dependencies:
@@ -2335,11 +2341,11 @@ snapshots:
 
   '@types/d3-axis@3.0.6':
     dependencies:
-      '@types/d3-selection': 3.0.11
+      '@types/d3-selection': 3.0.14
 
   '@types/d3-brush@3.0.6':
     dependencies:
-      '@types/d3-selection': 3.0.11
+      '@types/d3-selection': 3.0.14
 
   '@types/d3-chord@3.0.6': {}
 
@@ -2356,7 +2362,7 @@ snapshots:
 
   '@types/d3-drag@3.0.7':
     dependencies:
-      '@types/d3-selection': 3.0.11
+      '@types/d3-selection': 3.0.14
 
   '@types/d3-dsv@3.0.7': {}
 
@@ -2370,7 +2376,7 @@ snapshots:
 
   '@types/d3-format@3.0.4': {}
 
-  '@types/d3-geo@3.1.0':
+  '@types/d3-geo@3.1.1':
     dependencies:
       '@types/geojson': 7946.0.16
 
@@ -2394,9 +2400,9 @@ snapshots:
     dependencies:
       '@types/d3-time': 3.0.4
 
-  '@types/d3-selection@3.0.11': {}
+  '@types/d3-selection@3.0.14': {}
 
-  '@types/d3-shape@3.1.8':
+  '@types/d3-shape@3.2.0':
     dependencies:
       '@types/d3-path': 3.1.1
 
@@ -2408,12 +2414,12 @@ snapshots:
 
   '@types/d3-transition@3.0.9':
     dependencies:
-      '@types/d3-selection': 3.0.11
+      '@types/d3-selection': 3.0.14
 
-  '@types/d3-zoom@3.0.8':
+  '@types/d3-zoom@3.0.9':
     dependencies:
       '@types/d3-interpolate': 3.0.4
-      '@types/d3-selection': 3.0.11
+      '@types/d3-selection': 3.0.14
 
   '@types/d3@7.4.3':
     dependencies:
@@ -2431,7 +2437,7 @@ snapshots:
       '@types/d3-fetch': 3.0.7
       '@types/d3-force': 3.0.10
       '@types/d3-format': 3.0.4
-      '@types/d3-geo': 3.1.0
+      '@types/d3-geo': 3.1.1
       '@types/d3-hierarchy': 3.1.7
       '@types/d3-interpolate': 3.0.4
       '@types/d3-path': 3.1.1
@@ -2440,15 +2446,15 @@ snapshots:
       '@types/d3-random': 3.0.4
       '@types/d3-scale': 4.0.9
       '@types/d3-scale-chromatic': 3.1.0
-      '@types/d3-selection': 3.0.11
-      '@types/d3-shape': 3.1.8
+      '@types/d3-selection': 3.0.14
+      '@types/d3-shape': 3.2.0
       '@types/d3-time': 3.0.4
       '@types/d3-time-format': 4.0.3
       '@types/d3-timer': 3.0.2
       '@types/d3-transition': 3.0.9
-      '@types/d3-zoom': 3.0.8
+      '@types/d3-zoom': 3.0.9
 
-  '@types/estree@1.0.9': {}
+  '@types/estree@1.0.11': {}
 
   '@types/geojson@7946.0.16': {}
 
@@ -2456,25 +2462,25 @@ snapshots:
 
   '@types/prop-types@15.7.15': {}
 
-  '@types/react@18.3.31':
+  '@types/react@18.3.33':
     dependencies:
       '@types/prop-types': 15.7.15
-      csstype: 3.2.3
+      csstype: 3.2.4
 
   '@types/trusted-types@2.0.7':
     optional: true
 
   '@upsetjs/venn.js@2.0.0':
     optionalDependencies:
-      d3-selection: 3.0.0
-      d3-transition: 3.0.1(d3-selection@3.0.0)
+      d3-selection: 3.0.1
+      d3-transition: 3.0.2(d3-selection@3.0.1)
 
   '@vscode/debugprotocol@1.68.0': {}
 
   ajv@8.20.0:
     dependencies:
       fast-deep-equal: 3.1.3
-      fast-uri: 3.1.3
+      fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
@@ -2527,19 +2533,19 @@ snapshots:
 
   csstype@3.0.10: {}
 
-  csstype@3.2.3: {}
+  csstype@3.2.4: {}
 
-  cytoscape-cose-bilkent@4.1.0(cytoscape@3.34.0):
+  cytoscape-cose-bilkent@4.1.0(cytoscape@3.35.1):
     dependencies:
       cose-base: 1.0.3
-      cytoscape: 3.34.0
+      cytoscape: 3.35.1
 
-  cytoscape-fcose@2.2.0(cytoscape@3.34.0):
+  cytoscape-fcose@2.2.0(cytoscape@3.35.1):
     dependencies:
       cose-base: 2.2.0
-      cytoscape: 3.34.0
+      cytoscape: 3.35.1
 
-  cytoscape@3.34.0: {}
+  cytoscape@3.35.1: {}
 
   d3-array@2.12.1:
     dependencies:
@@ -2549,177 +2555,180 @@ snapshots:
     dependencies:
       internmap: 2.0.3
 
-  d3-axis@3.0.0: {}
-
-  d3-brush@3.0.0:
+  d3-array@3.2.5:
     dependencies:
-      d3-dispatch: 3.0.1
-      d3-drag: 3.0.0
-      d3-interpolate: 3.0.1
-      d3-selection: 3.0.0
-      d3-transition: 3.0.1(d3-selection@3.0.0)
+      internmap: 2.0.3
 
-  d3-chord@3.0.1:
+  d3-axis@3.0.1: {}
+
+  d3-brush@3.0.1:
     dependencies:
-      d3-path: 3.1.0
+      d3-dispatch: 3.0.2
+      d3-drag: 3.0.1
+      d3-interpolate: 3.0.2
+      d3-selection: 3.0.1
+      d3-transition: 3.0.2(d3-selection@3.0.1)
 
-  d3-color@3.1.0: {}
-
-  d3-contour@4.0.2:
+  d3-chord@3.0.2:
     dependencies:
-      d3-array: 3.2.4
+      d3-path: 3.1.1
 
-  d3-delaunay@6.0.4:
+  d3-color@3.1.1: {}
+
+  d3-contour@4.0.3:
+    dependencies:
+      d3-array: 3.2.5
+
+  d3-delaunay@6.0.6:
     dependencies:
       delaunator: 5.1.0
 
-  d3-dispatch@3.0.1: {}
+  d3-dispatch@3.0.2: {}
 
-  d3-drag@3.0.0:
+  d3-drag@3.0.1:
     dependencies:
-      d3-dispatch: 3.0.1
-      d3-selection: 3.0.0
+      d3-dispatch: 3.0.2
+      d3-selection: 3.0.1
 
-  d3-dsv@3.0.1:
+  d3-dsv@3.0.2:
     dependencies:
       commander: 7.2.0
       iconv-lite: 0.6.3
       rw: 1.3.3
 
-  d3-ease@3.0.1: {}
+  d3-ease@3.0.2: {}
 
-  d3-fetch@3.0.1:
+  d3-fetch@3.0.2:
     dependencies:
-      d3-dsv: 3.0.1
+      d3-dsv: 3.0.2
 
-  d3-force@3.0.0:
+  d3-force@3.0.1:
     dependencies:
-      d3-dispatch: 3.0.1
-      d3-quadtree: 3.0.1
-      d3-timer: 3.0.1
+      d3-dispatch: 3.0.2
+      d3-quadtree: 3.0.2
+      d3-timer: 3.0.2
 
-  d3-format@3.1.2: {}
+  d3-format@3.1.3: {}
 
-  d3-geo-projection@4.0.0:
+  d3-geo-projection@4.0.1:
     dependencies:
       commander: 7.2.0
-      d3-array: 3.2.4
-      d3-geo: 3.1.1
+      d3-array: 3.2.5
+      d3-geo: 3.1.2
 
-  d3-geo@3.1.1:
+  d3-geo@3.1.2:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
 
-  d3-hierarchy@3.1.2: {}
+  d3-hierarchy@3.1.3: {}
 
-  d3-interpolate@3.0.1:
+  d3-interpolate@3.0.2:
     dependencies:
-      d3-color: 3.1.0
+      d3-color: 3.1.1
 
   d3-path@1.0.9: {}
 
-  d3-path@3.1.0: {}
+  d3-path@3.1.1: {}
 
-  d3-polygon@3.0.1: {}
+  d3-polygon@3.0.2: {}
 
-  d3-quadtree@3.0.1: {}
+  d3-quadtree@3.0.2: {}
 
-  d3-random@3.0.1: {}
+  d3-random@3.0.2: {}
 
   d3-sankey@0.12.3:
     dependencies:
       d3-array: 2.12.1
       d3-shape: 1.3.7
 
-  d3-scale-chromatic@3.1.0:
+  d3-scale-chromatic@3.1.1:
     dependencies:
-      d3-color: 3.1.0
-      d3-interpolate: 3.0.1
+      d3-color: 3.1.1
+      d3-interpolate: 3.0.2
+      d3-scale: 4.0.3
 
-  d3-scale@4.0.2:
+  d3-scale@4.0.3:
     dependencies:
-      d3-array: 3.2.4
-      d3-format: 3.1.2
-      d3-interpolate: 3.0.1
-      d3-time: 3.1.0
-      d3-time-format: 4.1.0
+      d3-array: 3.2.5
+      d3-format: 3.1.3
+      d3-interpolate: 3.0.2
+      d3-time: 3.1.1
+      d3-time-format: 4.1.1
 
-  d3-selection@3.0.0: {}
+  d3-selection@3.0.1: {}
 
   d3-shape@1.3.7:
     dependencies:
       d3-path: 1.0.9
 
-  d3-shape@3.2.0:
+  d3-shape@3.2.1:
     dependencies:
-      d3-path: 3.1.0
+      d3-path: 3.1.1
 
-  d3-time-format@4.1.0:
+  d3-time-format@4.1.1:
     dependencies:
-      d3-time: 3.1.0
+      d3-time: 3.1.1
 
-  d3-time@3.1.0:
+  d3-time@3.1.1:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
 
-  d3-timer@3.0.1: {}
+  d3-timer@3.0.2: {}
 
-  d3-transition@3.0.1(d3-selection@3.0.0):
+  d3-transition@3.0.2(d3-selection@3.0.1):
     dependencies:
-      d3-color: 3.1.0
-      d3-dispatch: 3.0.1
-      d3-ease: 3.0.1
-      d3-interpolate: 3.0.1
-      d3-selection: 3.0.0
-      d3-timer: 3.0.1
+      d3-color: 3.1.1
+      d3-dispatch: 3.0.2
+      d3-ease: 3.0.2
+      d3-interpolate: 3.0.2
+      d3-selection: 3.0.1
+      d3-timer: 3.0.2
 
-  d3-zoom@3.0.0:
+  d3-zoom@3.0.1:
     dependencies:
-      d3-dispatch: 3.0.1
-      d3-drag: 3.0.0
-      d3-interpolate: 3.0.1
-      d3-selection: 3.0.0
-      d3-transition: 3.0.1(d3-selection@3.0.0)
+      d3-dispatch: 3.0.2
+      d3-drag: 3.0.1
+      d3-interpolate: 3.0.2
+      d3-selection: 3.0.1
+      d3-transition: 3.0.2(d3-selection@3.0.1)
 
-  d3@7.9.0:
+  d3@7.9.2:
     dependencies:
-      d3-array: 3.2.4
-      d3-axis: 3.0.0
-      d3-brush: 3.0.0
-      d3-chord: 3.0.1
-      d3-color: 3.1.0
-      d3-contour: 4.0.2
-      d3-delaunay: 6.0.4
-      d3-dispatch: 3.0.1
-      d3-drag: 3.0.0
-      d3-dsv: 3.0.1
-      d3-ease: 3.0.1
-      d3-fetch: 3.0.1
-      d3-force: 3.0.0
-      d3-format: 3.1.2
-      d3-geo: 3.1.1
-      d3-hierarchy: 3.1.2
-      d3-interpolate: 3.0.1
-      d3-path: 3.1.0
-      d3-polygon: 3.0.1
-      d3-quadtree: 3.0.1
-      d3-random: 3.0.1
-      d3-scale: 4.0.2
-      d3-scale-chromatic: 3.1.0
-      d3-selection: 3.0.0
-      d3-shape: 3.2.0
-      d3-time: 3.1.0
-      d3-time-format: 4.1.0
-      d3-timer: 3.0.1
-      d3-transition: 3.0.1(d3-selection@3.0.0)
-      d3-zoom: 3.0.0
+      d3-array: 3.2.5
+      d3-axis: 3.0.1
+      d3-brush: 3.0.1
+      d3-chord: 3.0.2
+      d3-color: 3.1.1
+      d3-contour: 4.0.3
+      d3-delaunay: 6.0.6
+      d3-dispatch: 3.0.2
+      d3-drag: 3.0.1
+      d3-dsv: 3.0.2
+      d3-ease: 3.0.2
+      d3-fetch: 3.0.2
+      d3-force: 3.0.1
+      d3-format: 3.1.3
+      d3-geo: 3.1.2
+      d3-hierarchy: 3.1.3
+      d3-interpolate: 3.0.2
+      d3-path: 3.1.1
+      d3-polygon: 3.0.2
+      d3-quadtree: 3.0.2
+      d3-random: 3.0.2
+      d3-scale: 4.0.3
+      d3-scale-chromatic: 3.1.1
+      d3-selection: 3.0.1
+      d3-shape: 3.2.1
+      d3-time: 3.1.1
+      d3-time-format: 4.1.1
+      d3-timer: 3.0.2
+      d3-transition: 3.0.2(d3-selection@3.0.1)
+      d3-zoom: 3.0.1
 
   dagre-d3-es@7.0.14:
     dependencies:
-      d3: 7.9.0
+      d3: 7.9.2
       lodash-es: 4.18.1
-
-  dayjs@1.11.21: {}
 
   dayjs@1.11.23: {}
 
@@ -2739,7 +2748,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  dompurify@3.4.12:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -2757,7 +2766,7 @@ snapshots:
 
   entities@9.0.0: {}
 
-  es-toolkit@1.49.0: {}
+  es-toolkit@1.54.0: {}
 
   escalade@3.2.0: {}
 
@@ -2767,13 +2776,17 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
-  fast-uri@3.1.3: {}
+  fast-uri@3.1.9: {}
+
+  fastdom@1.0.12:
+    dependencies:
+      strictdom: 1.0.1
 
   free-style@3.1.0: {}
 
   fs-extra@10.1.0:
     dependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
       jsonfile: 6.2.1
       universalify: 2.0.1
 
@@ -2781,7 +2794,7 @@ snapshots:
 
   github-slugger@2.0.0: {}
 
-  graceful-fs@4.2.11: {}
+  graceful-fs@4.2.12: {}
 
   hachure-fill@0.5.2: {}
 
@@ -2832,7 +2845,7 @@ snapshots:
     dependencies:
       universalify: 2.0.1
     optionalDependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
 
   jsonpointer@5.0.1: {}
 
@@ -2850,7 +2863,7 @@ snapshots:
 
   layout-base@2.0.1: {}
 
-  lib0@0.2.117:
+  lib0@0.2.121:
     dependencies:
       isomorphic.js: 0.2.5
 
@@ -2866,7 +2879,7 @@ snapshots:
     optionalDependencies:
       react: 18.3.1
 
-  marked-gfm-heading-id@4.1.4(marked@17.0.6):
+  marked-gfm-heading-id@4.1.5(marked@17.0.6):
     dependencies:
       github-slugger: 2.0.0
       marked: 17.0.6
@@ -2875,29 +2888,30 @@ snapshots:
 
   marked@17.0.6: {}
 
-  mermaid@11.16.0:
+  mermaid@11.17.2:
     dependencies:
       '@braintree/sanitize-url': 7.1.2
-      '@iconify/utils': 3.1.4
-      '@mermaid-js/parser': 1.2.0
+      '@iconify/utils': 3.1.8
+      '@mermaid-js/parser': 1.2.1
       '@types/d3': 7.4.3
       '@upsetjs/venn.js': 2.0.0
-      cytoscape: 3.34.0
-      cytoscape-cose-bilkent: 4.1.0(cytoscape@3.34.0)
-      cytoscape-fcose: 2.2.0(cytoscape@3.34.0)
-      d3: 7.9.0
+      cytoscape: 3.35.1
+      cytoscape-cose-bilkent: 4.1.0(cytoscape@3.35.1)
+      cytoscape-fcose: 2.2.0(cytoscape@3.35.1)
+      d3: 7.9.2
       d3-sankey: 0.12.3
       dagre-d3-es: 7.0.14
-      dayjs: 1.11.21
-      dompurify: 3.4.12
-      es-toolkit: 1.49.0
+      dayjs: 1.11.23
+      dompurify: 3.5.1
+      es-toolkit: 1.54.0
+      fastdom: 1.0.12
       katex: 0.16.47
       khroma: 2.1.0
       marked: 16.4.2
       roughjs: 4.6.6
       stylis: 4.4.0
       ts-dedent: 2.3.0
-      uuid: 14.0.1
+      uuid: 14.0.3
 
   nanoid@3.3.20: {}
 
@@ -2907,7 +2921,7 @@ snapshots:
 
   object-assign@4.1.1: {}
 
-  package-manager-detector@1.7.0: {}
+  package-manager-detector@1.10.0: {}
 
   parse-srcset@1.0.2: {}
 
@@ -2922,11 +2936,11 @@ snapshots:
 
   picocolors@1.1.1: {}
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
-  playwright@1.65.2:
+  playwright@1.66.0:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   points-on-curve@0.2.0: {}
 
@@ -2935,7 +2949,7 @@ snapshots:
       path-data-parser: 0.1.0
       points-on-curve: 0.2.0
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -2991,13 +3005,15 @@ snapshots:
       is-plain-object: 5.1.0
       launder: 1.7.2
       parse-srcset: 1.0.2
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   scheduler@0.23.2:
     dependencies:
       loose-envify: 1.4.0
 
   source-map-js@1.3.0: {}
+
+  strictdom@1.0.1: {}
 
   string-width@4.2.3:
     dependencies:
@@ -3009,13 +3025,13 @@ snapshots:
     dependencies:
       ansi-regex: 5.0.1
 
-  style-mod@4.1.3: {}
+  style-mod@4.1.5: {}
 
   stylis@4.4.0: {}
 
   tabbable@5.3.3: {}
 
-  tinyexec@1.2.4: {}
+  tinyexec@1.5.1: {}
 
   topojson-client@3.1.0:
     dependencies:
@@ -3045,7 +3061,7 @@ snapshots:
     dependencies:
       inherits: 2.0.3
 
-  uuid@14.0.1: {}
+  uuid@14.0.3: {}
 
   validate.io-array@1.0.6: {}
 
@@ -3066,7 +3082,7 @@ snapshots:
 
   vega-crossfilter@4.1.4:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
       vega-dataflow: 5.7.8
       vega-util: 1.17.4
     transitivePeerDependencies:
@@ -3082,8 +3098,8 @@ snapshots:
 
   vega-encode@4.10.3:
     dependencies:
-      d3-array: 3.2.4
-      d3-interpolate: 3.0.1
+      d3-array: 3.2.5
+      d3-interpolate: 3.0.2
       vega-dataflow: 5.7.8
       vega-scale: 7.4.3
       vega-util: 1.17.4
@@ -3094,17 +3110,17 @@ snapshots:
 
   vega-expression@5.1.2:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
       vega-util: 1.17.4
 
   vega-expression@5.2.1:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
       vega-util: 1.17.4
 
   vega-force@4.2.3:
     dependencies:
-      d3-force: 3.0.0
+      d3-force: 3.0.1
       vega-dataflow: 5.7.8
       vega-util: 1.17.4
     transitivePeerDependencies:
@@ -3112,17 +3128,17 @@ snapshots:
 
   vega-format@1.1.4:
     dependencies:
-      d3-array: 3.2.4
-      d3-format: 3.1.2
-      d3-time-format: 4.1.0
+      d3-array: 3.2.5
+      d3-format: 3.1.3
+      d3-time-format: 4.1.1
       vega-time: 2.1.4
       vega-util: 1.17.4
 
   vega-functions@5.18.1:
     dependencies:
-      d3-array: 3.2.4
-      d3-color: 3.1.0
-      d3-geo: 3.1.1
+      d3-array: 3.2.5
+      d3-color: 3.1.1
+      d3-geo: 3.1.2
       vega-dataflow: 5.7.8
       vega-expression: 5.2.1
       vega-scale: 7.4.3
@@ -3136,9 +3152,9 @@ snapshots:
 
   vega-geo@4.4.4:
     dependencies:
-      d3-array: 3.2.4
-      d3-color: 3.1.0
-      d3-geo: 3.1.1
+      d3-array: 3.2.5
+      d3-color: 3.1.1
+      d3-geo: 3.1.2
       vega-canvas: 1.2.7
       vega-dataflow: 5.7.8
       vega-projection: 1.6.3
@@ -3149,7 +3165,7 @@ snapshots:
 
   vega-hierarchy@4.1.4:
     dependencies:
-      d3-hierarchy: 3.1.2
+      d3-hierarchy: 3.1.3
       vega-dataflow: 5.7.8
       vega-util: 1.17.4
     transitivePeerDependencies:
@@ -3176,7 +3192,7 @@ snapshots:
 
   vega-loader@4.5.4:
     dependencies:
-      d3-dsv: 3.0.1
+      d3-dsv: 3.0.2
       node-fetch: 2.7.0
       topojson-client: 3.1.0
       vega-format: 1.1.4
@@ -3196,13 +3212,13 @@ snapshots:
 
   vega-projection@1.6.3:
     dependencies:
-      d3-geo: 3.1.1
-      d3-geo-projection: 4.0.0
+      d3-geo: 3.1.2
+      d3-geo-projection: 4.0.1
       vega-scale: 7.4.3
 
   vega-regression@1.3.2:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
       vega-dataflow: 5.7.8
       vega-statistics: 1.9.0
       vega-util: 1.17.4
@@ -3218,17 +3234,17 @@ snapshots:
 
   vega-scale@7.4.3:
     dependencies:
-      d3-array: 3.2.4
-      d3-interpolate: 3.0.1
-      d3-scale: 4.0.2
-      d3-scale-chromatic: 3.1.0
+      d3-array: 3.2.5
+      d3-interpolate: 3.0.2
+      d3-scale: 4.0.3
+      d3-scale-chromatic: 3.1.1
       vega-time: 2.1.4
       vega-util: 1.17.4
 
   vega-scenegraph@4.13.2:
     dependencies:
-      d3-path: 3.1.0
-      d3-shape: 3.2.0
+      d3-path: 3.1.1
+      d3-shape: 3.2.1
       vega-canvas: 1.2.7
       vega-loader: 4.5.4
       vega-scale: 7.4.3
@@ -3244,17 +3260,17 @@ snapshots:
 
   vega-statistics@1.9.0:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
 
   vega-time@2.1.4:
     dependencies:
-      d3-array: 3.2.4
-      d3-time: 3.1.0
+      d3-array: 3.2.5
+      d3-time: 3.1.1
       vega-util: 1.17.4
 
   vega-transforms@4.12.2:
     dependencies:
-      d3-array: 3.2.4
+      d3-array: 3.2.5
       vega-dataflow: 5.7.8
       vega-statistics: 1.9.0
       vega-time: 2.1.4
@@ -3281,8 +3297,8 @@ snapshots:
 
   vega-view@5.16.1:
     dependencies:
-      d3-array: 3.2.4
-      d3-timer: 3.0.1
+      d3-array: 3.2.5
+      d3-timer: 3.0.2
       vega-dataflow: 5.7.8
       vega-format: 1.1.4
       vega-functions: 5.18.1
@@ -3294,7 +3310,7 @@ snapshots:
 
   vega-voronoi@4.2.5:
     dependencies:
-      d3-delaunay: 6.0.4
+      d3-delaunay: 6.0.6
       vega-dataflow: 5.7.8
       vega-util: 1.17.4
     transitivePeerDependencies:
@@ -3342,16 +3358,16 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
+  vscode-jsonrpc@10.0.2: {}
+
   vscode-jsonrpc@8.2.1: {}
 
-  vscode-jsonrpc@9.0.1: {}
-
-  vscode-languageserver-protocol@3.18.2:
+  vscode-languageserver-protocol@3.18.7:
     dependencies:
-      vscode-jsonrpc: 9.0.1
-      vscode-languageserver-types: 3.18.0
+      vscode-jsonrpc: 10.0.2
+      vscode-languageserver-types: 3.18.6
 
-  vscode-languageserver-types@3.18.0: {}
+  vscode-languageserver-types@3.18.6: {}
 
   vscode-ws-jsonrpc@1.0.2:
     dependencies:
@@ -3372,12 +3388,12 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  ws@8.21.1: {}
+  ws@8.23.2: {}
 
-  y-protocols@1.0.7(yjs@13.6.31):
+  y-protocols@1.0.7(yjs@13.6.33):
     dependencies:
-      lib0: 0.2.117
-      yjs: 13.6.31
+      lib0: 0.2.121
+      yjs: 13.6.33
 
   y18n@5.0.8: {}
 
@@ -3393,6 +3409,6 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 21.1.1
 
-  yjs@13.6.31:
+  yjs@13.6.33:
     dependencies:
-      lib0: 0.2.117
+      lib0: 0.2.121
