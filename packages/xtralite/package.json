@@ -41,21 +41,21 @@
         "watch:labextension": "jupyter-builder watch ."
     },
     "dependencies": {
-        "@jupyter-ai/persona-manager": "^0.3.0",
-        "@jupyter/chat": "^0.25.0",
-        "@jupyterlab/application": "^4.6.0",
-        "@jupyterlab/coreutils": "^6.6.0",
-        "@jupyterlab/translation": "^4.6.0",
-        "@jupyterlab/ui-components": "^4.6.0",
-        "@lumino/signaling": "^2.1.5",
-        "@lumino/widgets": "^2.8.0",
+        "@jupyter-ai/persona-manager": "^0.4.0",
+        "@jupyter/chat": "^0.26.0",
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/signaling": "^2.1.6",
+        "@lumino/widgets": "^2.11.0",
         "xtralab": "^0.17.0"
     },
     "devDependencies": {
-        "@jupyter/builder": "^1.0.2",
+        "@jupyter/builder": "^1.4.0",
         "npm-run-all2": "^7.0.2",
         "rimraf": "^5.0.10",
-        "typescript": "~5.5.4"
+        "typescript": "~5.9.3"
     },
     "publishConfig": {
         "access": "public"

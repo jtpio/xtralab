@@ -28,6 +28,6 @@ nodejs = "22.*"
 pnpm = "10.*"
 
 [pypi-dependencies]
-jupyterlite-xeus = ">=6.0.0,<7"
+jupyterlite-xeus = ">=7.1.2,<8"
 xtralab = { path = "../python/xtralab", editable = true }
 xtralite = { path = "../python/xtralite", editable = true }

@@ -35,11 +35,11 @@ classifiers = [
 ]
 dependencies = [
     "xtralab==0.17.0",
-    "jupyter-ai-lite>=0.21.0",
-    "jupyter-ai-pi-lite>=0.1.2",
-    "jupyter-ai-pi-lite-terminal>=0.1.2",
-    "jupyterlite-core>=0.8.7",
-    "jupyterlite-terminal>=1.7.1",
+    "jupyter-ai-lite>=0.22.0",
+    "jupyter-ai-pi-lite>=0.2.5",
+    "jupyter-ai-pi-lite-terminal>=0.2.5",
+    "jupyterlite-core>=0.9.0",
+    "jupyterlite-terminal>=1.9.0",
 ]
 dynamic = ["version"]
 
