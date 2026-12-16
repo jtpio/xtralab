@@ -1,6 +1,6 @@
 {
     "name": "xtralite",
-    "version": "0.17.0",
+    "version": "0.18.0",
     "description": "The JupyterLite integration of xtralab: chat personas as agents next to the terminal agents.",
     "keywords": [
         "jupyter",
@@ -49,7 +49,7 @@
         "@jupyterlab/ui-components": "^4.7.0",
         "@lumino/signaling": "^2.1.6",
         "@lumino/widgets": "^2.11.0",
-        "xtralab": "^0.17.0"
+        "xtralab": "^0.18.0"
     },
     "devDependencies": {
         "@jupyter/builder": "^1.4.0",

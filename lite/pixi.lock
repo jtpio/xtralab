@@ -2299,7 +2299,7 @@ packages:
   - jupyter-ai-pi-lite>=0.2.5
   - jupyterlite-core>=0.9.0
   - jupyterlite-terminal>=1.9.0
-  - xtralab==0.17.0
+  - xtralab==0.18.0
   requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/03/5e/5d53fea63184b75c8feac06df4c6ac13b63df5210fbcd1dbc73a99e4e726/pyyaml-6.0.5-cp313-cp313-win_amd64.whl
   name: pyyaml
