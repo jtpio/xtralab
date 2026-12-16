@@ -59,6 +59,7 @@ export default defineConfig({
           items: [
             { label: 'Agent launcher', slug: 'features/launcher' },
             { label: 'Git diffs', slug: 'features/git-diffs' },
+            { label: 'File browser', slug: 'features/file-browser' },
             { label: 'Ask an agent', slug: 'features/ask-agent' },
             { label: 'Omnibox', slug: 'features/omnibox' },
             { label: 'Terminals', slug: 'features/terminals' },

@@ -1,0 +1,192 @@
+---
+title: File browser
+description: The file tree of the project, with Git status, a filter, and file operations.
+---
+
+The xtralab file browser is a tab in the left sidebar. It uses
+[`@pierre/trees`](https://www.npmjs.com/package/@pierre/trees) to show the
+files of the project as a tree. The default JupyterLab file browser shows one
+folder at a time. In the xtralab tree, an expanded folder shows its content
+below it.
+
+A folder loads its content when you expand it for the first time. The
+workspace saves the expanded folders. After you reload the page, the tree
+expands them again.
+
+The tree refreshes every 10 seconds, and after each file operation in
+JupyterLab. To refresh it immediately, select **Refresh File List**.
+
+The default JupyterLab file browser is hidden. To show it, see
+[Sidebar tabs](../defaults/#sidebar-tabs). To move the tree to another
+sidebar panel, see
+[Move sections between panels](../terminals/#move-sections-between-panels).
+
+## Toolbar
+
+| Button                   | Action                                   |
+| ------------------------ | ---------------------------------------- |
+| **+** (New Launcher)     | Opens a launcher for the current folder. |
+| **New Folder**           | Makes a folder in the current folder.    |
+| **Upload Files**         | Uploads files to the current folder.     |
+| **Refresh File List**    | Refreshes the tree.                      |
+| **Collapse All Folders** | Collapses all folders.                   |
+| **Toggle File Filter**   | Opens or closes the filter box.          |
+
+New items, uploads, and pasted items go into the current folder:
+
+| Selection | Current folder          |
+| --------- | ----------------------- |
+| A folder  | That folder             |
+| A file    | The folder of that file |
+| Nothing   | The root of the project |
+
+## Open files
+
+- Double-click a file, or press <kbd>Enter</kbd> when the file has focus.
+- Right-click a file and select **Open With**, then select a viewer or an
+  editor. For a file with Git changes, the list also has
+  **Git Diff (Working)**, **Git Diff (Staged)**, or both. See
+  [Git diffs](../git-diffs/).
+- Right-click a file and select **Open in New Browser Tab**.
+
+## Filter the tree
+
+To open the filter box, select **Toggle File Filter**. You can also type when
+the tree has focus: the filter box opens with the text that you type.
+
+Press <kbd>Enter</kbd> to open the focused match, if it is a file. To close
+the filter, press <kbd>Esc</kbd>.
+
+The filter searches only the loaded folders: the folders that you expanded
+one or more times.
+
+## Select items
+
+| Action                           | Result                                        |
+| -------------------------------- | --------------------------------------------- |
+| Click                            | Selects one item.                             |
+| <kbd>Cmd/Ctrl</kbd>+click        | Adds an item to the selection, or removes it. |
+| <kbd>Shift</kbd>+click           | Selects a range of items.                     |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> | Selects all items.                            |
+| Arrow keys                       | Move the focus.                               |
+
+When you right-click an item that is not selected, the tree selects it. The
+commands of the context menu apply to all selected items.
+
+## Context menu
+
+The context menu has the same items, labels, and shortcuts as the default
+JupyterLab file browser.
+
+| Right-click                    | Items                                                                                                                                                                                                                                                                                                |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A file                         | **Open**, **Open With**, **Open in New Browser Tab**, **Rename**, **Delete**, **Cut**, **Copy**, **Paste**, **Duplicate**, **Download**, **Shut Down Kernel**, **Copy Download Link**, **Copy Path**, **Copy Shareable Link**, **New File**, **New Notebook**, **New Folder**, **Show Hidden Files** |
+| A folder                       | **Open in Terminal**, **Rename**, **Delete**, **Cut**, **Copy**, **Paste**, **Copy Path**, **Copy Shareable Link**, **New File**, **New Notebook**, **New Folder**, **Show Hidden Files**                                                                                                            |
+| The empty space below the tree | **Paste**, **New File**, **New Notebook**, **New Folder**, **Show Hidden Files**                                                                                                                                                                                                                     |
+
+- **Open in Terminal** opens a terminal in the folder.
+- **Shut Down Kernel** shows only for a file with a running kernel.
+- When the server moves deleted files to the trash, **Delete** is
+  **Move to Trash**. This is the default of Jupyter Server.
+
+## Keyboard shortcuts
+
+These shortcuts work when the tree has focus. They do not work when you type
+in the filter box or edit a name.
+
+| Shortcut                         | Action        |
+| -------------------------------- | ------------- |
+| <kbd>Enter</kbd>                 | **Open**      |
+| <kbd>F2</kbd>                    | **Rename**    |
+| <kbd>Delete</kbd>                | **Delete**    |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>X</kbd> | **Cut**       |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>C</kbd> | **Copy**      |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>V</kbd> | **Paste**     |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>D</kbd> | **Duplicate** |
+
+## Manage files
+
+**New File** and **New Folder** make the item in the current folder. Then you
+edit its name in the tree: type the name, then press <kbd>Enter</kbd>. To keep
+the default name (`untitled.txt` or `Untitled Folder`), press <kbd>Esc</kbd>.
+
+**Rename** edits the name in the tree. If a file with the new name exists, an
+error message shows and the file keeps its name.
+
+**Delete** asks you to confirm before it deletes the items.
+
+**Cut** and **Copy** mark the selected items. **Paste** moves or copies them
+into the current folder. Cut items show dimmed until you paste them.
+
+**Duplicate** makes a copy of each selected file in the same folder.
+
+## Drag and drop
+
+- To move items to a folder, drag them onto the folder.
+- To move items to the root of the project, drop them on the empty space
+  below the last row.
+- To upload files, drag them from your desktop onto the tree. To upload them
+  into a folder, drop them on that folder.
+
+If the destination has an item with the same name, xtralab asks whether to
+overwrite it.
+
+## Indicators
+
+| Indicator                      | Meaning                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| A letter and a color on a file | The Git status: `M` modified, `U` untracked, `A` added, `D` deleted, `R` renamed. |
+| A dot on a folder              | The folder contains changed files.                                                |
+| Dimmed name                    | The item matches the `.gitignore` file at the root of the project, or it is cut.  |
+| A green dot on a notebook icon | The notebook has a running kernel. **Shut Down Kernel** stops it.                 |
+
+The Git status needs Git and the xtralab server extension. Thus, it does not
+show in [JupyterLite](../../jupyterlite/).
+
+## Show a file in the tree
+
+Right-click the tab of an open file and select **Show in File Tree**. The
+tree expands the parent folders, selects the file, and scrolls to it. The
+command palette has the same command.
+
+## Hidden files
+
+The tree shows the files and folders whose name starts with a dot. To hide
+them, right-click the tree and clear **Show Hidden Files**, or set
+`showHiddenFiles` to `false`.
+
+The server must allow hidden files (`ContentsManager.allow_hidden`).
+Otherwise, the server does not list them, and the context menu has no
+**Show Hidden Files** item.
+
+## Settings
+
+**Settings → Settings Editor → xtralab File Browser**
+
+| Setting                               | Default | Description                                               |
+| ------------------------------------- | ------- | --------------------------------------------------------- |
+| Show hidden files (`showHiddenFiles`) | `true`  | Shows the files and folders whose name starts with a dot. |
+
+To remove a toolbar button, add an entry with its name and `"disabled": true`
+to the `toolbar` setting. For example, to remove **Upload Files**:
+
+```json
+{
+  "toolbar": [{ "name": "uploader", "disabled": true }]
+}
+```
+
+The button names are `new-launcher`, `new-directory`, `uploader`, `refresh`,
+`collapse-all`, and `toggle-file-filter`.
+
+To change the context menu or the keyboard shortcuts, use **Context Menu** and
+**Keyboard Shortcuts** in the Settings Editor. The command ids of the file
+browser start with `xtralab:`, for example `xtralab:rename`, `xtralab:delete`,
+and `xtralab:create-new-file`.
+
+To remove **Download** and **Copy Download Link**, disable the
+`xtralab:file-browser-download` plugin:
+
+```bash
+jupyter labextension disable xtralab:file-browser-download
+```

@@ -57,6 +57,7 @@
         "@jupyterlab/coreutils": "^6.7.0",
         "@jupyterlab/docmanager": "^4.7.0",
         "@jupyterlab/docregistry": "^4.7.0",
+        "@jupyterlab/filebrowser": "^4.7.0",
         "@jupyterlab/fileeditor": "^4.7.0",
         "@jupyterlab/git": "^0.55.0",
         "@jupyterlab/mainmenu": "^4.7.0",

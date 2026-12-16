@@ -1,0 +1,275 @@
+{
+  "title": "xtralab File Browser",
+  "description": "Settings of the xtralab file browser.",
+  "jupyter.lab.toolbars": {
+    "XtralabFileBrowser": [
+      {
+        "name": "new-launcher",
+        "command": "xtralab:new-launcher",
+        "rank": 1
+      },
+      {
+        "name": "new-directory",
+        "command": "xtralab:create-new-directory",
+        "rank": 10
+      },
+      {
+        "name": "uploader",
+        "command": "xtralab:upload",
+        "rank": 20
+      },
+      {
+        "name": "refresh",
+        "command": "xtralab:refresh",
+        "rank": 30
+      },
+      {
+        "name": "collapse-all",
+        "command": "xtralab:collapse-all",
+        "rank": 35
+      },
+      {
+        "name": "toggle-file-filter",
+        "command": "xtralab:toggle-file-filter",
+        "rank": 40
+      }
+    ]
+  },
+  "jupyter.lab.menus": {
+    "context": [
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 0
+      },
+      {
+        "command": "xtralab:open",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 1
+      },
+      {
+        "type": "submenu",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 1.3,
+        "submenu": {
+          "id": "jp-contextmenu-xtralab-open-with",
+          "label": "Open With",
+          "items": []
+        }
+      },
+      {
+        "command": "xtralab:open-browser-tab",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 1.6
+      },
+      {
+        "command": "xtralab:open-in-terminal",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"folder\"]",
+        "rank": 2
+      },
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 4
+      },
+      {
+        "command": "xtralab:rename",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 5
+      },
+      {
+        "command": "xtralab:delete",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 6
+      },
+      {
+        "command": "xtralab:cut",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 7
+      },
+      {
+        "command": "xtralab:copy",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 8
+      },
+      {
+        "command": "xtralab:paste",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 8.5
+      },
+      {
+        "command": "xtralab:duplicate",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 9
+      },
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 10
+      },
+      {
+        "command": "xtralab:shutdown-kernel",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 11
+      },
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 12
+      },
+      {
+        "command": "xtralab:copy-path",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 14
+      },
+      {
+        "command": "xtralab:copy-shareable-link",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 17
+      },
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser [data-type=\"item\"]",
+        "rank": 50
+      },
+      {
+        "command": "xtralab:create-new-file",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 51
+      },
+      {
+        "command": "xtralab:create-new-notebook",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 52
+      },
+      {
+        "command": "xtralab:create-new-directory",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 55
+      },
+      {
+        "type": "separator",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 60
+      },
+      {
+        "command": "xtralab:toggle-hidden-files",
+        "selector": ".jp-xtralab-FileBrowser-content",
+        "rank": 61
+      },
+      {
+        "command": "xtralab:reveal-in-file-tree",
+        "selector": "[data-type=\"document-title\"]",
+        "rank": 25,
+        "args": {
+          "fromTab": true
+        }
+      }
+    ]
+  },
+  "jupyter.lab.shortcuts": [
+    {
+      "command": "xtralab:rename",
+      "keys": ["F2"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    },
+    {
+      "command": "xtralab:delete",
+      "keys": ["Delete"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    },
+    {
+      "command": "xtralab:cut",
+      "keys": ["Accel X"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    },
+    {
+      "command": "xtralab:copy",
+      "keys": ["Accel C"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    },
+    {
+      "command": "xtralab:paste",
+      "keys": ["Accel V"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    },
+    {
+      "command": "xtralab:duplicate",
+      "keys": ["Accel D"],
+      "selector": ".jp-xtralab-FileBrowser-content:not(.jp-mod-editing)"
+    }
+  ],
+  "jupyter.lab.transform": true,
+  "properties": {
+    "toolbar": {
+      "title": "File browser toolbar items",
+      "description": "Note: To disable a toolbar item,\ncopy it to User Preferences and add the\n\"disabled\" key. The following example will disable the upload button:\n{\n  \"toolbar\": [\n    {\n      \"name\": \"uploader\",\n      \"disabled\": true\n    }\n  ]\n}\n\nToolbar description:",
+      "items": {
+        "$ref": "#/definitions/toolbarItem"
+      },
+      "type": "array",
+      "default": []
+    },
+    "showHiddenFiles": {
+      "type": "boolean",
+      "title": "Show hidden files",
+      "description": "Whether to show the files and folders whose name starts with a dot. The server parameter `ContentsManager.allow_hidden` must be set to `True` to display hidden files.",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "type": "object",
+  "definitions": {
+    "toolbarItem": {
+      "properties": {
+        "name": {
+          "title": "Unique name",
+          "type": "string"
+        },
+        "args": {
+          "title": "Command arguments",
+          "type": "object"
+        },
+        "command": {
+          "title": "Command id",
+          "type": "string",
+          "default": ""
+        },
+        "disabled": {
+          "title": "Whether the item is ignored or not",
+          "type": "boolean",
+          "default": false
+        },
+        "icon": {
+          "title": "Item icon id",
+          "description": "If defined, it will override the command icon",
+          "type": "string"
+        },
+        "label": {
+          "title": "Item label",
+          "description": "If defined, it will override the command label",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Item caption",
+          "description": "If defined, it will override the command caption",
+          "type": "string"
+        },
+        "type": {
+          "title": "Item type",
+          "type": "string",
+          "enum": ["command", "spacer"]
+        },
+        "rank": {
+          "title": "Item rank",
+          "type": "number",
+          "minimum": 0,
+          "default": 50
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false,
+      "type": "object"
+    }
+  }
+}

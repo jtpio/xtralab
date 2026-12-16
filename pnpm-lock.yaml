@@ -85,6 +85,9 @@ importers:
       '@jupyterlab/docregistry':
         specifier: ^4.7.0
         version: 4.7.0
+      '@jupyterlab/filebrowser':
+        specifier: ^4.7.0
+        version: 4.7.0
       '@jupyterlab/fileeditor':
         specifier: ^4.7.0
         version: 4.7.0
