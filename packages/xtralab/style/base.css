@@ -74,7 +74,7 @@
 .jp-xtralab-FileBrowser-toolbar
   > .jp-Toolbar-item
   .jp-ToolbarButtonComponent[data-command='xtralab:new-launcher'] {
-  width: 72px;
+  width: 60px;
   background: var(--jp-accept-color-normal, var(--jp-brand-color1));
 }
 
@@ -103,10 +103,9 @@
   min-height: 0;
 }
 
-.jp-xtralab-FileBrowser-content > div {
-  flex: 1 1 auto;
-  display: flex;
-  min-height: 0;
+.jp-xtralab-FileBrowser-content.jp-mod-dropTarget {
+  outline: 2px solid var(--jp-brand-color1);
+  outline-offset: -2px;
 }
 
 .jp-xtralab-FileBrowser-accordion {

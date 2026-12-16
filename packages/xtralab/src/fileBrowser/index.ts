@@ -3,84 +3,137 @@ import {
   JupyterFrontEnd,
   JupyterFrontEndPlugin
 } from '@jupyterlab/application';
-
-import { ICommandPalette, IMovableSectionRegistry } from '@jupyterlab/apputils';
-
+import {
+  createToolbarFactory,
+  ICommandPalette,
+  IMovableSectionRegistry,
+  IToolbarWidgetRegistry,
+  setToolbar
+} from '@jupyterlab/apputils';
 import { IDocumentManager } from '@jupyterlab/docmanager';
-
 import { ISettingRegistry } from '@jupyterlab/settingregistry';
+import { IStateDB } from '@jupyterlab/statedb';
+import { ITranslator } from '@jupyterlab/translation';
 
-import { ITranslator, nullTranslator } from '@jupyterlab/translation';
-
-import { populateToolbar, registerCommands } from './commands';
-import { FILE_BROWSER_ID, XtralabFileBrowser } from './widget';
-
-const PLUGIN_ID = 'xtralab:plugin';
+import { XtralabFileBrowser } from './browser';
+import { addCommands, addDownloadCommands, CommandIDs } from './commands';
+import { xtralabFileBrowserIcon } from './icons';
+import { FileTreeModel } from './model';
+import { IXtralabFileBrowser } from './tokens';
 
 /**
- * The file browser plugin. Adds a `@pierre/trees`-powered file browser to the
- * JupyterLab left sidebar.
+ * The id of the file browser plugin, which is also the id of its widget:
+ * the layout settings and the layout restorer refer to it.
  */
-const plugin: JupyterFrontEndPlugin<void> = {
-  id: PLUGIN_ID,
-  description:
-    'A path-first file browser for JupyterLab built on @pierre/trees.',
+const BROWSER_PLUGIN_ID = 'xtralab:file-browser';
+
+/**
+ * The name of the toolbar factory of the file browser.
+ */
+const TOOLBAR_FACTORY = 'XtralabFileBrowser';
+
+/**
+ * The file browser: a tree of the files of the workspace, with its commands.
+ */
+const browser: JupyterFrontEndPlugin<IXtralabFileBrowser> = {
+  id: BROWSER_PLUGIN_ID,
+  description: 'Provides the xtralab file browser, built on @pierre/trees.',
   autoStart: true,
-  requires: [IDocumentManager],
+  provides: IXtralabFileBrowser,
+  requires: [
+    IDocumentManager,
+    ISettingRegistry,
+    IToolbarWidgetRegistry,
+    ITranslator
+  ],
   optional: [
     ILayoutRestorer,
-    ISettingRegistry,
+    IStateDB,
     ICommandPalette,
-    ITranslator,
     IMovableSectionRegistry
   ],
-  activate: (
+  activate: async (
     app: JupyterFrontEnd,
     docManager: IDocumentManager,
+    settingRegistry: ISettingRegistry,
+    toolbarRegistry: IToolbarWidgetRegistry,
+    translator: ITranslator,
     restorer: ILayoutRestorer | null,
-    settingRegistry: ISettingRegistry | null,
+    state: IStateDB | null,
     palette: ICommandPalette | null,
-    translator: ITranslator | null,
     movableSections: IMovableSectionRegistry | null
-  ): void => {
-    const browser = new XtralabFileBrowser({
-      contentsManager: app.serviceManager.contents,
-      docManager,
-      onOpenFile: (serverPath: string) => {
-        void app.commands.execute('docmanager:open', { path: serverPath });
-      },
-      translator: translator ?? undefined
+  ): Promise<IXtralabFileBrowser> => {
+    const trans = translator.load('jupyterlab');
+
+    // The factory registers the transform that the settings wait for.
+    const toolbarFactory = createToolbarFactory(
+      toolbarRegistry,
+      settingRegistry,
+      TOOLBAR_FACTORY,
+      BROWSER_PLUGIN_ID,
+      translator
+    );
+    const settings = await settingRegistry.load(BROWSER_PLUGIN_ID);
+
+    const model = new FileTreeModel({
+      manager: docManager,
+      state: state ?? undefined,
+      stateKey: `${BROWSER_PLUGIN_ID}:state`,
+      showHiddenFiles: settings.composite.showHiddenFiles as boolean,
+      translator
     });
-    // Rank-only fallback for when the shipped `layout` setting is absent;
-    // no area pin, so the browser stays movable via "Move Widget".
-    app.shell.add(browser, 'left', { rank: 2 });
-    if (restorer) {
-      restorer.add(browser, browser.id);
+    settings.changed.connect(() => {
+      model.showHiddenFiles = settings.composite.showHiddenFiles as boolean;
+    });
+
+    const browser = new XtralabFileBrowser({
+      id: BROWSER_PLUGIN_ID,
+      model,
+      translator
+    });
+    browser.title.icon = xtralabFileBrowserIcon;
+    browser.title.caption = trans.__('xtralab File Browser');
+
+    // Before the toolbar, whose buttons read the icons of the commands.
+    addCommands(app, browser, translator, settings);
+    setToolbar(browser, toolbarFactory);
+
+    const category = trans.__('File Operations');
+    for (const command of [
+      CommandIDs.createNewFile,
+      CommandIDs.createNewDirectory,
+      CommandIDs.upload,
+      CommandIDs.refresh,
+      CommandIDs.collapseAll,
+      CommandIDs.toggleFileFilter,
+      CommandIDs.toggleHiddenFiles,
+      CommandIDs.revealInFileTree
+    ]) {
+      palette?.addItem({ command, category });
     }
 
-    registerCommands({ app, browser, docManager, palette, translator });
-    populateToolbar({ app, browser });
+    // The `layout` setting of the shell gives the area and the final rank.
+    const add = () => app.shell.add(browser, 'left', { rank: 2 });
+    add();
+    restorer?.add(browser, browser.id);
 
     if (movableSections) {
-      const label = (translator ?? nullTranslator)
-        .load('jupyterlab')
-        .__('Files');
-      movableSections.registerSource(FILE_BROWSER_ID, label, browser);
-      movableSections.registerTarget(FILE_BROWSER_ID, label, browser);
+      const label = trans.__('Files');
+      movableSections.registerSource(browser.id, label, browser);
+      movableSections.registerTarget(browser.id, label, browser);
 
-      // Only a user move should switch the sidebar, not the startup restoration.
-      let settled = false;
+      // Hide the panel while it is empty. A move by the user shows the panel
+      // again; the moves restored at startup do not.
+      let isRestored = false;
       void app.restored.then(() => {
-        settled = true;
+        isRestored = true;
       });
       browser.contentChanged.connect(() => {
         if (browser.isEmpty) {
-          if (browser.parent) {
-            browser.parent = null;
-          }
+          browser.parent = null;
         } else if (!browser.parent) {
-          app.shell.add(browser, 'left', { rank: 2 });
-          if (settled) {
+          add();
+          if (isRestored) {
             app.shell.activateById(browser.id);
           }
         }
@@ -88,12 +141,19 @@ const plugin: JupyterFrontEndPlugin<void> = {
       browser.announceSections();
     }
 
-    if (settingRegistry) {
-      settingRegistry.load(PLUGIN_ID).catch(reason => {
-        console.error('Failed to load settings for xtralab.', reason);
-      });
-    }
+    return browser;
   }
 };
 
-export default plugin;
+/**
+ * The commands that download files from the file browser.
+ */
+const download: JupyterFrontEndPlugin<void> = {
+  id: 'xtralab:file-browser-download',
+  description: 'Adds the download commands of the xtralab file browser.',
+  autoStart: true,
+  requires: [IXtralabFileBrowser, ITranslator],
+  activate: addDownloadCommands
+};
+
+export default [browser, download];

@@ -1,30 +1,31 @@
 import { JupyterFrontEnd } from '@jupyterlab/application';
-import {
-  Clipboard,
-  Dialog,
-  ICommandPalette,
-  InputDialog,
-  showDialog,
-  showErrorMessage
-} from '@jupyterlab/apputils';
-import { PageConfig, PathExt } from '@jupyterlab/coreutils';
-import { IDocumentManager } from '@jupyterlab/docmanager';
-import { ITranslator, nullTranslator } from '@jupyterlab/translation';
+import { Clipboard } from '@jupyterlab/apputils';
+import { PageConfig, PathExt, URLExt } from '@jupyterlab/coreutils';
+import { ISettingRegistry } from '@jupyterlab/settingregistry';
+import { ITranslator } from '@jupyterlab/translation';
 import {
   addIcon,
   closeIcon,
   collapseAllIcon,
-  CommandToolbarButton,
   copyIcon,
+  cutIcon,
   downloadIcon,
   editIcon,
   fileIcon,
+  fileUploadIcon,
   filterIcon,
+  folderIcon,
   IDisposableMenuItem,
   LabIcon,
+  linkIcon,
   newFolderIcon,
+  notebookIcon,
+  pasteIcon,
   RankedMenu,
-  refreshIcon
+  refreshIcon,
+  stopIcon,
+  terminalIcon,
+  textEditorIcon
 } from '@jupyterlab/ui-components';
 import { ReadonlyPartialJSONObject } from '@lumino/coreutils';
 import { ContextMenu, Widget } from '@lumino/widgets';
@@ -33,312 +34,137 @@ import {
   CommandArguments as GitCommandArguments,
   CommandIDs as GitCommandIDs
 } from '../git/commands';
-import type { IFileChange } from '../git/tokens';
-import { toCanonicalPath, toServerPath } from './contents';
 import { GIT_REPO_PATH } from './gitStatus';
-import { FILE_BROWSER_ID, IXtralabFileBrowser } from './widget';
+import { toServerPath } from './paths';
+import { IXtralabFileBrowser } from './tokens';
 
 /**
- * Command ids for the xtralab browser. Namespaced `xtralab:` rather than
- * reusing the `filebrowser:` ids: the core handlers resolve their target via
- * `IFileBrowserFactory.tracker`, which never sees this widget.
+ * The command IDs of the file browser.
+ *
+ * The `filebrowser:` commands of JupyterLab act on the file browsers of
+ * `IFileBrowserFactory`, so they cannot act on this one.
  */
 export namespace CommandIDs {
   export const open = 'xtralab:open';
+
   export const openBrowserTab = 'xtralab:open-browser-tab';
+
   export const openGitDiff = 'xtralab:open-git-diff';
-  export const rename = 'xtralab:rename';
-  export const del = 'xtralab:delete';
-  export const duplicate = 'xtralab:duplicate';
-  export const copyPath = 'xtralab:copy-path';
-  export const download = 'xtralab:download';
-  export const refresh = 'xtralab:refresh';
-  export const collapseAll = 'xtralab:collapse-all';
-  export const toggleFileFilter = 'xtralab:toggle-file-filter';
+
+  export const openInTerminal = 'xtralab:open-in-terminal';
+
+  export const createNewFile = 'xtralab:create-new-file';
+
   export const createNewDirectory = 'xtralab:create-new-directory';
+
+  export const createNewNotebook = 'xtralab:create-new-notebook';
+
   export const newLauncher = 'xtralab:new-launcher';
+
+  export const upload = 'xtralab:upload';
+
+  export const rename = 'xtralab:rename';
+
+  export const del = 'xtralab:delete';
+
+  export const cut = 'xtralab:cut';
+
+  export const copy = 'xtralab:copy';
+
+  export const paste = 'xtralab:paste';
+
+  export const duplicate = 'xtralab:duplicate';
+
+  export const download = 'xtralab:download';
+
+  export const shutdownKernel = 'xtralab:shutdown-kernel';
+
+  export const copyPath = 'xtralab:copy-path';
+
+  export const copyShareableLink = 'xtralab:copy-shareable-link';
+
+  export const copyDownloadLink = 'xtralab:copy-download-link';
+
+  export const refresh = 'xtralab:refresh';
+
+  export const collapseAll = 'xtralab:collapse-all';
+
+  export const toggleFileFilter = 'xtralab:toggle-file-filter';
+
+  export const toggleHiddenFiles = 'xtralab:toggle-hidden-files';
+
   export const revealPath = 'xtralab:reveal-path';
+
   export const revealInFileTree = 'xtralab:reveal-in-file-tree';
 }
 
 /**
- * "Open With" submenu id. Distinct from the core `jp-contextmenu-open-with`
- * so the core's populator does not fill ours from its own selection.
+ * The id of the "Open With" submenu. The one of the default file browser has
+ * another id, so its plugin does not fill this submenu.
  */
 const OPEN_WITH_SUBMENU_ID = 'jp-contextmenu-xtralab-open-with';
 
 /**
- * Options for registering the xtralab file browser commands.
+ * Add the commands of the file browser. They act on the selection: a right
+ * click selects the row below the pointer first.
  */
-interface IRegisterCommandsOptions {
-  /**
-   * The JupyterLab application the commands are registered on.
-   */
-  app: JupyterFrontEnd;
-  /**
-   * The file browser widget the commands act on.
-   */
-  browser: IXtralabFileBrowser;
-  /**
-   * The document manager used to resolve the current widget's file path.
-   */
-  docManager: IDocumentManager;
-  /**
-   * The command palette the commands are added to, or `null` when unavailable.
-   */
-  palette: ICommandPalette | null;
-  /**
-   * The translator for user-facing strings; `null` falls back to English.
-   */
-  translator: ITranslator | null;
-}
-
-/**
- * Path of the right-clicked item, from the contextmenu event's target;
- * falls back to the tree selection when invoked without one (the palette).
- */
-function getTargetPath(
+export function addCommands(
   app: JupyterFrontEnd,
-  browser: IXtralabFileBrowser
-): string | undefined {
-  const node = app.contextMenuHitTest(
-    n => n.dataset !== undefined && n.dataset.type === 'item'
-  );
-  const fromContext = node?.dataset.itemPath;
-  if (fromContext !== undefined && fromContext.length > 0) {
-    return fromContext;
-  }
-  return browser.selectedPaths[0];
-}
+  browser: IXtralabFileBrowser,
+  translator: ITranslator,
+  settings: ISettingRegistry.ISettings
+): void {
+  const { commands, docRegistry, shell } = app;
+  const { model } = browser;
+  const trans = translator.load('jupyterlab');
 
-function getTargetKind(app: JupyterFrontEnd): 'file' | 'folder' | undefined {
-  const node = app.contextMenuHitTest(
-    n => n.dataset !== undefined && n.dataset.type === 'item'
-  );
-  const kind = node?.dataset.itemType;
-  return kind === 'file' || kind === 'folder' ? kind : undefined;
-}
-
-/**
- * Canonical paths "Open" acts on: the whole selection when the right-clicked
- * row is part of it (matching the default browser), else just that row.
- * Folders are filtered out — this tree has no "current directory".
- */
-function getOpenPaths(
-  app: JupyterFrontEnd,
-  browser: IXtralabFileBrowser
-): string[] {
-  const node = app.contextMenuHitTest(
-    n => n.dataset !== undefined && n.dataset.type === 'item'
-  );
-  const fromContext = node?.dataset.itemPath;
-  const selection = browser.selectedPaths;
-
-  let candidates: readonly string[];
-  if (fromContext !== undefined && fromContext.length > 0) {
-    candidates = selection.includes(fromContext) ? selection : [fromContext];
-  } else {
-    candidates = selection;
-  }
-  return candidates.filter(path => !path.endsWith('/'));
-}
-
-/**
- * Git changes of the target file, at most one staged and one unstaged.
- * Status paths are repo-relative; like the tree's git badges, this assumes
- * the repo root is the server root.
- */
-function getTargetChanges(
-  app: JupyterFrontEnd,
-  browser: IXtralabFileBrowser
-): IFileChange[] {
-  const targetPath = getTargetPath(app, browser);
-  if (targetPath === undefined) {
-    return [];
-  }
-  const serverPath = toServerPath(targetPath);
-  return browser.gitChanges.filter(change => change.path === serverPath);
-}
-
-function hasTarget(
-  app: JupyterFrontEnd,
-  browser: IXtralabFileBrowser
-): boolean {
-  return getTargetPath(app, browser) !== undefined;
-}
-
-/**
- * Working directory for create actions: a selected folder is its own cwd, a
- * file falls back to its parent; empty string (the contents-API root) when
- * nothing is selected.
- */
-function getWorkingDirectory(browser: IXtralabFileBrowser): string {
-  const first = browser.selectedPaths[0];
-  if (first === undefined || first.length === 0) {
-    return '';
-  }
-  const serverPath = toServerPath(first);
-  if (first.endsWith('/')) {
-    return serverPath;
-  }
-  return PathExt.dirname(serverPath);
-}
-
-/**
- * Main-area widget whose tab is the target of the current context-menu
- * event, or `null`. `contextMenuHitTest` reads the last context-menu event,
- * which is not cleared when the menu closes, so callers must gate against
- * resolving a stale tab.
- */
-function contextMenuTabWidget(app: JupyterFrontEnd): Widget | null {
-  const node = app.contextMenuHitTest(
-    n => n.dataset !== undefined && n.dataset.type === 'document-title'
-  );
-  const id = node?.dataset.id;
-  if (id === undefined) {
-    return null;
-  }
-  for (const widget of app.shell.widgets('main')) {
-    if (widget.id === id) {
-      return widget;
-    }
-  }
-  return null;
-}
-
-/**
- * Canonical path of the document to reveal: the right-clicked tab when
- * `fromContextMenu` is true (the file-tab menu), else the active main-area
- * widget (the palette).
- */
-function documentPathToReveal(
-  app: JupyterFrontEnd,
-  docManager: IDocumentManager,
-  fromContextMenu: boolean
-): string | undefined {
-  const widget =
-    (fromContextMenu ? contextMenuTabWidget(app) : null) ??
-    app.shell.currentWidget;
-  if (widget === null) {
-    return undefined;
-  }
-  const path = docManager.contextForWidget(widget)?.path ?? '';
-  return path.length > 0 ? path : undefined;
-}
-
-/**
- * Build the populator that fills the "Open With" submenu on every
- * context-menu open, mirroring `filebrowser-extension:open-with`.
- * `preferredWidgetFactories(path)` is path-only, so the populator stays
- * synchronous and the submenu is ready before the user can hover.
- */
-function makeOpenWithUpdater(
-  app: JupyterFrontEnd,
-  browser: IXtralabFileBrowser
-): (contextMenu: ContextMenu) => void {
-  let items: IDisposableMenuItem[] = [];
-
-  return (contextMenu: ContextMenu): void => {
-    items.forEach(item => item.dispose());
-    items = [];
-
-    const submenu =
-      (contextMenu.menu.items.find(
-        item =>
-          item.type === 'submenu' && item.submenu?.id === OPEN_WITH_SUBMENU_ID
-      )?.submenu as RankedMenu | undefined) ?? null;
-    if (submenu === null) {
-      return;
-    }
-    submenu.clearItems();
-
-    if (getTargetKind(app) !== 'file') {
-      return;
-    }
-    const targetPath = getTargetPath(app, browser);
-    if (targetPath === undefined) {
-      return;
-    }
-    const serverPath = toServerPath(targetPath);
-    const factories = app.docRegistry.preferredWidgetFactories(serverPath);
-    items = factories.map(factory =>
-      submenu.addItem({
-        args: { factory: factory.name, label: factory.label || factory.name },
-        command: CommandIDs.open
-      })
-    );
-
-    const changes = getTargetChanges(app, browser);
-    if (changes.length > 0) {
-      items.push(submenu.addItem({ type: 'separator' }));
-      for (const change of changes) {
-        items.push(
-          submenu.addItem({
-            args: { group: change.group },
-            command: CommandIDs.openGitDiff
-          })
-        );
-      }
-    }
-  };
-}
-
-/**
- * Register the xtralab commands, context-menu wiring, and the dynamic
- * "Open With" populator. Returns a detach function; the commands themselves
- * stay owned by the registry.
- */
-export function registerCommands(opts: IRegisterCommandsOptions): () => void {
-  const { app, browser, docManager, palette, translator } = opts;
-  const { commands } = app;
-  const trans = (translator ?? nullTranslator).load('jupyterlab');
+  const hasSelection = () => model.selectedPaths.length > 0;
+  const hasOneItem = () => model.selectedPaths.length === 1;
+  const hasFiles = () => model.selectedFiles.length > 0;
+  const hasOneFolder = () => hasOneItem() && model.selectedFiles.length === 0;
 
   commands.addCommand(CommandIDs.open, {
-    label: args =>
-      ((args.label as string) ??
-        (args.factory as string) ??
-        trans.__('Open')) as string,
-    icon: args => {
-      const factoryName = args.factory as string | undefined;
-      if (factoryName !== undefined) {
-        const fileType = app.docRegistry.getFileType(factoryName);
-        return fileType?.icon?.bindprops({ stylesheet: 'menuItem' });
-      }
-      return fileIcon.bindprops({ stylesheet: 'menuItem' });
-    },
+    label: args => (args.label ?? args.factory ?? trans.__('Open')) as string,
+    // A factory has an icon only if a file type has its name.
+    icon: args =>
+      args.factory
+        ? docRegistry
+            .getFileType(args.factory as string)
+            ?.icon?.bindprops({ stylesheet: 'menuItem' })
+        : folderIcon.bindprops({ stylesheet: 'menuItem' }),
     mnemonic: 0,
-    isEnabled: () => getOpenPaths(app, browser).length > 0,
-    execute: async (args: ReadonlyPartialJSONObject) => {
-      const targets = getOpenPaths(app, browser);
-      if (targets.length === 0) {
-        return;
+    describedBy: {
+      args: {
+        type: 'object',
+        properties: {
+          factory: {
+            type: 'string',
+            description:
+              'The name of the widget factory that opens the selected files. Defaults to the default factory of each file.'
+          }
+        }
       }
-      const factory = (args.factory as string | undefined) ?? undefined;
-      await Promise.all(
-        targets.map(target =>
-          commands.execute('docmanager:open', {
-            path: toServerPath(target),
-            factory
-          })
+    },
+    isEnabled: hasFiles,
+    execute: args =>
+      Promise.all(
+        model.selectedFiles.map(path =>
+          commands.execute('docmanager:open', { path, factory: args.factory })
         )
-      );
-    }
+      )
   });
 
   commands.addCommand(CommandIDs.openBrowserTab, {
     label: trans.__('Open in New Browser Tab'),
-    icon: fileIcon.bindprops({ stylesheet: 'menuItem' }),
-    isEnabled: () => getTargetKind(app) === 'file',
-    isVisible: () => getTargetKind(app) === 'file',
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      return commands.execute('docmanager:open-browser-tab', {
-        path: toServerPath(targetPath)
-      });
-    }
+    icon: addIcon.bindprops({ stylesheet: 'menuItem' }),
+    mnemonic: 0,
+    isEnabled: hasFiles,
+    execute: () =>
+      Promise.all(
+        model.selectedFiles.map(path =>
+          commands.execute('docmanager:open-browser-tab', { path })
+        )
+      )
   });
 
   commands.addCommand(CommandIDs.openGitDiff, {
@@ -349,59 +175,83 @@ export function registerCommands(opts: IRegisterCommandsOptions): () => void {
     icon: LabIcon.resolve({ icon: 'git:diff' }).bindprops({
       stylesheet: 'menuItem'
     }),
-    execute: async (args: ReadonlyPartialJSONObject) => {
-      const change = getTargetChanges(app, browser).find(
+    execute: args => {
+      const change = Private.gitChanges(browser).find(
         candidate => candidate.group === args.group
       );
-      if (change === undefined) {
+      if (!change) {
         return;
       }
-      const diffArgs: GitCommandArguments.IOpenDiff = {
+      const diff: GitCommandArguments.IOpenDiff = {
         repoPath: GIT_REPO_PATH,
         change
       };
       return commands.execute(
         GitCommandIDs.openDiff,
-        diffArgs as unknown as ReadonlyPartialJSONObject
+        diff as unknown as ReadonlyPartialJSONObject
       );
     }
   });
 
+  commands.addCommand(CommandIDs.openInTerminal, {
+    label: trans.__('Open in Terminal'),
+    icon: terminalIcon.bindprops({ stylesheet: 'menuItem' }),
+    isVisible: () =>
+      hasOneFolder() && commands.hasCommand('terminal:create-new'),
+    execute: () => commands.execute('terminal:create-new', { cwd: model.cwd })
+  });
+
+  commands.addCommand(CommandIDs.createNewFile, {
+    label: trans.__('New File'),
+    caption: trans.__('Create a new file'),
+    icon: textEditorIcon.bindprops({ stylesheet: 'menuItem' }),
+    execute: () => model.createNew({ type: 'file', ext: 'txt' })
+  });
+
+  commands.addCommand(CommandIDs.createNewDirectory, {
+    label: trans.__('New Folder'),
+    caption: trans.__('Create a new folder'),
+    icon: newFolderIcon.bindprops({ stylesheet: 'menuItem' }),
+    execute: () => model.createNew({ type: 'directory' })
+  });
+
+  commands.addCommand(CommandIDs.createNewNotebook, {
+    label: trans.__('New Notebook'),
+    caption: trans.__('Create a new notebook'),
+    icon: notebookIcon.bindprops({ stylesheet: 'menuItem' }),
+    isVisible: () => commands.hasCommand('notebook:create-new'),
+    execute: () => commands.execute('notebook:create-new', { cwd: model.cwd })
+  });
+
+  commands.addCommand(CommandIDs.newLauncher, {
+    label: trans.__('New Launcher'),
+    caption: trans.__('Open a new launcher'),
+    // Not a menu item icon: the styles of the launcher button color it.
+    icon: addIcon,
+    execute: () => commands.execute('launcher:create', { cwd: model.cwd })
+  });
+
+  commands.addCommand(CommandIDs.upload, {
+    label: trans.__('Upload Files'),
+    caption: trans.__('Upload Files'),
+    icon: fileUploadIcon.bindprops({ stylesheet: 'menuItem' }),
+    execute: () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.multiple = true;
+      input.onchange = () => {
+        void model.upload(input.files!);
+      };
+      input.click();
+    }
+  });
+
   commands.addCommand(CommandIDs.rename, {
-    label: trans.__('Rename…'),
+    label: trans.__('Rename'),
     icon: editIcon.bindprops({ stylesheet: 'menuItem' }),
     mnemonic: 0,
-    isEnabled: () => hasTarget(app, browser),
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      const serverPath = toServerPath(targetPath);
-      const oldName = PathExt.basename(serverPath);
-      const result = await InputDialog.getText({
-        title: trans.__('Rename'),
-        label: trans.__('Enter a new name'),
-        text: oldName,
-        okLabel: trans.__('Rename')
-      });
-      const newName = result.value?.trim();
-      if (
-        result.button.accept !== true ||
-        newName === undefined ||
-        newName.length === 0 ||
-        newName === oldName
-      ) {
-        return;
-      }
-      const newPath = PathExt.join(PathExt.dirname(serverPath), newName);
-      try {
-        await browser.contentsManager.rename(serverPath, newPath);
-        browser.refresh();
-      } catch (err) {
-        await showErrorMessage(trans.__('Rename failed'), err as Error);
-      }
-    }
+    isVisible: hasOneItem,
+    execute: () => model.rename()
   });
 
   commands.addCommand(CommandIDs.del, {
@@ -411,311 +261,270 @@ export function registerCommands(opts: IRegisterCommandsOptions): () => void {
         : trans.__('Delete'),
     icon: closeIcon.bindprops({ stylesheet: 'menuItem' }),
     mnemonic: 0,
-    isEnabled: () => hasTarget(app, browser),
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      const serverPath = toServerPath(targetPath);
-      const trashing = PageConfig.getOption('delete_to_trash') === 'true';
-      const result = await showDialog({
-        title: trashing ? trans.__('Move to Trash') : trans.__('Delete'),
-        body: trashing
-          ? trans.__('Are you sure you want to move to trash: %1?', serverPath)
-          : trans.__(
-              'Are you sure you want to permanently delete: %1?',
-              serverPath
-            ),
-        buttons: [
-          Dialog.cancelButton(),
-          Dialog.warnButton({
-            label: trashing ? trans.__('Move to Trash') : trans.__('Delete')
-          })
-        ]
-      });
-      if (result.button.accept !== true) {
-        return;
-      }
-      try {
-        await browser.contentsManager.delete(serverPath);
-        browser.refresh();
-      } catch (err) {
-        await showErrorMessage(trans.__('Delete failed'), err as Error);
-      }
-    }
+    isEnabled: hasSelection,
+    execute: () => model.delete()
+  });
+
+  commands.addCommand(CommandIDs.cut, {
+    label: trans.__('Cut'),
+    icon: cutIcon.bindprops({ stylesheet: 'menuItem' }),
+    isEnabled: hasSelection,
+    execute: () => model.cut()
+  });
+
+  commands.addCommand(CommandIDs.copy, {
+    label: trans.__('Copy'),
+    icon: copyIcon.bindprops({ stylesheet: 'menuItem' }),
+    mnemonic: 0,
+    isEnabled: hasSelection,
+    execute: () => model.copy()
+  });
+
+  commands.addCommand(CommandIDs.paste, {
+    label: trans.__('Paste'),
+    icon: pasteIcon.bindprops({ stylesheet: 'menuItem' }),
+    mnemonic: 0,
+    isEnabled: () => model.hasClipboard,
+    execute: () => model.paste()
   });
 
   commands.addCommand(CommandIDs.duplicate, {
     label: trans.__('Duplicate'),
     icon: copyIcon.bindprops({ stylesheet: 'menuItem' }),
-    isEnabled: () => getTargetKind(app) === 'file',
-    isVisible: () => getTargetKind(app) === 'file',
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      const serverPath = toServerPath(targetPath);
-      const dir = PathExt.dirname(serverPath);
-      try {
-        const created = await browser.contentsManager.copy(serverPath, dir);
-        browser.notifyPathAdded(toCanonicalPath(created));
-      } catch (err) {
-        await showErrorMessage(trans.__('Duplicate failed'), err as Error);
-      }
-    }
+    isEnabled: hasFiles,
+    execute: () => model.duplicate()
+  });
+
+  commands.addCommand(CommandIDs.shutdownKernel, {
+    label: trans.__('Shut Down Kernel'),
+    icon: stopIcon.bindprops({ stylesheet: 'menuItem' }),
+    isVisible: () => model.hasRunningKernel,
+    execute: () => model.shutdownKernels()
   });
 
   commands.addCommand(CommandIDs.copyPath, {
     label: trans.__('Copy Path'),
     icon: fileIcon.bindprops({ stylesheet: 'menuItem' }),
-    isEnabled: () => hasTarget(app, browser),
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      const serverPath = toServerPath(targetPath);
-      if (PageConfig.getOption('copyAbsolutePath') === 'true') {
-        Clipboard.copyToSystem(
-          PathExt.joinWithLeadingSlash(
-            PageConfig.getOption('serverRoot') ?? '',
-            serverPath
-          )
-        );
-      } else {
-        Clipboard.copyToSystem(serverPath);
-      }
+    isVisible: hasOneItem,
+    execute: () => {
+      const path = toServerPath(model.selectedPaths[0]);
+      Clipboard.copyToSystem(
+        PageConfig.getOption('copyAbsolutePath') === 'true'
+          ? PathExt.joinWithLeadingSlash(
+              PageConfig.getOption('serverRoot') ?? '',
+              path
+            )
+          : path
+      );
     }
   });
 
-  commands.addCommand(CommandIDs.download, {
-    label: trans.__('Download'),
-    icon: downloadIcon.bindprops({ stylesheet: 'menuItem' }),
-    isEnabled: () => getTargetKind(app) === 'file',
-    isVisible: () => getTargetKind(app) === 'file',
-    execute: async () => {
-      const targetPath = getTargetPath(app, browser);
-      if (targetPath === undefined) {
-        return;
-      }
-      const serverPath = toServerPath(targetPath);
-      try {
-        const url = await browser.contentsManager.getDownloadUrl(serverPath);
-        const anchor = document.createElement('a');
-        anchor.href = url;
-        anchor.download = '';
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-      } catch (err) {
-        await showErrorMessage(trans.__('Download failed'), err as Error);
-      }
+  commands.addCommand(CommandIDs.copyShareableLink, {
+    label: trans.__('Copy Shareable Link'),
+    icon: linkIcon.bindprops({ stylesheet: 'menuItem' }),
+    isVisible: hasOneItem,
+    execute: () => {
+      Clipboard.copyToSystem(
+        PageConfig.getUrl({
+          workspace: PageConfig.defaultWorkspace,
+          treePath: URLExt.encodeParts(toServerPath(model.selectedPaths[0])),
+          toShare: true
+        })
+      );
     }
   });
 
   commands.addCommand(CommandIDs.refresh, {
     label: trans.__('Refresh File List'),
-    caption: trans.__('Refresh the file browser'),
+    caption: trans.__('Refresh the file browser.'),
     icon: refreshIcon.bindprops({ stylesheet: 'menuItem' }),
-    execute: () => {
-      browser.refresh();
-    }
+    execute: () => model.refresh()
   });
 
   commands.addCommand(CommandIDs.collapseAll, {
     label: trans.__('Collapse All Folders'),
     caption: trans.__('Collapse all folders in the file browser'),
     icon: collapseAllIcon.bindprops({ stylesheet: 'menuItem' }),
-    execute: () => {
-      browser.collapseAll();
-    }
+    execute: () => model.collapseAll()
   });
 
   commands.addCommand(CommandIDs.toggleFileFilter, {
     label: trans.__('Toggle File Filter'),
-    caption: trans.__('Show or hide the file filter'),
+    caption: trans.__('Toggle the file filter'),
     icon: filterIcon.bindprops({ stylesheet: 'menuItem' }),
-    isToggled: () => browser.fileFilterVisible,
-    execute: () => {
-      browser.toggleFileFilter();
-    }
+    isToggled: () => model.tree.isSearchOpen(),
+    execute: () => model.toggleSearch()
+  });
+  // The filter also opens when the user types in the tree.
+  model.searchChanged.connect(() => {
+    commands.notifyCommandChanged(CommandIDs.toggleFileFilter);
   });
 
-  // The filter can also auto-show when typing with the tree focused, so
-  // track visibility changes rather than the command's own executions.
-  const onFilterVisibleChanged = (): void => {
-    commands.notifyCommandChanged(CommandIDs.toggleFileFilter);
-  };
-  browser.fileFilterVisibleChanged.connect(onFilterVisibleChanged);
-
-  // Public reveal seam for other plugins; an empty path is the workspace-root
-  // gesture (the root has no tree row of its own). The tree is movable, so
-  // surface whichever sidebar widget holds it.
-  const activateTreeHost = (): void => {
-    for (const area of ['left', 'right']) {
-      for (const widget of app.shell.widgets(area)) {
-        if (widget.node.contains(browser.sectionNode)) {
-          app.shell.activateById(widget.id);
-          return;
-        }
-      }
-    }
-    app.shell.activateById(FILE_BROWSER_ID);
-  };
+  commands.addCommand(CommandIDs.toggleHiddenFiles, {
+    label: trans.__('Show Hidden Files'),
+    isToggled: () => model.showHiddenFiles,
+    // The server lists no hidden file without this option.
+    isVisible: () => PageConfig.getOption('allow_hidden_files') === 'true',
+    execute: () => settings.set('showHiddenFiles', !model.showHiddenFiles)
+  });
 
   commands.addCommand(CommandIDs.revealPath, {
     label: trans.__('Reveal in File Browser'),
-    execute: (args: ReadonlyPartialJSONObject) => {
-      const path = (args.path as string | undefined) ?? '';
-      activateTreeHost();
-      if (path.length === 0) {
-        browser.scrollToRoot();
-      } else {
-        browser.reveal(path);
+    describedBy: {
+      args: {
+        type: 'object',
+        properties: {
+          path: {
+            type: 'string',
+            description:
+              'The path of the item to reveal, relative to the server root. A folder ends with a slash. An empty path goes back to the top of the tree.'
+          }
+        }
       }
+    },
+    execute: args => {
+      // The section of the tree can be in another side panel.
+      const host = ['left', 'right']
+        .flatMap(area => Array.from(shell.widgets(area)))
+        .find(widget => widget.node.contains(browser.section.node));
+      shell.activateById((host ?? browser).id);
+      return model.reveal((args.path as string) ?? '');
     }
   });
 
   commands.addCommand(CommandIDs.revealInFileTree, {
     label: trans.__('Show in File Tree'),
-    caption: trans.__('Show this file in the xtralab file browser'),
-    isEnabled: args =>
-      documentPathToReveal(app, docManager, args.fromTab === true) !==
-      undefined,
-    execute: args => {
-      const path = documentPathToReveal(app, docManager, args.fromTab === true);
-      if (path === undefined) {
-        return undefined;
-      }
-      return commands.execute(CommandIDs.revealPath, { path });
-    }
+    caption: trans.__('Show this file in the file tree'),
+    isEnabled: args => !!Private.documentPath(app, browser, args),
+    execute: args =>
+      commands.execute(CommandIDs.revealPath, {
+        path: Private.documentPath(app, browser, args) ?? ''
+      })
+  });
+  shell.currentChanged?.connect(() => {
+    commands.notifyCommandChanged(CommandIDs.revealInFileTree);
   });
 
-  commands.addCommand(CommandIDs.createNewDirectory, {
-    label: trans.__('New Folder'),
-    caption: trans.__('Create a new folder'),
-    icon: newFolderIcon.bindprops({ stylesheet: 'menuItem' }),
+  app.contextMenu.opened.connect(Private.createOpenWithUpdater(app, browser));
+}
+
+/**
+ * Add the commands that download files. They are in their own plugin, like
+ * the ones of the default file browser, so a deployment can disable them.
+ */
+export function addDownloadCommands(
+  app: JupyterFrontEnd,
+  browser: IXtralabFileBrowser,
+  translator: ITranslator
+): void {
+  const { commands } = app;
+  const { model } = browser;
+  const trans = translator.load('jupyterlab');
+
+  commands.addCommand(CommandIDs.download, {
+    label: trans.__('Download'),
+    icon: downloadIcon.bindprops({ stylesheet: 'menuItem' }),
+    isEnabled: () => model.selectedFiles.length > 0,
+    execute: () => model.download()
+  });
+
+  commands.addCommand(CommandIDs.copyDownloadLink, {
+    label: trans.__('Copy Download Link'),
+    icon: copyIcon.bindprops({ stylesheet: 'menuItem' }),
+    mnemonic: 5,
+    isVisible: () => model.selectedFiles.length === 1,
     execute: async () => {
-      const cwd = getWorkingDirectory(browser);
-      try {
-        const created = await browser.contentsManager.newUntitled({
-          path: cwd,
-          type: 'directory'
-        });
-        browser.notifyPathAdded(toCanonicalPath(created));
-      } catch (err) {
-        await showErrorMessage(
-          trans.__('Could not create folder'),
-          err as Error
+      const { contents } = model.manager.services;
+      const url = await contents.getDownloadUrl(model.selectedFiles[0]);
+      Clipboard.copyToSystem(url);
+    }
+  });
+}
+
+/**
+ * The namespace for the module implementation details.
+ */
+namespace Private {
+  /**
+   * The git changes of the selected file: at most a staged one and an
+   * unstaged one.
+   */
+  export function gitChanges(browser: IXtralabFileBrowser) {
+    const { gitChanges, selectedFiles } = browser.model;
+    return selectedFiles.length === 1
+      ? gitChanges.filter(change => change.path === selectedFiles[0])
+      : [];
+  }
+
+  /**
+   * The path of the document to reveal: the one of the tab below the context
+   * menu with `args.fromTab`, else the one of the current widget.
+   */
+  export function documentPath(
+    app: JupyterFrontEnd,
+    browser: IXtralabFileBrowser,
+    args: ReadonlyPartialJSONObject
+  ): string | undefined {
+    let widget: Widget | null | undefined = app.shell.currentWidget;
+    if (args.fromTab) {
+      const id = app.contextMenuHitTest(
+        node => node.dataset?.type === 'document-title'
+      )?.dataset.id;
+      widget = Array.from(app.shell.widgets('main')).find(
+        candidate => candidate.id === id
+      );
+    }
+    return widget
+      ? browser.model.manager.contextForWidget(widget)?.path
+      : undefined;
+  }
+
+  /**
+   * Create the function that fills the "Open With" submenu when the context
+   * menu opens: the widget factories that can open the selected files, like
+   * in the default file browser, then the git diffs of the file.
+   */
+  export function createOpenWithUpdater(
+    app: JupyterFrontEnd,
+    browser: IXtralabFileBrowser
+  ): (contextMenu: ContextMenu) => void {
+    let items: IDisposableMenuItem[] = [];
+
+    return contextMenu => {
+      const submenu = contextMenu.menu.items.find(
+        item =>
+          item.type === 'submenu' && item.submenu?.id === OPEN_WITH_SUBMENU_ID
+      )?.submenu as RankedMenu | undefined;
+      if (!submenu) {
+        return;
+      }
+      items.forEach(item => item.dispose());
+      submenu.clearItems();
+
+      const [first, ...others] = browser.model.selectedFiles.map(path =>
+        app.docRegistry.preferredWidgetFactories(path)
+      );
+      items = (first ?? [])
+        .filter(factory => others.every(list => list.includes(factory)))
+        .map(factory =>
+          submenu.addItem({
+            command: CommandIDs.open,
+            args: {
+              factory: factory.name,
+              label: factory.label || factory.name
+            }
+          })
+        );
+
+      const changes = gitChanges(browser);
+      if (changes.length > 0) {
+        items.push(submenu.addItem({ type: 'separator' }));
+      }
+      for (const { group } of changes) {
+        items.push(
+          submenu.addItem({ command: CommandIDs.openGitDiff, args: { group } })
         );
       }
-    }
-  });
-
-  commands.addCommand(CommandIDs.newLauncher, {
-    label: trans.__('New Launcher'),
-    caption: trans.__('Open a new launcher'),
-    // Raw `addIcon`, no `menuItem` bindprops: the launcher-extension's blue
-    // toolbar-button styling recolors the raw `jp-icon3` paths.
-    icon: addIcon,
-    execute: () => {
-      const cwd = getWorkingDirectory(browser);
-      return commands.execute('launcher:create', { cwd });
-    }
-  });
-
-  browser.selectionChanged.connect(() => {
-    for (const id of Object.values(CommandIDs)) {
-      commands.notifyCommandChanged(id);
-    }
-  });
-
-  const onCurrentChanged = (): void => {
-    commands.notifyCommandChanged(CommandIDs.revealInFileTree);
-  };
-  app.shell.currentChanged?.connect(onCurrentChanged);
-
-  const paletteItem = palette?.addItem({
-    command: CommandIDs.revealInFileTree,
-    category: trans.__('File Browser')
-  });
-
-  // Static context-menu items live in `schema/plugin.json` so users can
-  // override them; the schema declares the empty "Open With" placeholder.
-  const updateOpenWithMenu = makeOpenWithUpdater(app, browser);
-  app.contextMenu.opened.connect(updateOpenWithMenu);
-
-  return () => {
-    app.contextMenu.opened.disconnect(updateOpenWithMenu);
-    app.shell.currentChanged?.disconnect(onCurrentChanged);
-    browser.fileFilterVisibleChanged.disconnect(onFilterVisibleChanged);
-    paletteItem?.dispose();
-  };
-}
-
-/**
- * Toolbar item names, distinct from {@link CommandIDs}: the toolbar API
- * uses opaque names rather than commands.
- */
-export namespace ToolbarNames {
-  export const newLauncher = 'new-launcher';
-  export const newDirectory = 'new-directory';
-  export const refresh = 'refresh';
-  export const collapseAll = 'collapse-all';
-  export const toggleFileFilter = 'toggle-file-filter';
-}
-
-/**
- * Populate the toolbar with the buttons that mirror the default JupyterLab
- * file browser.
- */
-export function populateToolbar(opts: {
-  app: JupyterFrontEnd;
-  browser: IXtralabFileBrowser;
-}): void {
-  const { app, browser } = opts;
-  const { commands } = app;
-
-  browser.toolbar.addItem(
-    ToolbarNames.newLauncher,
-    new CommandToolbarButton({
-      commands,
-      id: CommandIDs.newLauncher,
-      label: ''
-    })
-  );
-  browser.toolbar.addItem(
-    ToolbarNames.newDirectory,
-    new CommandToolbarButton({
-      commands,
-      id: CommandIDs.createNewDirectory,
-      label: ''
-    })
-  );
-  browser.toolbar.addItem(
-    ToolbarNames.refresh,
-    new CommandToolbarButton({
-      commands,
-      id: CommandIDs.refresh,
-      label: ''
-    })
-  );
-  browser.toolbar.addItem(
-    ToolbarNames.collapseAll,
-    new CommandToolbarButton({
-      commands,
-      id: CommandIDs.collapseAll,
-      label: ''
-    })
-  );
-  browser.toolbar.addItem(
-    ToolbarNames.toggleFileFilter,
-    new CommandToolbarButton({
-      commands,
-      id: CommandIDs.toggleFileFilter,
-      label: ''
-    })
-  );
+    };
+  }
 }

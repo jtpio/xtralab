@@ -7,7 +7,7 @@
     "install:browsers": "playwright install chromium",
     "screenshots": "playwright test screenshots.spec.ts",
     "screenshots:restore": "node desktop-restore.mjs",
-    "test": "playwright test menu.spec.ts"
+    "test": "playwright test menu.spec.ts file-browser.spec.ts"
   },
   "devDependencies": {
     "@jupyterlab/galata": "^5.7.0",

@@ -5,7 +5,7 @@ import agentSessionsPlugin from './agentSessions';
 import askAgentPlugin from './askAgent';
 import commandBarPlugin from './commandBar';
 import customPanelPlugin from './customPanel';
-import fileBrowserPlugin from './fileBrowser';
+import fileBrowserPlugins from './fileBrowser';
 import fileTypeIconsPlugin from './fileTypeIcons';
 import editorBreadcrumbsPlugin from './editorBreadcrumbs';
 import editorIndentPlugin from './editorIndent';
@@ -31,7 +31,7 @@ const plugins: JupyterFrontEndPlugin<unknown>[] = [
   customPanelPlugin,
   editorBreadcrumbsPlugin,
   editorIndentPlugin,
-  fileBrowserPlugin,
+  ...fileBrowserPlugins,
   fileTypeIconsPlugin,
   ...gitPlugins,
   highlightPlugin,

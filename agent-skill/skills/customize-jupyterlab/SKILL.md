@@ -57,7 +57,7 @@ If the user is on xtralab (not vanilla JupyterLab), some requests have a dedicat
 
 - **Sidebar tab visibility** (terminals, xtralab file browser, git, default file browser, running sessions, search and replace): `xtralab:sidebar` settings — `showTerminals`, `showFileBrowser`, `showGitPanel`, `showDefaultFileBrowser`, `showRunningSessions`, `showSearchReplace`. xtralab ships `showDefaultFileBrowser` and `showRunningSessions` as `false`. Prefer this over `page_config.disabledExtensions` because it preserves discoverability via the View menu.
 - **Launcher agents and editors**: `xtralab:launcher` — `agents[]` and `editors[]` arrays merge with built-ins by `id`. See xtralab's README for the schema; set `enabled: false` to hide a default agent, or add a new entry to introduce one.
-- **File browser context menu**: defined in xtralab's `schema/plugin.json`. The shipped menu is opinionated; users override entries by writing user-settings for `xtralab:plugin`.
+- **File browser**: `xtralab:file-browser` settings — `showHiddenFiles` and `toolbar` (disable a button by name: `new-launcher`, `new-directory`, `uploader`, `refresh`, `collapse-all`, `toggle-file-filter`). Its context menu items and shortcuts are defined in xtralab's `schema/file-browser.json`; override them with the standard context menu and shortcut settings. Disable the `xtralab:file-browser-download` plugin to remove **Download** and **Copy Download Link**.
 
 Write xtralab-specific overrides to the _same_ user config dir, as `default_setting_overrides.d/99-xtralab-user.json` or as a `lab/user-settings/xtralab/<name>.jupyterlab-settings` file.
 
