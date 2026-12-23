@@ -1,0 +1,54 @@
+{
+    "name": "xtralab-layout",
+    "version": "0.18.0",
+    "private": true,
+    "description": "A compact JupyterLab layout: a menu button, sidebar buttons and quieter styles.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "style": "style/index.css",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/layout"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/mainmenu": "^4.7.0",
+        "@jupyterlab/settingregistry": "^4.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/signaling": "^2.1.6",
+        "@lumino/widgets": "^2.11.0"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/xtralab-layout/xtralab_layout/labextension",
+        "schemaDir": "schema",
+        "disabledExtensions": [
+            "@jupyterlab/application-extension:logo"
+        ]
+    }
+}

@@ -29,7 +29,7 @@ test.use({
   // Layered on top of xtralab's shipped defaults, in memory only.
   mockSettings: {
     '@jupyterlab/apputils-extension:themes': { theme: 'Pierre Dark' },
-    'xtralab:sidebar': {
+    'xtralab-layout:sidebar': {
       showDefaultFileBrowser: false,
       showRunningSessions: false
     }
@@ -224,11 +224,13 @@ async function ready(page: IJupyterLabPageFixture): Promise<void> {
   // Hiding the default file browser can leave the sidebar stack without a
   // current widget.
   await page.evaluate(() => {
-    (window as any).jupyterapp.shell.activateById('xtralab:file-browser');
+    (window as any).jupyterapp.shell.activateById(
+      'jupyterlab-file-tree-browser'
+    );
   });
   // Tree rows live in @pierre/trees' shadow DOM, so wait on the host.
   await page
-    .locator('[id="xtralab:file-browser"] file-tree-container')
+    .locator('[id="jupyterlab-file-tree-browser"] file-tree-container')
     .waitFor({ timeout: 15000 });
   // Wide enough for the whole sidebar tab strip.
   await page.sidebar.setWidth(320);
@@ -300,10 +302,10 @@ function collapseLeft(page: IJupyterLabPageFixture): Promise<void> {
 }
 
 async function launcherReady(page: IJupyterLabPageFixture): Promise<void> {
-  await page.locator('.jp-xtralab-Launcher-body').waitFor();
+  await page.locator('.jp-AgentLauncher-body').waitFor();
   // The changes list waits on git status, the agent row on the probes.
   await page
-    .locator('.jp-xtralab-Launcher-change', { hasText: 'metrics.py' })
+    .locator('.jp-AgentLauncher-change', { hasText: 'metrics.py' })
     .waitFor({ timeout: 15000 });
   await page
     .locator('button', { hasText: 'Claude' })
@@ -322,7 +324,7 @@ async function openDiff(
   await launcherReady(page);
   await collapseLeft(page);
   await page
-    .locator('.jp-xtralab-Launcher-change', { hasText: filePath })
+    .locator('.jp-AgentLauncher-change', { hasText: filePath })
     .click();
   await page.locator('.jp-git-diff-root').waitFor();
   // Give the diff worker time to tokenize both sides.
@@ -371,12 +373,14 @@ async function askAbout(
     [from, to]
   );
   await page.evaluate(async () => {
-    await (window as any).jupyterapp.commands.execute('xtralab:ask-agent');
+    await (window as any).jupyterapp.commands.execute(
+      'jupyterlab-ask-agent:open'
+    );
   });
-  const popup = page.locator('.jp-xtralab-AskAgent-popup');
+  const popup = page.locator('.jp-AskAgent-popup');
   await popup.waitFor();
   await popup
-    .locator('.jp-xtralab-AskAgent-input')
+    .locator('.jp-AskAgent-input')
     .pressSequentially(instruction, { delay: 20 });
   return popup;
 }
@@ -387,7 +391,7 @@ test('launcher', async ({ page }) => {
   await shotAround(
     page,
     'launcher.png',
-    [page.locator('.jp-xtralab-Launcher-body')],
+    [page.locator('.jp-AgentLauncher-body')],
     0
   );
 });
@@ -395,9 +399,9 @@ test('launcher', async ({ page }) => {
 test('launcher mcp', async ({ page }) => {
   await ready(page);
   await launcherReady(page);
-  const section = page.locator('.jp-xtralab-Launcher-mcp-section');
+  const section = page.locator('.jp-AgentLauncher-mcp-section');
   await section.locator('summary').click();
-  await section.locator('.jp-xtralab-Launcher-mcp-item').first().waitFor();
+  await section.locator('.jp-AgentLauncher-mcp-item').first().waitFor();
   await shotAround(page, 'launcher-mcp.png', [section]);
 });
 
@@ -437,21 +441,23 @@ test('omnibox', async ({ page }) => {
   // The omnibox lists agents too, so wait for the probes to resolve.
   await launcherReady(page);
   await page.evaluate(async () => {
-    await (window as any).jupyterapp.commands.execute('xtralab:omnibox:open');
+    await (window as any).jupyterapp.commands.execute(
+      'jupyterlab-omnibox:open'
+    );
   });
-  const input = page.locator('.jp-xtralab-Omnibox-input');
+  const input = page.locator('.jp-Omnibox-input');
   await input.waitFor();
   // A hovered row takes the active highlight from the first result.
   await page.mouse.move(0, 0);
   await input.pressSequentially('notebook', { delay: 50 });
   // File results stream in after the agent rows; wait for both sections.
   await page
-    .locator('.jp-xtralab-Omnibox-item', { hasText: 'exploration.ipynb' })
+    .locator('.jp-Omnibox-item', { hasText: 'exploration.ipynb' })
     .waitFor({ timeout: 15000 });
   await shotAround(
     page,
     'omnibox.png',
-    [page.locator('.jp-xtralab-Omnibox-panel')],
+    [page.locator('.jp-Omnibox-panel')],
     0
   );
 });
@@ -506,17 +512,17 @@ test('prompt queue', async ({ page }) => {
   await launcherReady(page);
   await openEditor(page, 'src/acme/metrics.py', 25);
   let popup = await askAbout(page, 18, 22, 'Round the result to two decimals');
-  await popup.locator('.jp-xtralab-AskAgent-input').press('Control+Enter');
+  await popup.locator('.jp-AskAgent-input').press('Control+Enter');
   await popup.waitFor({ state: 'detached' });
   popup = await askAbout(page, 25, 30, 'Raise ValueError on empty input');
-  await popup.locator('.jp-xtralab-AskAgent-input').press('Control+Enter');
+  await popup.locator('.jp-AskAgent-input').press('Control+Enter');
   await popup.waitFor({ state: 'detached' });
   await page.evaluate(async () => {
     await (window as any).jupyterapp.commands.execute(
-      'xtralab:ask-agent-queue'
+      'jupyterlab-ask-agent:show-queue'
     );
   });
-  const queue = page.locator('.jp-xtralab-AskAgentQueue');
+  const queue = page.locator('.jp-AskAgentQueue');
   await queue.waitFor();
   await page.sidebar.setWidth(400, 'right');
   await shotAround(page, 'prompt-queue.png', [queue], 0);
@@ -528,7 +534,7 @@ test('main menu', async ({ page }) => {
   await collapseLeft(page);
   await page.evaluate(async () => {
     await (window as any).jupyterapp.commands.execute(
-      'xtralab:open-main-menu'
+      'xtralab-layout:open-main-menu'
     );
   });
   const menu = page.locator('.jp-xtralab-MainMenuPopup');
@@ -561,14 +567,18 @@ test('terminals', async ({ page }) => {
   // Room for the activity lines under each row.
   await page.sidebar.setWidth(420);
   await page.evaluate(() => {
-    (window as any).jupyterapp.shell.activateById('xtralab-running-terminals');
+    (window as any).jupyterapp.shell.activateById(
+      'jupyterlab-agent-terminals'
+    );
   });
 
   const widgetIds: string[] = [];
   for (const agent of agents) {
     const widgetId: string = await page.evaluate(async agentId => {
       const app = (window as any).jupyterapp;
-      const term = await app.commands.execute(`xtralab:start-agent:${agentId}`);
+      const term = await app.commands.execute(
+        `jupyterlab-coding-agents:start:${agentId}`
+      );
       return term.id;
     }, agent.id);
     widgetIds.push(widgetId);
@@ -577,13 +587,13 @@ test('terminals', async ({ page }) => {
 
   // Every session listed, with activity lines under most rows: an idle
   // agent whose buffer is all chrome legitimately has none.
-  await expect(page.locator('.jp-xtralab-Terminals-item')).toHaveCount(
+  await expect(page.locator('.jp-AgentTerminals-item')).toHaveCount(
     agents.length,
     { timeout: 15000 }
   );
   await expect
     .poll(
-      () => page.locator('.jp-xtralab-Terminals-item-detail').count(),
+      () => page.locator('.jp-AgentTerminals-item-detail').count(),
       { timeout: 20000 }
     )
     .toBeGreaterThanOrEqual(agents.length - 1);
@@ -600,10 +610,10 @@ test('terminals', async ({ page }) => {
   await refitRenderer(page, claudeId);
 
   const panel = (await page
-    .locator('[id="xtralab-running-terminals"]')
+    .locator('[id="jupyterlab-agent-terminals"]')
     .boundingBox())!;
   const lastRow = (await page
-    .locator('.jp-xtralab-Terminals-item')
+    .locator('.jp-AgentTerminals-item')
     .last()
     .boundingBox())!;
   await shotAround(
@@ -638,17 +648,17 @@ test('hero', async ({ page }) => {
   await hideWebgl(page);
   await ready(page);
 
-  await page.locator('.jp-xtralab-Launcher-body').waitFor();
+  await page.locator('.jp-AgentLauncher-body').waitFor();
   await page
     .locator('button', { hasText: 'Claude' })
     .first()
     .waitFor({ timeout: 15000 });
   await page
-    .locator('.jp-xtralab-Launcher-change', { hasText: 'src/acme/metrics.py' })
+    .locator('.jp-AgentLauncher-change', { hasText: 'src/acme/metrics.py' })
     .waitFor({ timeout: 15000 });
 
   await page
-    .locator('.jp-xtralab-Launcher-change', { hasText: 'src/acme/metrics.py' })
+    .locator('.jp-AgentLauncher-change', { hasText: 'src/acme/metrics.py' })
     .click();
   await page.locator('.jp-git-diff-root').waitFor();
   await page.evaluate(() => {
@@ -679,7 +689,9 @@ test('hero', async ({ page }) => {
 
   const termId: string = await page.evaluate(async id => {
     const app = (window as any).jupyterapp;
-    const term = await app.commands.execute('xtralab:start-agent:claude');
+    const term = await app.commands.execute(
+      'jupyterlab-coding-agents:start:claude'
+    );
     const widgets = Array.from(app.shell.widgets('main')) as any[];
     const placeholder = widgets.find(w => w.id === id);
     const name = placeholder?.content?.session?.name;

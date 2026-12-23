@@ -148,7 +148,7 @@ Try it after install: `/xtralab:open .` in any project, or "start xtralab in the
 - Pick the right config surface (`page_config.d/`, `default_setting_overrides.d/`, `jupyter_server_config.d/`, or `lab/user-settings/`) for the request type.
 - Write a minimal JSON snippet at `99-*.json` rather than overwriting shipped files.
 - Tell the user to restart JupyterLab (or quit-and-relaunch the xtralab desktop app) to pick up changes.
-- Map xtralab-specific knobs (`xtralab:launcher`, `xtralab:sidebar`) to their dedicated settings instead of blunt plugin-disable.
+- Map xtralab-specific knobs (`jupyterlab-coding-agents:agent-registry`, `xtralab-layout:sidebar`) to their dedicated settings instead of blunt plugin-disable.
 
 Try it after install: open a project and ask "change my JupyterLab theme to dark" or "hide the status bar by default".
 
@@ -156,9 +156,9 @@ Try it after install: open a project and ask "change my JupyterLab theme to dark
 
 - Drive the running app through the `jupyter` MCP server, using only `list_all_commands` and `execute_command` (no edits on disk except notebooks it authors).
 - Reach for a curated subset of the 480+ frontend commands rather than scanning them all, so it acts precisely.
-- Build a read-only **Walkthrough panel** in the side area with `xtralab:walkthrough`: each step carries prose, an optional embedded visual, and an optional code reference that opens the file full-width (no editor split) and highlights it. The tour persists beside the code so the user reads at their own pace instead of chasing the chat.
-- Open files and paint a persistent line-range highlight with `xtralab:highlight-lines` (clearing with `xtralab:clear-highlights`).
-- Render Markdown (incl. Mermaid), Vega-Lite charts, HTML, or images into a side panel with `xtralab:show`, with no notebook file and no kernel, and fall back to running a notebook only when output must be computed by code.
+- Build a read-only **Walkthrough panel** in the side area with `jupyterlab-code-walkthrough:add-step`: each step carries prose, an optional embedded visual, and an optional code reference that opens the file full-width (no editor split) and highlights it. The tour persists beside the code so the user reads at their own pace instead of chasing the chat.
+- Open files and paint a persistent line-range highlight with `jupyterlab-code-walkthrough:highlight-lines` (clearing with `jupyterlab-code-walkthrough:clear-highlights`).
+- Render Markdown (incl. Mermaid), Vega-Lite charts, HTML, or images into a side panel with `jupyterlab-code-walkthrough:show-output`, with no notebook file and no kernel, and fall back to running a notebook only when output must be computed by code.
 - Check that a frontend is connected before starting.
 
 Try it after install: open a project and ask "walk me through how this module fits together" or "open src/index.ts and highlight the plugin list".
@@ -188,6 +188,6 @@ A reasonable order of operations:
 
 - The plugin version is in `plugin.json` and in `.claude-plugin/plugin.json`. Keep the two values the same.
 - `SKILL.md` is intentionally short. Detail lives in `references/*.md` so the agent only loads what it needs.
-- Recipes prefer xtralab-native settings (`xtralab:sidebar`, `xtralab:launcher`) when they exist, and fall back to upstream JupyterLab plugin IDs otherwise.
-- The customize-jupyterlab recipes match xtralab's _shipped_ defaults: if you change `page_config.d/00-xtralab.json` or `default_setting_overrides.d/00-xtralab.json` in this repo, update [`recipes.md`](skills/customize-jupyterlab/references/recipes.md) and [`known-plugin-ids.md`](skills/customize-jupyterlab/references/known-plugin-ids.md) in the same change.
-- The guided-code-walkthrough catalog matches the commands xtralab and JupyterLab register today, including the `xtralab:walkthrough` (`packages/xtralab/src/walkthrough/`), `xtralab:highlight-lines` / `xtralab:clear-highlights` (`packages/xtralab/src/highlight/`), and `xtralab:show` (`packages/xtralab/src/showOutput/`) commands this repo contributes. If you add, rename, or change a walkthrough command, update [`commands.md`](skills/guided-code-walkthrough/references/commands.md) in the same change.
+- Recipes prefer xtralab-native settings (`xtralab-layout:sidebar`, `jupyterlab-coding-agents:agent-registry`) when they exist, and fall back to upstream JupyterLab plugin IDs otherwise.
+- The customize-jupyterlab recipes match xtralab's _shipped_ defaults: if you change `page_config.d/00-xtralab.json` or a file in `default_setting_overrides.d/` in this repo, update [`recipes.md`](skills/customize-jupyterlab/references/recipes.md) and [`known-plugin-ids.md`](skills/customize-jupyterlab/references/known-plugin-ids.md) in the same change.
+- The guided-code-walkthrough catalog matches the commands xtralab and JupyterLab register today, including the `jupyterlab-code-walkthrough:*` commands this repo contributes in `packages/code-walkthrough/src/`. If you add, rename, or change a walkthrough command, update [`commands.md`](skills/guided-code-walkthrough/references/commands.md) in the same change.

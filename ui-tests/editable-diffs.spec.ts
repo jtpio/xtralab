@@ -28,9 +28,7 @@ test.use({
 });
 const editor = (page: IJupyterLabPageFixture) =>
   page
-    .locator(
-      '.jp-xtralab-DiffWidget-editRegion [contenteditable="true"]:visible'
-    )
+    .locator('.jp-RichGitDiff-editRegion [contenteditable="true"]:visible')
     .first();
 
 // Disk and index changes go straight to the seeded workspace, the way an
@@ -75,7 +73,7 @@ async function open(
 ): Promise<void> {
   await page.activity.activateTab('Launcher');
   await page
-    .locator('.jp-xtralab-Launcher-changes')
+    .locator('.jp-AgentLauncher-changes')
     .getByRole('button', { name: file, exact: true })
     .filter({ hasNot: page.getByText('staged', { exact: true }) })
     .click();
@@ -353,9 +351,10 @@ const scenarios: Array<
       const marker = '\n# failure then retry\n';
       await append(page, marker);
       await page.keyboard.press('ControlOrMeta+s');
-      await expect(
-        page.locator('.jp-xtralab-DiffWidget-saveStatus')
-      ).toHaveAttribute('data-state', 'error');
+      await expect(page.locator('.jp-RichGitDiff-saveStatus')).toHaveAttribute(
+        'data-state',
+        'error'
+      );
       assert.equal(read(), base);
       await expect(editor(page)).toContainText('failure then retry');
       await editor(page).focus();
@@ -572,15 +571,13 @@ const scenarios: Array<
         await page.goto();
         await page.activity.activateTab('Launcher');
         await page
-          .locator('.jp-xtralab-Launcher-changes')
+          .locator('.jp-AgentLauncher-changes')
           .getByRole('button', { name: file, exact: true })
           .click();
         await expect(
-          page.locator('.jp-xtralab-DiffWidget-content diffs-container')
+          page.locator('.jp-RichGitDiff-content diffs-container')
         ).toBeVisible({ timeout: 20000 });
-        await expect(
-          page.locator('.jp-xtralab-DiffWidget-editRegion')
-        ).toHaveCount(0);
+        await expect(page.locator('.jp-RichGitDiff-editRegion')).toHaveCount(0);
         await page.keyboard.insertText('x');
         await page.waitForTimeout(1500);
         assert.ok(

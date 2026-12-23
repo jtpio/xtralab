@@ -1,0 +1,80 @@
+{
+    "name": "jupyterlab-rich-git-diff",
+    "version": "0.18.0",
+    "private": true,
+    "description": "Text, notebook and image diffs for jupyterlab-git.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "style": "style/index.css",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/rich-git-diff"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/git": "^0.55.0",
+        "@jupyterlab/nbformat": "^4.7.0",
+        "@jupyterlab/outputarea": "^4.7.0",
+        "@jupyterlab/rendermime": "^4.7.0",
+        "@jupyterlab/services": "^7.7.0",
+        "@jupyterlab/settingregistry": "^4.7.0",
+        "@jupyterlab/statedb": "^4.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/coreutils": "^2.2.3",
+        "@lumino/messaging": "^2.0.5",
+        "@lumino/signaling": "^2.1.6",
+        "@lumino/widgets": "^2.11.0",
+        "@pierre/diffs": "1.7.3",
+        "@pierre/icons": "^0.9.0",
+        "jupyterlab-agent-common": "^0.18.0",
+        "react": "^18.3.1"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0",
+        "@types/react": "^18.3.31"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-rich-git-diff/jupyterlab_rich_git_diff/labextension",
+        "schemaDir": "schema",
+        "sharedPackages": {
+            "@jupyterlab/git": {
+                "bundled": false,
+                "singleton": true
+            },
+            "@pierre/icons": false,
+            "jupyterlab-agent-common": {
+                "bundled": true,
+                "singleton": true
+            }
+        },
+        "disabledExtensions": [
+            "@jupyterlab/git:notebook-diff",
+            "@jupyterlab/git:plain-text-diff",
+            "@jupyterlab/git:image-diff"
+        ]
+    }
+}

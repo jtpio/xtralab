@@ -1,0 +1,50 @@
+{
+    "name": "jupyterlab-editor-breadcrumbs",
+    "version": "0.18.0",
+    "private": true,
+    "description": "A path breadcrumb for the JupyterLab text editor.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "style": "style/index.css",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/editor-breadcrumbs"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/docregistry": "^4.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/commands": "^2.3.4",
+        "@lumino/disposable": "^2.1.6",
+        "@lumino/widgets": "^2.11.0"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-editor-breadcrumbs/jupyterlab_editor_breadcrumbs/labextension"
+    }
+}

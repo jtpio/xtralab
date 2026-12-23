@@ -1,0 +1,74 @@
+.jp-CodeWalkthrough {
+  overflow-y: auto;
+  padding: 4px 0;
+  background: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-CodeWalkthrough-step {
+  padding: 10px 12px 14px;
+  border-bottom: 1px solid var(--jp-border-color2);
+}
+
+.jp-CodeWalkthrough-stepTitle {
+  margin: 0 0 6px;
+  font-size: var(--jp-ui-font-size2);
+  font-weight: 600;
+  color: var(--jp-ui-font-color0);
+}
+
+.jp-CodeWalkthrough-content {
+  overflow-x: auto;
+}
+
+.jp-CodeWalkthrough-jumpRow {
+  margin-top: 8px;
+}
+
+.jp-CodeWalkthrough-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 8px 2px 5px;
+  border: var(--jp-border-width) solid var(--jp-border-color2);
+  border-radius: var(--jp-border-radius);
+  background: none;
+  color: var(--jp-ui-font-color1);
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size1);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* border-color0: chrome.css remaps color1 onto color2 in light themes, so
+   a color1 hover would be identical to the resting color2 border there. */
+.jp-CodeWalkthrough-jump:hover {
+  background-color: var(--jp-layout-color2);
+  border-color: var(--jp-border-color0);
+}
+
+.jp-CodeWalkthrough-jump:focus-visible {
+  outline: none;
+  border-color: var(--jp-brand-color1);
+  box-shadow: inset 0 0 0 1px var(--jp-brand-color1);
+}
+
+.jp-CodeWalkthrough-jumpIcon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.jp-CodeWalkthrough-jumpIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.jp-CodeWalkthrough-jumpLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

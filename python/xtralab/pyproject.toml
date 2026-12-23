@@ -51,8 +51,19 @@ dependencies = [
     "jupyterlab-search-replace>=1.1.3",
     "jupyterlab-vim>=4.1.4",
     "platformdirs>=2.5",
-    "psutil>=5.9",
     "ty>=1.0.0",
+    # The extensions of this repository.
+    "jupyterlab-agent-launcher==0.18.0",
+    "jupyterlab-agent-terminals==0.18.0",
+    "jupyterlab-ask-agent==0.18.0",
+    "jupyterlab-code-walkthrough==0.18.0",
+    "jupyterlab-coding-agents==0.18.0",
+    "jupyterlab-editor-breadcrumbs==0.18.0",
+    "jupyterlab-file-tree-browser==0.18.0",
+    "jupyterlab-indent-detection==0.18.0",
+    "jupyterlab-omnibox==0.18.0",
+    "jupyterlab-rich-git-diff==0.18.0",
+    "xtralab-layout==0.18.0",
 ]
 dynamic = ["version"]
 
@@ -64,6 +75,19 @@ Repository = "https://github.com/jtpio/xtralab.git"
 
 [project.scripts]
 xtralab = "xtralab.cli:main"
+
+[tool.uv.sources]
+jupyterlab-agent-launcher = { path = "../jupyterlab-agent-launcher", editable = true }
+jupyterlab-agent-terminals = { path = "../jupyterlab-agent-terminals", editable = true }
+jupyterlab-ask-agent = { path = "../jupyterlab-ask-agent", editable = true }
+jupyterlab-code-walkthrough = { path = "../jupyterlab-code-walkthrough", editable = true }
+jupyterlab-coding-agents = { path = "../jupyterlab-coding-agents", editable = true }
+jupyterlab-editor-breadcrumbs = { path = "../jupyterlab-editor-breadcrumbs", editable = true }
+jupyterlab-file-tree-browser = { path = "../jupyterlab-file-tree-browser", editable = true }
+jupyterlab-indent-detection = { path = "../jupyterlab-indent-detection", editable = true }
+jupyterlab-omnibox = { path = "../jupyterlab-omnibox", editable = true }
+jupyterlab-rich-git-diff = { path = "../jupyterlab-rich-git-diff", editable = true }
+xtralab-layout = { path = "../xtralab-layout", editable = true }
 
 [tool.hatch.version]
 path = "xtralab/_version.py"
@@ -86,10 +110,9 @@ exclude = [".github"]
 dependencies = ["hatch-jupyter-builder>=0.5"]
 build-function = "hatch_jupyter_builder.npm_builder"
 ensured-targets = [
-    "xtralab/labextension/static/style.js",
     "xtralab/labextension/package.json",
 ]
-skip-if-exists = ["xtralab/labextension/static/style.js"]
+skip-if-exists = ["xtralab/labextension/package.json"]
 
 [tool.hatch.build.hooks.jupyter-builder.build-kwargs]
 build_cmd = "build:prod"

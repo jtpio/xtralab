@@ -2,15 +2,16 @@
 
 The same rich content described here renders in two places, with no notebook
 file and no kernel: as a **step's `body`/`media` in the Walkthrough panel**
-(`xtralab:walkthrough`, the recommended home during a tour) or as a **standalone
-panel** with `xtralab:show`. Both use the same renderers JupyterLab uses for
-cell output. This page covers what renders and how to author it; the MIME types
-below apply to a walkthrough step's `media` too.
+(`jupyterlab-code-walkthrough:add-step`, the recommended home during a tour) or
+as a **standalone panel** with `jupyterlab-code-walkthrough:show-output`. Both
+use the same renderers JupyterLab uses for cell output. This page covers what
+renders and how to author it; the MIME types below apply to a walkthrough step's
+`media` too.
 
-## `xtralab:show`
+## `jupyterlab-code-walkthrough:show-output`
 
 ```jsonc
-execute_command("xtralab:show", {
+execute_command("jupyterlab-code-walkthrough:show-output", {
   "mimeType": "application/vnd.vegalite.v5+json",
   "data": { /* a Vega-Lite spec object */ },
   "label": "Plugin count",
@@ -18,15 +19,16 @@ execute_command("xtralab:show", {
 })
 ```
 
-Arguments (also discoverable via `list_all_commands(query="xtralab:show")`):
+Arguments (also discoverable via `list_all_commands(query="jupyterlab-code-walkthrough:show-output")`):
 
 - **`mimeType`** (required): what kind of content `data` is.
 - **`data`** (required): the content. A string for text and image types (base64
   for `image/png`); an object for JSON types such as a Vega-Lite spec.
 - `label`: the panel's tab title (default `"Output"`).
-- `id`: a panel identifier. Repeated `xtralab:show` calls with the same `id`
-  refresh that one panel in place instead of opening new tabs (default
-  `"default"`). Use distinct ids to show several panels at once.
+- `id`: a panel identifier. Repeated `jupyterlab-code-walkthrough:show-output`
+  calls with the same `id` refresh that one panel in place instead of opening
+  new tabs (default `"default"`). Use distinct ids to show several panels at
+  once.
 - `area`: `"right"` (default) docks it in the side area, so the editor keeps
   full width and never splits. Pass `"main"` (with `mode`: `split-right`,
   `split-bottom`, `tab-after`, ...) only to split the document area instead.
@@ -36,8 +38,8 @@ renderer.
 
 ## What renders
 
-These were verified rendering through `xtralab:show` in a stock xtralab
-frontend, with no kernel:
+These were verified rendering through `jupyterlab-code-walkthrough:show-output`
+in a stock xtralab frontend, with no kernel:
 
 | `mimeType`                         | `data`                | Use it for                                                                                                                                              |
 | ---------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -62,7 +64,7 @@ count the array entries, **expanding any spread entries** (an entry like
 one). Then:
 
 ```jsonc
-execute_command("xtralab:show", {
+execute_command("jupyterlab-code-walkthrough:show-output", {
   "mimeType": "application/vnd.vegalite.v5+json",
   "label": "Plugins by kind",
   "data": {
@@ -84,7 +86,7 @@ execute_command("xtralab:show", {
 ## Example: an explainer with a diagram
 
 ````jsonc
-execute_command("xtralab:show", {
+execute_command("jupyterlab-code-walkthrough:show-output", {
   "mimeType": "text/markdown",
   "label": "How plugins load",
   "data": "# Plugin loading\n\n`src/index.ts` exports an **array**; JupyterLab activates each plugin independently.\n\n```mermaid\ngraph TD;\n  index[\"src/index.ts\"] --> arr[\"plugins array\"];\n  arr --> a[\"plugin A\"];\n  arr --> b[\"plugin B\"];\n```\n"
@@ -93,10 +95,10 @@ execute_command("xtralab:show", {
 
 ## When you actually need a kernel
 
-`xtralab:show` covers showing content you can generate as text or a spec. If the
-content has to be **computed by running code** (analyzing a real dataframe,
-producing a matplotlib figure from live data), that needs a kernel, and the
-path is to author a notebook and run it:
+`jupyterlab-code-walkthrough:show-output` covers showing content you can
+generate as text or a spec. If the content has to be **computed by running
+code** (analyzing a real dataframe, producing a matplotlib figure from live
+data), that needs a kernel, and the path is to author a notebook and run it:
 
 1. Write a small `.ipynb` to the **Jupyter server's root directory** (paths are
    resolved relative to the server root, not your shell's cwd).
@@ -119,5 +121,5 @@ Caveats that make this the fallback, not the default:
 - It leaves a notebook file on disk; delete it afterward unless the user wants
   to keep it.
 
-Because of all this, reach for `xtralab:show` first. Drop to a notebook only
-when you must run code to get the result.
+Because of all this, reach for `jupyterlab-code-walkthrough:show-output` first.
+Drop to a notebook only when you must run code to get the result.

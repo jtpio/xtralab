@@ -1,0 +1,97 @@
+{
+  "title": "xtralab sidebar",
+  "description": "Visibility of individual sidebar tabs.",
+  "jupyter.lab.shortcuts": [],
+  "jupyter.lab.menus": {
+    "main": [
+      {
+        "id": "jp-mainmenu-view",
+        "items": [
+          {
+            "type": "submenu",
+            "rank": 1,
+            "submenu": {
+              "id": "jp-mainmenu-view-appearance",
+              "items": [
+                {
+                  "type": "submenu",
+                  "rank": 12.5,
+                  "submenu": {
+                    "id": "jp-mainmenu-view-appearance-sidebars",
+                    "label": "Sidebars",
+                    "items": [
+                      {
+                        "command": "xtralab-layout:toggle-terminals",
+                        "rank": 1
+                      },
+                      {
+                        "command": "xtralab-layout:toggle-file-browser",
+                        "rank": 2
+                      },
+                      {
+                        "command": "xtralab-layout:toggle-git-panel",
+                        "rank": 3
+                      },
+                      {
+                        "command": "xtralab-layout:toggle-default-filebrowser",
+                        "rank": 4
+                      },
+                      {
+                        "command": "xtralab-layout:toggle-running-sessions",
+                        "rank": 5
+                      },
+                      {
+                        "command": "xtralab-layout:toggle-search-replace",
+                        "rank": 6
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "type": "object",
+  "properties": {
+    "showTerminals": {
+      "type": "boolean",
+      "title": "Show the terminals panel",
+      "description": "When false, hides the Terminals (`jupyterlab-agent-terminals`) tab from the sidebar.",
+      "default": true
+    },
+    "showFileBrowser": {
+      "type": "boolean",
+      "title": "Show the file tree browser",
+      "description": "When false, hides the file tree browser (`jupyterlab-file-tree-browser`) tab from the sidebar. The default JupyterLab file browser is unaffected.",
+      "default": true
+    },
+    "showGitPanel": {
+      "type": "boolean",
+      "title": "Show the Git panel",
+      "description": "When false, hides the `jp-git-sessions` (Git) tab from the sidebar.",
+      "default": true
+    },
+    "showDefaultFileBrowser": {
+      "type": "boolean",
+      "title": "Show the default JupyterLab file browser",
+      "description": "When false, hides the default `filebrowser` tab from the sidebar. The file tree browser is unaffected.",
+      "default": true
+    },
+    "showRunningSessions": {
+      "type": "boolean",
+      "title": "Show running terminals and kernels",
+      "description": "When false, hides the `jp-running-sessions` (Running Terminals and Kernels) tab from the sidebar.",
+      "default": true
+    },
+    "showSearchReplace": {
+      "type": "boolean",
+      "title": "Show search and replace",
+      "description": "When false, hides the `jp-search-replace` (Search and Replace) tab from the sidebar.",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

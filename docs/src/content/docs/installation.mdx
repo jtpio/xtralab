@@ -14,6 +14,9 @@ the installation methods on this page.
 To make a [JupyterLite](../jupyterlite/) site that runs in the browser,
 install `xtralite` instead.
 
+To add only one feature of xtralab to JupyterLab, for example the file browser
+or the Git diffs, see [Separate extensions](../customize/extensions/).
+
 The `xtralab` command starts JupyterLab with the
 [settings folder of xtralab](#settings-folder). `jupyter lab` also works, with
 the default Jupyter settings folder.
@@ -169,6 +172,21 @@ uv run xtralab
 | `uv tool install`                   | `uv tool upgrade xtralab`                                   |
 | `uv add`                            | `uv sync --upgrade-package xtralab`                         |
 
+After an upgrade from version 0.18.0 or older, xtralab keeps your settings. Its
+plugins and commands have new ids: see
+[Ids of xtralab 0.18.0 and older](../customize/extensions/#ids-of-xtralab-0180-and-older).
+
+## Uninstall
+
+`pip uninstall xtralab` keeps the
+[separate extensions](../customize/extensions/). To also remove them:
+
+```bash
+pip uninstall xtralab jupyterlab-agent-launcher jupyterlab-agent-terminals jupyterlab-ask-agent jupyterlab-code-walkthrough jupyterlab-coding-agents jupyterlab-editor-breadcrumbs jupyterlab-file-tree-browser jupyterlab-indent-detection jupyterlab-omnibox jupyterlab-rich-git-diff xtralab-layout
+```
+
+Do this also before you install version 0.18.0 or older again.
+
 ## Notebook kernels
 
 xtralab adds the kernels of the environments in the folder where you start it:
@@ -213,8 +231,8 @@ Jupyter data stay in the default Jupyter folders.
 
 ## Included packages
 
-xtralab is a meta-package. It installs these packages and adds its own
-JupyterLab extension. See
+xtralab is a meta-package. It installs its own
+[extensions](../customize/extensions/) and these packages. See
 [`pyproject.toml`](https://github.com/jtpio/xtralab/blob/main/python/xtralab/pyproject.toml)
 for the versions.
 

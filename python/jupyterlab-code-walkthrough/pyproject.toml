@@ -1,0 +1,82 @@
+[build-system]
+requires = [
+    "hatchling>=1.5.0",
+    "hatch-jupyter-builder>=0.5",
+    "jupyter-builder>=1.0.2,<2.0.0a0",
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyterlab-code-walkthrough"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+description = "JupyterLab commands for guided code walkthroughs: line highlights, rich output and a step panel."
+authors = [
+    { name = "Jeremy Tuloup" },
+]
+keywords = ["jupyter", "jupyterlab", "jupyterlab-extension"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "jupyterlab>=4.7.0",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/jtpio/xtralab"
+Documentation = "https://jtpio.github.io/xtralab/agents/skills/"
+"Bug Tracker" = "https://github.com/jtpio/xtralab/issues"
+Repository = "https://github.com/jtpio/xtralab.git"
+
+[tool.hatch.version]
+path = "jupyterlab_code_walkthrough/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["jupyterlab_code_walkthrough"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"jupyterlab_code_walkthrough/labextension" = "share/jupyter/labextensions/jupyterlab-code-walkthrough"
+"install.json" = "share/jupyter/labextensions/jupyterlab-code-walkthrough/install.json"
+
+[tool.hatch.build.targets.sdist]
+artifacts = ["jupyterlab_code_walkthrough/labextension"]
+exclude = [".github"]
+
+[tool.hatch.build.hooks.jupyter-builder]
+dependencies = ["hatch-jupyter-builder>=0.5"]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = [
+    "jupyterlab_code_walkthrough/labextension/package.json",
+]
+skip-if-exists = ["jupyterlab_code_walkthrough/labextension/package.json"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["pnpm"]
+path = "../.."
+
+[tool.hatch.build.hooks.jupyter-builder.editable-build-kwargs]
+build_cmd = "install:extension"
+npm = ["pnpm"]
+path = "../.."
+source_dir = "../../packages/code-walkthrough/src"
+build_dir = "jupyterlab_code_walkthrough/labextension"
+
+[tool.check-wheel-contents]
+ignore = ["W002"]

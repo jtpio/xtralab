@@ -9,12 +9,16 @@ import launcher from '../../../assets/screenshots/launcher.png';
 import launcherMcp from '../../../assets/screenshots/launcher-mcp.png';
 
 The xtralab launcher replaces the JupyterLab launcher. It opens in the main
-area when JupyterLab starts, and when you select **+** in the tab bar.
+area when JupyterLab starts, and when you select **+** in the tab bar. It does
+not show the cards that other extensions add to the JupyterLab launcher.
 
 <Screenshot
   src={launcher}
   alt="The launcher: a prompt box, one button per installed agent, the Open section, and the list of changed files"
 />
+
+To add only the launcher to JupyterLab, install the `jupyterlab-agent-launcher`
+package. See [Separate extensions](../../customize/extensions/).
 
 ## Start an agent
 
@@ -55,7 +59,8 @@ agent, change a command, or hide a button, see
 Expand **Connect agents to JupyterLab (MCP)** to see the command that
 registers the xtralab MCP server with each installed agent. Select **Copy** to
 copy a command, then run it in a terminal. See
-[Connect agents with MCP](../../agents/mcp/).
+[Connect agents with MCP](../../agents/mcp/). If you installed only
+`jupyterlab-agent-launcher`, the launcher does not have this part.
 
 <Screenshot
   src={launcherMcp}

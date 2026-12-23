@@ -19,10 +19,15 @@ and notebooks have side-by-side diffs.
   alt="A side-by-side diff of metrics.py: removed lines on the left, added lines on the right"
 />
 
+To add only the diffs to JupyterLab, install the `jupyterlab-rich-git-diff`
+package. See [Separate extensions](../../customize/extensions/).
+
 ## Open a diff
 
 - In the [launcher](../launcher/), select a file in the **Changes** list.
-- In the Git panel, select a file in **Changed** or **Staged**.
+- In the Git panel, select a file in **Changed** or **Staged**. If you
+  installed only `jupyterlab-rich-git-diff`, select **Diff this file** in the
+  row of the file.
 - In the [file browser](../file-browser/), right-click a changed file and
   select **Open With** > **Git Diff (Working)** or **Git Diff (Staged)**.
 
@@ -75,7 +80,7 @@ unchanged cells.
 The toolbar buttons change these settings, and all open diffs use the new
 value. The width of the two sides in split view is saved with the workspace.
 
-**Settings → Settings Editor → xtralab Git Diff**
+**Settings → Settings Editor → Rich Git Diff**
 
 | Setting                                 | Default    | Description                                                                                               |
 | --------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------- |

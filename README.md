@@ -51,6 +51,15 @@ The [installation docs](https://jtpio.github.io/xtralab/installation/) also
 show how to install xtralab as a uv tool, add it to a Pixi or uv project,
 and upgrade it.
 
+To add only one feature to JupyterLab, install its extension, for example the
+file browser:
+
+```bash
+pip install jupyterlab-file-tree-browser
+```
+
+See the [list of extensions](https://jtpio.github.io/xtralab/customize/extensions/).
+
 To run xtralab in the browser, with no server, build a
 [JupyterLite](https://jupyterlite.readthedocs.io) site with
 [`xtralite`](https://pypi.org/project/xtralite/):

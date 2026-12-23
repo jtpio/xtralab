@@ -1,0 +1,56 @@
+{
+    "name": "jupyterlab-code-walkthrough",
+    "version": "0.18.0",
+    "private": true,
+    "description": "JupyterLab commands for guided code walkthroughs: line highlights, rich output and a step panel.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "style": "style/index.css",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/code-walkthrough"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@codemirror/state": "^6.7.0",
+        "@codemirror/view": "^6.43.2",
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/codemirror": "^4.7.0",
+        "@jupyterlab/docmanager": "^4.7.0",
+        "@jupyterlab/fileeditor": "^4.7.0",
+        "@jupyterlab/rendermime": "^4.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/commands": "^2.3.4",
+        "@lumino/coreutils": "^2.2.3",
+        "@lumino/messaging": "^2.0.5",
+        "@lumino/widgets": "^2.11.0"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-code-walkthrough/jupyterlab_code_walkthrough/labextension"
+    }
+}

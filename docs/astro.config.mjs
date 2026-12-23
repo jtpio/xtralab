@@ -77,7 +77,8 @@ export default defineConfig({
           label: 'Customize',
           items: [
             { label: 'Launcher entries', slug: 'customize/launcher' },
-            { label: 'Language servers', slug: 'customize/language-servers' }
+            { label: 'Language servers', slug: 'customize/language-servers' },
+            { label: 'Separate extensions', slug: 'customize/extensions' }
           ]
         }
       ]

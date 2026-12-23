@@ -50,7 +50,7 @@ const CHAT_AGENTS: IChatAgent[] = [
     persona: 'pi-frontend',
     plugin: '@jupyter-ai/pi-lite:persona',
     name: 'Pi',
-    icon: 'xtralab:agent-pi',
+    icon: 'jupyterlab-coding-agents:agent-pi',
     rank: 100
   },
   {

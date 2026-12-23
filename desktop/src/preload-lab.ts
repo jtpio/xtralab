@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
 
-contextBridge.exposeInMainWorld('xtralab', {
+contextBridge.exposeInMainWorld('jupyterlabAgentTerminals', {
   notify: (title: string, body: string, session?: string): Promise<void> =>
     ipcRenderer.invoke('xtralab:notify', title, body, session),
   onFocusTerminal: (callback: (session: string) => void): void => {

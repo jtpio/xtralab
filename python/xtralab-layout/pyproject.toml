@@ -1,0 +1,83 @@
+[build-system]
+requires = [
+    "hatchling>=1.5.0",
+    "hatch-jupyter-builder>=0.5",
+    "jupyter-builder>=1.0.2,<2.0.0a0",
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "xtralab-layout"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+description = "A compact JupyterLab layout: a menu button, sidebar buttons and quieter styles."
+authors = [
+    { name = "Jeremy Tuloup" },
+]
+keywords = ["jupyter", "jupyterlab", "jupyterlab-extension"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "jupyterlab>=4.7.0",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/jtpio/xtralab"
+Documentation = "https://jtpio.github.io/xtralab/features/defaults/"
+"Bug Tracker" = "https://github.com/jtpio/xtralab/issues"
+Repository = "https://github.com/jtpio/xtralab.git"
+
+[tool.hatch.version]
+path = "xtralab_layout/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["xtralab_layout"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"xtralab_layout/labextension" = "share/jupyter/labextensions/xtralab-layout"
+"install.json" = "share/jupyter/labextensions/xtralab-layout/install.json"
+"jupyter-config/labconfig" = "etc/jupyter/labconfig"
+
+[tool.hatch.build.targets.sdist]
+artifacts = ["xtralab_layout/labextension"]
+exclude = [".github"]
+
+[tool.hatch.build.hooks.jupyter-builder]
+dependencies = ["hatch-jupyter-builder>=0.5"]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = [
+    "xtralab_layout/labextension/package.json",
+]
+skip-if-exists = ["xtralab_layout/labextension/package.json"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["pnpm"]
+path = "../.."
+
+[tool.hatch.build.hooks.jupyter-builder.editable-build-kwargs]
+build_cmd = "install:extension"
+npm = ["pnpm"]
+path = "../.."
+source_dir = "../../packages/layout/src"
+build_dir = "xtralab_layout/labextension"
+
+[tool.check-wheel-contents]
+ignore = ["W002"]

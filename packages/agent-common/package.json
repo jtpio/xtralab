@@ -1,0 +1,49 @@
+{
+    "name": "jupyterlab-agent-common",
+    "version": "0.18.0",
+    "description": "The tokens and helpers that the JupyterLab extensions for coding agents share.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "files": [
+        "lib/**/*.{d.ts,js,js.map}",
+        "src/**/*.ts"
+    ],
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/agent-common"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap",
+        "build:prod": "pnpm clean && tsc",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "tsc -w --sourceMap"
+    },
+    "dependencies": {
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/services": "^7.7.0",
+        "@jupyterlab/terminal": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/commands": "^2.3.4",
+        "@lumino/coreutils": "^2.2.3",
+        "@lumino/disposable": "^2.1.6",
+        "@lumino/signaling": "^2.1.6",
+        "@lumino/widgets": "^2.11.0",
+        "ignore": "^7.0.18"
+    },
+    "sideEffects": false,
+    "publishConfig": {
+        "access": "public"
+    }
+}

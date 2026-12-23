@@ -15,8 +15,8 @@
     "license": "BSD-3-Clause",
     "author": "Jeremy Tuloup",
     "files": [
-        "lib/**/*.{d.ts,eot,gif,html,jpg,js,js.map,json,png,svg,woff2,ttf}",
-        "src/**/*.{ts,tsx}"
+        "lib/**/*.{d.ts,js,js.map}",
+        "src/**/*.ts"
     ],
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
@@ -26,16 +26,9 @@
         "directory": "packages/xtralite"
     },
     "scripts": {
-        "build": "pnpm build:lib && pnpm build:labextension:dev",
-        "build:prod": "pnpm clean && pnpm build:lib:prod && pnpm build:labextension",
-        "build:labextension": "jupyter-builder build .",
-        "build:labextension:dev": "jupyter-builder build --development True .",
-        "build:lib": "tsc --sourceMap",
-        "build:lib:prod": "tsc",
-        "clean": "pnpm clean:lib",
-        "clean:lib": "rimraf lib tsconfig.tsbuildinfo",
-        "clean:labextension": "rimraf ../../python/xtralite/xtralite/labextension",
-        "install:extension": "pnpm build",
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
         "watch": "run-p watch:src watch:labextension",
         "watch:src": "tsc -w --sourceMap",
         "watch:labextension": "jupyter-builder watch ."
@@ -52,10 +45,7 @@
         "xtralab": "^0.18.0"
     },
     "devDependencies": {
-        "@jupyter/builder": "^1.4.0",
-        "npm-run-all2": "^7.0.2",
-        "rimraf": "^5.0.10",
-        "typescript": "~5.9.3"
+        "@jupyter/builder": "^1.4.0"
     },
     "publishConfig": {
         "access": "public"

@@ -1,9 +1,0 @@
-/*
- * Line highlight applied by `xtralab:highlight-lines`. The class lands on the
- * CodeMirror `.cm-line` wrapper, so the tint spans the full editor width.
- */
-
-.jp-xtralab-highlightLine {
-  background-color: rgb(250 204 21 / 18%);
-  box-shadow: inset 2px 0 0 0 var(--jp-brand-color1);
-}
