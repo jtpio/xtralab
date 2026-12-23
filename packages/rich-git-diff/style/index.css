@@ -1,0 +1,787 @@
+/*
+ * @pierre/diffs viewer styles, shared by the launcher dashboard's diff tab
+ * and the jupyterlab-git diff providers.
+ */
+
+.jp-RichGitDiff {
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+}
+
+.lm-TabBar-tab.jp-mod-preview .lm-TabBar-tabLabel {
+  font-style: italic;
+}
+
+/*
+ * The diff provider re-pulls automatically (see diffProvider.tsx).
+ */
+.jp-git-diff-parent-widget .jp-git-diff-refresh {
+  display: none;
+}
+
+.jp-RichGitDiff-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+
+  --diffs-bg-override: var(--jp-layout-color1);
+  --diffs-bg-buffer-override: var(--jp-layout-color1);
+  --diffs-bg-context-override: var(--jp-layout-color1);
+  --diffs-bg-separator-override: var(--jp-layout-color2);
+  --diffs-bg-hover-override: var(--jp-layout-color2);
+  --diffs-bg-selection-override: var(--jp-layout-color3);
+  --diffs-bg-selection-number-override: var(--jp-layout-color3);
+  --diffs-fg-override: var(--jp-ui-font-color1);
+  --diffs-fg-number-override: var(--jp-ui-font-color3);
+  --diffs-fg-conflict-marker-override: var(--jp-warn-color1);
+  --diffs-modified-color-override: var(--jp-warn-color1);
+  --diffs-addition-color-override: var(--jp-success-color1);
+  --diffs-deletion-color-override: var(--jp-error-color1);
+}
+
+/* Positioning context for the resizer, aligning it with the scroll area
+   rather than the toolbar. */
+.jp-RichGitDiff-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.jp-RichGitDiff-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+/*
+ * Stays at the bottom of the view while the diff scrolls under it.
+ */
+.jp-RichGitDiff-scrollbar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+}
+
+.jp-RichGitDiff-scrollbar[hidden] {
+  display: none;
+}
+
+/*
+ * `auto` opts out of the thin app scrollbars in chrome.css, which hide
+ * themselves where the system uses overlay scrollbars.
+ */
+body[data-jp-theme-light] .jp-RichGitDiff-scrollbarTrack {
+  flex: none;
+  height: 10px;
+  overflow: auto hidden;
+  overscroll-behavior-x: none;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.jp-RichGitDiff-scrollbarTrack > div {
+  height: 1px;
+}
+
+.jp-RichGitDiff-scrollbarTrack::-webkit-scrollbar {
+  height: 10px;
+}
+
+.jp-RichGitDiff-scrollbarTrack::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jp-RichGitDiff-scrollbarTrack::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--jp-ui-font-color1) 28%,
+    transparent
+  );
+  background-clip: content-box;
+}
+
+.jp-RichGitDiff-scrollbarTrack::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--jp-ui-font-color1) 45%,
+    transparent
+  );
+}
+
+@supports (-moz-appearance: none) {
+  body[data-jp-theme-light] .jp-RichGitDiff-scrollbarTrack {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in srgb,
+        var(--jp-ui-font-color1) 28%,
+        transparent
+      )
+      transparent;
+  }
+}
+
+.jp-RichGitDiff-viewModeToolbarItem,
+.jp-RichGitDiff-diffStyleToolbarItem,
+.jp-RichGitDiff-lineWrapToolbarItem,
+.jp-RichGitDiff-saveStatusToolbarItem {
+  display: flex;
+  align-items: center;
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-RichGitDiff-diffStyleToolbarItem,
+.jp-RichGitDiff-lineWrapToolbarItem {
+  margin-left: 4px;
+}
+
+/*
+ * Right-aligned in both hosts. jupyterlab-git appends a spacer and its
+ * buttons after these items, so `order` moves the status past them.
+ */
+.jp-RichGitDiff-saveStatusToolbarItem {
+  order: 1;
+  margin-left: auto;
+  margin-right: 4px;
+}
+
+.jp-RichGitDiff-segmented {
+  display: inline-flex;
+  border: var(--jp-border-width) solid var(--jp-border-color2);
+  border-radius: var(--jp-border-radius);
+  overflow: hidden;
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiff-segmentedButton {
+  padding: 2px 10px;
+  border: none;
+  background: transparent;
+  color: var(--jp-ui-font-color1);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.jp-RichGitDiff-segmentedButton:hover {
+  background-color: var(--jp-layout-color2);
+}
+
+.jp-RichGitDiff-segmentedButton[data-active='true'] {
+  background-color: var(--jp-brand-color1);
+  color: var(--jp-ui-inverse-font-color1);
+}
+
+.jp-RichGitDiff-segmentedButton[data-active='true']:hover {
+  background-color: var(--jp-brand-color1);
+}
+
+.jp-RichGitDiff-segmentedButton-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+}
+
+.jp-RichGitDiff-segmentedButton-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.jp-RichGitDiff-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  transform: translateX(-50%);
+  cursor: col-resize;
+  z-index: 2;
+  background-color: transparent;
+  transition: background-color 0.1s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.jp-RichGitDiff-resizer:hover,
+.jp-RichGitDiff-resizer[data-dragging='true'] {
+  background-color: var(--jp-brand-color1);
+}
+
+.jp-RichGitDiff-status {
+  margin: 12px;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size1);
+  white-space: pre-wrap;
+}
+
+.jp-RichGitDiff-status[data-error='true'] {
+  background-color: var(
+    --jp-error-color3,
+    var(--jp-rendermime-error-background)
+  );
+  color: var(--jp-ui-font-color1);
+}
+
+/*
+ * Collapse the annotation row and overlay the button on its anchor line.
+ */
+.jp-RichGitDiff-hunkAnnotation {
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  overflow: visible;
+  padding: 0 8px;
+  opacity: 0.4;
+  transition: opacity 0.1s ease;
+}
+
+.jp-RichGitDiff-hunkAnnotation:hover {
+  opacity: 1;
+}
+
+.jp-RichGitDiff-hunkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--jp-ui-font-color1);
+  cursor: pointer;
+  transform: translateY(-100%);
+}
+
+.jp-RichGitDiff-hunkButton:hover {
+  background-color: var(--jp-layout-color3);
+}
+
+.jp-RichGitDiff-hunkButton-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.jp-RichGitDiff-saveStatus {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: var(--jp-layout-color3);
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.6;
+  user-select: none;
+}
+
+.jp-RichGitDiff-saveStatus[data-state='error'] {
+  background-color: var(--jp-error-color1);
+  color: var(--jp-ui-inverse-font-color1);
+}
+
+.jp-RichGitDiff-saveStatus[data-state='conflict'] {
+  background-color: var(--jp-warn-color1);
+  color: var(--jp-ui-inverse-font-color1);
+}
+
+/* Notebook diff: one block per cell plus an optional notebook-level
+   metadata block. */
+.jp-RichGitDiffNotebook {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+}
+
+.jp-RichGitDiffNotebook-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 8px;
+  align-items: stretch;
+}
+
+.jp-RichGitDiffNotebook-cell[data-placement='full'] {
+  grid-column: 1 / -1;
+}
+
+.jp-RichGitDiffNotebook-cell[data-placement='left'] {
+  grid-column: 1;
+}
+
+.jp-RichGitDiffNotebook-cell[data-placement='right'] {
+  grid-column: 2;
+}
+
+.jp-RichGitDiffNotebook-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px;
+  border: 1px dashed var(--jp-border-color2);
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.jp-RichGitDiffNotebook-emptyLabel {
+  color: var(--jp-ui-font-color3);
+  font-size: var(--jp-ui-font-size0);
+  font-style: italic;
+}
+
+.jp-RichGitDiffNotebook-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--jp-border-color2);
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-RichGitDiffNotebook-headerCount {
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-RichGitDiffNotebook-stat {
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color2);
+}
+
+.jp-RichGitDiffNotebook-stat[data-kind='modified'] {
+  color: var(--jp-warn-color1);
+}
+
+.jp-RichGitDiffNotebook-stat[data-kind='added'] {
+  color: var(--jp-success-color1);
+}
+
+.jp-RichGitDiffNotebook-stat[data-kind='removed'] {
+  color: var(--jp-error-color1);
+}
+
+.jp-RichGitDiffNotebook-cell {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 4px;
+  background-color: var(--jp-layout-color1);
+  overflow: hidden;
+}
+
+.jp-RichGitDiffNotebook-cellHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background-color: var(--jp-layout-color2);
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-RichGitDiffNotebook-cellHeader:hover {
+  background-color: var(--jp-layout-color3);
+}
+
+.jp-RichGitDiffNotebook-cellChevron {
+  width: 12px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--jp-ui-font-color2);
+}
+
+.jp-RichGitDiffNotebook-cellBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  font-family: var(--jp-code-font-family);
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiffNotebook-cellBadge[data-kind='added'] {
+  color: var(--jp-success-color1);
+}
+
+.jp-RichGitDiffNotebook-cellBadge[data-kind='removed'] {
+  color: var(--jp-error-color1);
+}
+
+.jp-RichGitDiffNotebook-cellBadge[data-kind='modified'] {
+  color: var(--jp-warn-color1);
+}
+
+.jp-RichGitDiffNotebook-cellBadge[data-kind='unchanged'] {
+  color: var(--jp-ui-font-color3);
+}
+
+.jp-RichGitDiffNotebook-cellLabel {
+  flex: 1 1 auto;
+  font-weight: 500;
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-RichGitDiffNotebook-cellHint {
+  color: var(--jp-ui-font-color3);
+  font-size: var(--jp-ui-font-size0);
+  font-style: italic;
+}
+
+.jp-RichGitDiffNotebook-cellBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-RichGitDiffNotebook-cellEmpty {
+  padding: 8px 12px;
+  color: var(--jp-ui-font-color3);
+  font-style: italic;
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-RichGitDiffNotebook-subdiff {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--jp-border-color2);
+}
+
+.jp-RichGitDiffNotebook-subdiff:first-child {
+  border-top: none;
+}
+
+.jp-RichGitDiffNotebook-subdiffLabel {
+  padding: 4px 12px;
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--jp-border-color3);
+}
+
+.jp-RichGitDiffNotebook-unchangedSource {
+  margin: 0;
+  padding: 8px 12px;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  color: var(--jp-content-font-color1, var(--jp-ui-font-color1));
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.jp-RichGitDiffNotebook-unchangedRendered,
+.jp-RichGitDiffNotebook-unchangedOutputs {
+  padding: 8px 12px;
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiffNotebook-unchangedOutputs {
+  border-top: 1px solid var(--jp-border-color3);
+}
+
+.jp-RichGitDiffNotebook-sideBySide {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--jp-border-color2);
+}
+
+.jp-RichGitDiffNotebook-sideBySideGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiffNotebook-sideBySide[data-layout='single']
+  .jp-RichGitDiffNotebook-sideBySideGrid {
+  grid-template-columns: 1fr;
+}
+
+.jp-RichGitDiffNotebook-sidePane {
+  padding: 8px 12px;
+  min-width: 0;
+  overflow-x: auto;
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiffNotebook-sidePane[data-side='old'] {
+  border-right: 1px solid var(--jp-border-color3);
+  background-color: var(--jp-layout-color0, var(--jp-layout-color1));
+}
+
+.jp-RichGitDiffNotebook-sidePane[data-side='new'] {
+  background-color: var(--jp-layout-color1);
+}
+
+.jp-RichGitDiffNotebook-sidePane .jp-RenderedHTMLCommon,
+.jp-RichGitDiffNotebook-sidePane .jp-OutputArea {
+  max-width: 100%;
+}
+
+.jp-RichGitDiffNotebook-sidePane .jp-OutputArea-output img {
+  max-width: 100%;
+  height: auto;
+}
+
+.jp-RichGitDiffNotebook-fallbackText {
+  margin: 0;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  color: var(--jp-content-font-color1, var(--jp-ui-font-color1));
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/*
+ * Image diff: the replacement for the jupyterlab-git image diff —
+ * 2-up / swipe / onion-skin under a sticky mode selector. Every mode fits
+ * the widget (images scale down, never upscale past natural size), with a
+ * theme-aware checkerboard behind transparency.
+ */
+.jp-RichGitDiffImage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.jp-RichGitDiffImage-header {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background-color: var(--jp-layout-color1);
+  border-bottom: 1px solid var(--jp-border-color2);
+}
+
+/* The body never scrolls; min-height: 0 lets children shrink below their
+   intrinsic size so the image max-heights engage. */
+.jp-RichGitDiffImage-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.jp-RichGitDiffImage-twoUp {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+}
+
+.jp-RichGitDiffImage-col {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.jp-RichGitDiffImage-frame,
+.jp-RichGitDiffImage-stack,
+.jp-RichGitDiffImage-swipeFrame {
+  background-color: var(--jp-layout-color1);
+  background-image:
+    linear-gradient(45deg, var(--jp-layout-color3) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--jp-layout-color3) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--jp-layout-color3) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--jp-layout-color3) 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+  border: 1px solid var(--jp-border-color2);
+}
+
+.jp-RichGitDiffImage-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.jp-RichGitDiffImage-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.jp-RichGitDiffImage-empty {
+  padding: 32px 24px;
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size1);
+  font-style: italic;
+}
+
+.jp-RichGitDiffImage-caption {
+  flex: 0 0 auto;
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  font-family: var(--jp-code-font-family);
+  text-align: center;
+  word-break: break-word;
+}
+
+.jp-RichGitDiffImage-interactive {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Onion-skin: both revisions share one grid cell. */
+.jp-RichGitDiffImage-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.jp-RichGitDiffImage-stackImg {
+  grid-area: 1 / 1;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.jp-RichGitDiffImage-swipeArea {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * The frame is JS-sized (inline width/height) to exactly the displayed
+ * image box, so the divider's `left: N%`, the pointer mapping in
+ * setFromClientX, and the images' clip-path insets all resolve against the
+ * same width — the divider stays on the seam. The whole frame is the drag
+ * target: pressing jumps the divider there, then drag-tracks the pointer.
+ */
+.jp-RichGitDiffImage-swipeFrame {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  touch-action: none;
+}
+
+.jp-RichGitDiffImage-swipeImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* The natural seam between the clipped revisions is barely visible, so an
+   explicit high-contrast divider is drawn on top: white core + dark
+   outline reads on any image. */
+.jp-RichGitDiffImage-swipeDivider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 55%),
+    0 0 6px rgb(0 0 0 / 45%);
+  cursor: ew-resize;
+  outline: none;
+}
+
+.jp-RichGitDiffImage-swipeDivider:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--jp-brand-color1),
+    0 0 0 3px rgb(33 150 243 / 35%),
+    0 0 6px rgb(0 0 0 / 45%);
+}
+
+.jp-RichGitDiffImage-swipeDividerHandle {
+  position: absolute;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 55%),
+    0 2px 6px rgb(0 0 0 / 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: ew-resize;
+}
+
+.jp-RichGitDiffImage-swipeDividerHandle.jp-mod-top {
+  top: -14px;
+}
+
+.jp-RichGitDiffImage-swipeDividerHandle.jp-mod-bottom {
+  bottom: -14px;
+}
+
+.jp-RichGitDiffImage-swipeDividerArrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.jp-RichGitDiffImage-swipeDividerArrow.jp-mod-left {
+  border-width: 5px 5px 5px 0;
+  border-color: transparent #333 transparent transparent;
+}
+
+.jp-RichGitDiffImage-swipeDividerArrow.jp-mod-right {
+  border-width: 5px 0 5px 5px;
+  border-color: transparent transparent transparent #333;
+}
+
+.jp-RichGitDiffImage-slider {
+  flex: 0 0 auto;
+  width: min(480px, 100%);
+  accent-color: var(--jp-brand-color1);
+  cursor: ew-resize;
+}

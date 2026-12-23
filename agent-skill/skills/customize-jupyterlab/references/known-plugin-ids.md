@@ -48,13 +48,21 @@ These are the plugins users most often configure in `default_setting_overrides.d
 
 ## xtralab plugins
 
-| Plugin ID                       | What it controls                                                                                                         |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `xtralab:launcher`              | Agent and editor cards (`agents[]`, `editors[]`); see xtralab README                                                     |
-| `xtralab:sidebar`               | `showTerminals`, `showFileBrowser`, `showGitPanel`, `showDefaultFileBrowser`, `showRunningSessions`, `showSearchReplace` |
-| `xtralab:file-browser`          | File browser: `showHiddenFiles`, `toolbar`, context menu items and shortcuts                                             |
-| `xtralab:file-browser-download` | **Download** and **Copy Download Link** of the file browser; disable it to remove them                                   |
-| `xtralab:omnibox`               | `maxNumberRecents` (recently used commands and files shown on open)                                                      |
+xtralab is a set of extensions. Each one has its own package name, which is the first part of its plugin IDs.
+
+| Plugin ID                                            | What it controls                                                                                                         |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `jupyterlab-coding-agents:agent-registry`            | Agents and editors of the launcher, the terminals panel, the omnibox and ask-agent (`agents[]`, `editors[]`)             |
+| `xtralab-layout:sidebar`                             | `showTerminals`, `showFileBrowser`, `showGitPanel`, `showDefaultFileBrowser`, `showRunningSessions`, `showSearchReplace` |
+| `xtralab-layout:menu-bar`                            | `visible` (the main menu bar)                                                                                            |
+| `jupyterlab-file-tree-browser:file-browser`          | File browser: `showHiddenFiles`, `toolbar`, context menu items and shortcuts                                             |
+| `jupyterlab-file-tree-browser:file-browser-download` | **Download** and **Copy Download Link** of the file browser; disable it to remove them                                   |
+| `jupyterlab-rich-git-diff:git-diff-preferences`      | Git diffs: `diffStyle`, `diffStyleControl`, `lineWrap`, `notebookViewMode`, `imageViewMode`                              |
+| `jupyterlab-omnibox:omnibox`                         | `maxNumberRecents` (recently used commands and files shown on open)                                                      |
+| `jupyterlab-agent-terminals:terminals`               | `showAgentActivity` (the latest line of output of each agent)                                                            |
+| `jupyterlab-agent-terminals:terminal-notifications`  | `enabled`, `notifyOnBell`                                                                                                |
+
+To turn off a whole extension, disable its package name, for example `"jupyterlab-agent-launcher": true` in `disabledExtensions`. The packages without a row in the table are `jupyterlab-agent-launcher`, `jupyterlab-ask-agent`, `jupyterlab-code-walkthrough`, `jupyterlab-editor-breadcrumbs` and `jupyterlab-indent-detection`. `"xtralab": true` turns off only the About dialog and the search and replace shortcut.
 
 ## Plugin ID structure
 
@@ -67,5 +75,5 @@ A JupyterLab plugin ID always has the form `<npm-package-name>:<plugin-key>`. Th
 
 1. In the running app: `Help → JupyterLab → About` lists every loaded plugin and its ID.
 2. `Settings → Settings Editor` shows one section per _settable_ plugin; the URL fragment is the ID.
-3. Source: each labextension's `schema/*.json` files declare the IDs and their settable properties. For xtralab the schemas are at `packages/xtralab/schema/{plugin,launcher,sidebar}.json` in the repo.
+3. Source: each labextension's `schema/*.json` files declare the IDs and their settable properties. For xtralab the schemas are at `packages/<extension>/schema/<plugin>.json` in the repo.
 4. `jupyter labextension list --debug` prints package names; combine with the package's source to find plugin keys.

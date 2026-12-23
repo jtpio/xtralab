@@ -12,6 +12,10 @@ pip install xtralab
 xtralab
 ```
 
+Each extension is also a separate package, for example
+`jupyterlab-file-tree-browser`. See the
+[list of extensions](https://jtpio.github.io/xtralab/customize/extensions/).
+
 For JupyterLite, in the browser and without a server, see
 [`xtralite`](https://pypi.org/project/xtralite/).
 

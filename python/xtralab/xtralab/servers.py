@@ -22,9 +22,11 @@ def jupyter_servers() -> list[dict]:
 
 
 def is_xtralab(info: dict) -> bool:
-    """True when the server answers on the xtralab API, so it runs the extension."""
+    """
+    True when the server has the settings of the xtralab extension.
+    """
     request = urllib.request.Request(
-        info["url"] + "xtralab/agents/availability",
+        info["url"] + "lab/api/settings/xtralab:about",
         headers={"Authorization": f"token {info.get('token', '')}"},
     )
     try:

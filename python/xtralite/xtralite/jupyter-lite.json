@@ -17,16 +17,14 @@
       "jupyterlab-commands-toolkit",
       "jupyterlab-search-replace",
       "nbdime-jupyterlab",
-      "xtralab:git-diff-command",
-      "xtralab:git-diff-preferences",
-      "xtralab:git-diff-providers",
+      "jupyterlab-rich-git-diff",
       "xtralab:search-replace"
     ],
     "settingsOverrides": {
       "jupyterlab-quickopen:plugin": {
         "indexingMethod": "frontend"
       },
-      "xtralab:launcher": {
+      "jupyterlab-coding-agents:agent-registry": {
         "agents": [
           {
             "id": "pi",

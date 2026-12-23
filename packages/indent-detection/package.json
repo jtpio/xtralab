@@ -1,0 +1,47 @@
+{
+    "name": "jupyterlab-indent-detection",
+    "version": "0.18.0",
+    "private": true,
+    "description": "Indentation detection for the JupyterLab editors.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/indent-detection"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@codemirror/language": "^6.12.3",
+        "@codemirror/state": "^6.7.0",
+        "@codemirror/view": "^6.43.2",
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/codemirror": "^4.7.0",
+        "detect-indent": "^8.0.0"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-indent-detection/jupyterlab_indent_detection/labextension"
+    }
+}

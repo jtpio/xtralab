@@ -27,7 +27,7 @@ const stagingDir = `${runtimeDir}.staging`;
 const markerPath = join(runtimeDir, '.runtime-state.json');
 const pythonVersion = process.env.XTRALAB_PYTHON ?? '3.14';
 const ripgrepVersion = process.env.XTRALAB_RIPGREP_VERSION ?? '15.1.0';
-const markerSchema = 2;
+const markerSchema = 3;
 
 function run(command, args) {
   return new Promise((resolveP, rejectP) => {
@@ -45,7 +45,8 @@ function run(command, args) {
   });
 }
 
-function findLatestWheel(prefix, label) {
+function findLatestWheel(packageName) {
+  const prefix = `${packageName.replaceAll('-', '_')}-`;
   const candidates = readdirSync(wheelsDir)
     .filter(name => name.startsWith(prefix) && name.endsWith('.whl'))
     .map(name => {
@@ -54,7 +55,7 @@ function findLatestWheel(prefix, label) {
     });
   if (candidates.length === 0) {
     throw new Error(
-      `No ${label} wheel found in ${wheelsDir}. Run "pnpm build:python" first.`
+      `No ${packageName} wheel found in ${wheelsDir}. Run "pnpm build:python" first.`
     );
   }
   candidates.sort((left, right) => {
@@ -137,11 +138,14 @@ if (!existsSync(requirementsPath)) {
   );
 }
 
-const xtralabWheel = findLatestWheel('xtralab-', 'xtralab');
-const desktopWheel = findLatestWheel('xtralab_desktop-', 'xtralab-desktop');
+// The wheels of `pnpm build:python`: xtralab, its extensions and xtralab-desktop.
+const localWheels = [
+  ...readdirSync(resolve(desktopRoot, '..', 'python')).filter(name =>
+    /^(jupyterlab-|xtralab)/.test(name)
+  ),
+  'xtralab-desktop'
+].map(findLatestWheel);
 const requirementsBytes = readFileSync(requirementsPath);
-const xtralabWheelBytes = readFileSync(xtralabWheel.path);
-const desktopWheelBytes = readFileSync(desktopWheel.path);
 const fingerprint = {
   schema: markerSchema,
   pythonVersion,
@@ -152,12 +156,10 @@ const fingerprint = {
   requirementsSha256: createHash('sha256')
     .update(requirementsBytes)
     .digest('hex'),
-  xtralabWheelName: xtralabWheel.name,
-  xtralabWheelSize: xtralabWheelBytes.byteLength,
-  xtralabWheelSha256: createHash('sha256').update(xtralabWheelBytes).digest('hex'),
-  desktopWheelName: desktopWheel.name,
-  desktopWheelSize: desktopWheelBytes.byteLength,
-  desktopWheelSha256: createHash('sha256').update(desktopWheelBytes).digest('hex')
+  localWheels: localWheels.map(wheel => ({
+    name: wheel.name,
+    sha256: createHash('sha256').update(readFileSync(wheel.path)).digest('hex')
+  }))
 };
 
 const pythonExecutable = join(runtimeDir, 'bin', 'python');
@@ -177,15 +179,11 @@ if (
       previous.arch === fingerprint.arch &&
       previous.requirementsSize === fingerprint.requirementsSize &&
       previous.requirementsSha256 === fingerprint.requirementsSha256 &&
-      previous.xtralabWheelName === fingerprint.xtralabWheelName &&
-      previous.xtralabWheelSize === fingerprint.xtralabWheelSize &&
-      previous.xtralabWheelSha256 === fingerprint.xtralabWheelSha256 &&
-      previous.desktopWheelName === fingerprint.desktopWheelName &&
-      previous.desktopWheelSize === fingerprint.desktopWheelSize &&
-      previous.desktopWheelSha256 === fingerprint.desktopWheelSha256
+      JSON.stringify(previous.localWheels) ===
+        JSON.stringify(fingerprint.localWheels)
     ) {
       console.log(
-        `Runtime up to date for Python ${pythonVersion} (${xtralabWheel.name} + ${desktopWheel.name}, sha=${fingerprint.requirementsSha256.slice(0, 12)})`
+        `Runtime up to date for Python ${pythonVersion} (${localWheels.length} local wheels, sha=${fingerprint.requirementsSha256.slice(0, 12)})`
       );
       process.exit(0);
     }
@@ -247,7 +245,9 @@ await run('uv', [
   requirementsPath
 ]);
 
-console.log(`Installing xtralab wheel ${xtralabWheel.name}`);
+console.log(
+  `Installing the local wheels ${localWheels.map(wheel => wheel.name).join(', ')}`
+);
 await run('uv', [
   'pip',
   'install',
@@ -259,22 +259,7 @@ await run('uv', [
   '--reinstall',
   '--only-binary',
   ':all:',
-  xtralabWheel.path
-]);
-
-console.log(`Installing xtralab-desktop wheel ${desktopWheel.name}`);
-await run('uv', [
-  'pip',
-  'install',
-  '--no-config',
-  '--python',
-  pythonExecutable,
-  '--break-system-packages',
-  '--no-deps',
-  '--reinstall',
-  '--only-binary',
-  ':all:',
-  desktopWheel.path
+  ...localWheels.map(wheel => wheel.path)
 ]);
 
 console.log(`Installing ripgrep ${ripgrepVersion}`);

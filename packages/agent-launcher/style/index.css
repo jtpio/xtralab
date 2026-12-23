@@ -1,0 +1,406 @@
+.jp-AgentLauncher {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-AgentLauncher-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  box-sizing: border-box;
+}
+
+.jp-AgentLauncher-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-AgentLauncher-section-title {
+  margin: 0;
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 600;
+  color: var(--jp-ui-font-color2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jp-AgentLauncher-changes-section,
+.jp-AgentLauncher-mcp-section {
+  /* Reset the default `<details>` block so its contents inherit the
+     section's gap-aligned column layout. */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-AgentLauncher-section-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+
+.jp-AgentLauncher-section-summary:hover {
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-AgentLauncher-section-summary:focus-visible {
+  outline: 1px solid var(--jp-brand-color1);
+  outline-offset: 1px;
+}
+
+/* `display: flex` on the `<summary>` drops the browser's native disclosure
+ * triangle, so draw a border triangle and rotate it when the section opens. */
+.jp-AgentLauncher-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.jp-AgentLauncher-section-summary::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent currentcolor;
+  transition: transform 120ms ease;
+}
+
+.jp-AgentLauncher-section[open] > .jp-AgentLauncher-section-summary::before {
+  transform: rotate(90deg);
+}
+
+.jp-AgentLauncher-section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  background-color: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color2);
+  border-radius: 9px;
+  font-size: var(--jp-ui-font-size0);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-AgentLauncher-section-action {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--jp-ui-font-color2);
+  cursor: pointer;
+}
+
+.jp-AgentLauncher-section-action:hover {
+  background-color: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-AgentLauncher-section-action:focus-visible {
+  outline: 1px solid var(--jp-brand-color1);
+  outline-offset: 1px;
+}
+
+.jp-AgentLauncher-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-AgentLauncher-empty {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--jp-ui-font-color3);
+  font-size: var(--jp-ui-font-size1);
+}
+
+.jp-AgentLauncher-changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 4px;
+  overflow: hidden;
+
+  /* Mirrors the @pierre/trees `--trees-status-*` defaults, which resolve via
+     `light-dark()` by OS appearance — hence the `prefers-color-scheme` override below. */
+  --jp-agent-launcher-git-status-added: #16a994;
+  --jp-agent-launcher-git-status-modified: #1ca1c7;
+  --jp-agent-launcher-git-status-renamed: #d5a910;
+  --jp-agent-launcher-git-status-deleted: #ff2e3f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .jp-AgentLauncher-changes {
+    --jp-agent-launcher-git-status-added: #00cab1;
+    --jp-agent-launcher-git-status-modified: #08c0ef;
+    --jp-agent-launcher-git-status-renamed: #ffd452;
+    --jp-agent-launcher-git-status-deleted: #ff6762;
+  }
+}
+
+.jp-AgentLauncher-changes > li + li {
+  border-top: 1px solid var(--jp-border-color3);
+}
+
+.jp-AgentLauncher-change {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.jp-AgentLauncher-change:hover {
+  background-color: var(--jp-layout-color2);
+}
+
+.jp-AgentLauncher-change:focus-visible {
+  outline: 1px solid var(--jp-brand-color1);
+  outline-offset: -1px;
+}
+
+.jp-AgentLauncher-change-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex: 0 0 auto;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  font-weight: 600;
+  color: var(--jp-ui-font-color2);
+}
+
+.jp-AgentLauncher-change-added,
+.jp-AgentLauncher-change-untracked {
+  color: var(--jp-agent-launcher-git-status-added);
+}
+
+/* The file tree folds unmerged/typechange/unknown onto modified; match it. */
+.jp-AgentLauncher-change-modified,
+.jp-AgentLauncher-change-unmerged,
+.jp-AgentLauncher-change-typechange,
+.jp-AgentLauncher-change-unknown {
+  color: var(--jp-agent-launcher-git-status-modified);
+}
+
+.jp-AgentLauncher-change-renamed {
+  color: var(--jp-agent-launcher-git-status-renamed);
+}
+
+.jp-AgentLauncher-change-deleted {
+  color: var(--jp-agent-launcher-git-status-deleted);
+}
+
+.jp-AgentLauncher-change-path {
+  flex: 1 1 auto;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-AgentLauncher-change-group {
+  flex: 0 0 auto;
+  color: var(--jp-ui-font-color3);
+  font-size: var(--jp-ui-font-size0);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.jp-AgentLauncher-prompt {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  resize: vertical;
+  background-color: var(--jp-input-background, var(--jp-layout-color1));
+  color: var(--jp-ui-font-color1);
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 4px;
+  font: inherit;
+  font-family: var(--jp-ui-font-family);
+  line-height: 1.4;
+}
+
+.jp-AgentLauncher-prompt:focus {
+  outline: none;
+  border-color: var(--jp-brand-color1);
+  box-shadow: 0 0 0 1px var(--jp-brand-color1);
+}
+
+.jp-AgentLauncher-agent-hint {
+  margin: 0 0 4px;
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.4;
+}
+
+.jp-AgentLauncher-agents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+.jp-AgentLauncher-agent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 8px;
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 80ms ease,
+    border-color 80ms ease;
+}
+
+.jp-AgentLauncher-agent:focus-visible {
+  outline: 1px solid var(--jp-brand-color1);
+  outline-offset: 1px;
+}
+
+.jp-AgentLauncher-agent:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* border-color0: chrome.css remaps color1 onto color2 in light themes, so
+   a color1 hover would be identical to the resting color2 border there. */
+.jp-AgentLauncher-agent:hover:not(:disabled) {
+  background-color: var(--jp-layout-color2);
+  border-color: var(--jp-border-color0);
+}
+
+.jp-AgentLauncher-agent-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+}
+
+.jp-AgentLauncher-agent-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.jp-AgentLauncher-agent-label {
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 500;
+  text-align: center;
+}
+
+.jp-AgentLauncher-mcp-section .jp-AgentLauncher-section-title {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.jp-AgentLauncher-mcp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jp-AgentLauncher-mcp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-AgentLauncher-mcp-command {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px;
+  background-color: var(--jp-layout-color2);
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 4px;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* Sized to the longest label ("Copied!") so the swap never resizes the button. */
+.jp-AgentLauncher-mcp-copy {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  padding: 4px 12px;
+  text-align: center;
+  background-color: var(--jp-layout-color1);
+  color: var(--jp-ui-font-color1);
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--jp-ui-font-size0);
+}
+
+/* border-color0 for the same light-theme reason as the agent cards. */
+.jp-AgentLauncher-mcp-copy:hover {
+  background-color: var(--jp-layout-color2);
+  border-color: var(--jp-border-color0);
+}
+
+.jp-AgentLauncher-mcp-copy:focus-visible {
+  outline: 1px solid var(--jp-brand-color1);
+  outline-offset: 1px;
+}
+
+.jp-AgentLauncher-mcp-copy.jp-mod-copied {
+  color: var(--jp-success-color1, var(--jp-ui-font-color1));
+  border-color: var(--jp-success-color1, var(--jp-border-color1));
+}
+
+.jp-AgentLauncher-mcp-note {
+  margin: 4px 0 0;
+  color: var(--jp-ui-font-color3);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.4;
+}
+
+.jp-AgentLauncher-mcp-note code {
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+}

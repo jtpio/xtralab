@@ -1,15 +1,11 @@
 {
     "name": "xtralab",
     "version": "0.18.0",
-    "description": "An opinionated JupyterLab meta-package that bundles a curated set of extensions, ships a path-first file browser, renders jupyterlab-git's text, notebook and image diffs with its own viewers, and applies a quieter default workspace configuration.",
+    "description": "The About dialog and the search shortcut of xtralab.",
     "keywords": [
         "jupyter",
         "jupyterlab",
-        "jupyterlab-extension",
-        "meta-package",
-        "file-browser",
-        "git",
-        "diff"
+        "jupyterlab-extension"
     ],
     "homepage": "https://github.com/jtpio/xtralab",
     "bugs": {
@@ -18,8 +14,8 @@
     "license": "BSD-3-Clause",
     "author": "Jeremy Tuloup",
     "files": [
-        "lib/**/*.{d.ts,eot,gif,html,jpg,js,js.map,json,png,svg,woff2,ttf}",
-        "style/**/*.{css,js,eot,gif,html,jpg,json,png,svg,woff2,ttf}",
+        "lib/**/*.{d.ts,js,js.map}",
+        "style/**/*.css",
         "src/**/*.{ts,tsx}",
         "schema/*.json",
         "logo.svg"
@@ -33,73 +29,25 @@
         "directory": "packages/xtralab"
     },
     "scripts": {
-        "build": "pnpm build:lib && pnpm build:labextension:dev",
-        "build:prod": "pnpm clean && pnpm build:lib:prod && pnpm build:labextension",
-        "build:labextension": "jupyter-builder build .",
-        "build:labextension:dev": "jupyter-builder build --development True .",
-        "build:lib": "tsc --sourceMap",
-        "build:lib:prod": "tsc",
-        "clean": "pnpm clean:lib",
-        "clean:lib": "rimraf lib tsconfig.tsbuildinfo",
-        "clean:labextension": "rimraf ../../python/xtralab/xtralab/labextension",
-        "install:extension": "pnpm build",
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
         "watch": "run-p watch:src watch:labextension",
         "watch:src": "tsc -w --sourceMap",
         "watch:labextension": "jupyter-builder watch ."
     },
     "dependencies": {
-        "@codemirror/language": "^6.12.3",
-        "@codemirror/state": "^6.7.0",
-        "@codemirror/view": "^6.43.2",
         "@jupyterlab/application": "^4.7.0",
         "@jupyterlab/apputils": "^4.8.0",
-        "@jupyterlab/codemirror": "^4.7.0",
-        "@jupyterlab/coreutils": "^6.7.0",
-        "@jupyterlab/docmanager": "^4.7.0",
-        "@jupyterlab/docregistry": "^4.7.0",
-        "@jupyterlab/filebrowser": "^4.7.0",
-        "@jupyterlab/fileeditor": "^4.7.0",
-        "@jupyterlab/git": "^0.55.0",
-        "@jupyterlab/mainmenu": "^4.7.0",
-        "@jupyterlab/nbformat": "^4.7.0",
-        "@jupyterlab/notebook": "^4.7.0",
-        "@jupyterlab/outputarea": "^4.7.0",
-        "@jupyterlab/rendermime": "^4.7.0",
-        "@jupyterlab/services": "^7.7.0",
         "@jupyterlab/settingregistry": "^4.7.0",
-        "@jupyterlab/statedb": "^4.7.0",
-        "@jupyterlab/terminal": "^4.7.0",
         "@jupyterlab/translation": "^4.7.0",
         "@jupyterlab/ui-components": "^4.7.0",
-        "@lumino/algorithm": "^2.0.5",
-        "@lumino/commands": "^2.3.4",
-        "@lumino/coreutils": "^2.2.3",
-        "@lumino/disposable": "^2.1.6",
-        "@lumino/dragdrop": "^2.1.9",
-        "@lumino/messaging": "^2.0.5",
-        "@lumino/polling": "^2.1.6",
-        "@lumino/signaling": "^2.1.6",
-        "@lumino/widgets": "^2.11.0",
-        "@pierre/diffs": "1.7.3",
-        "@pierre/icons": "^0.9.0",
-        "@pierre/trees": "1.3.0",
-        "detect-indent": "^7.0.2",
-        "ignore": "^5.3.2",
         "react": "^18.3.1"
     },
     "devDependencies": {
         "@jupyter/builder": "^1.4.0",
-        "@types/react": "^18.3.31",
-        "npm-run-all2": "^7.0.2",
-        "rimraf": "^5.0.10",
-        "typescript": "~5.9.3",
-        "yjs": "^13.6.31"
+        "@types/react": "^18.3.31"
     },
-    "sideEffects": [
-        "style/*.css",
-        "style/index.js"
-    ],
-    "styleModule": "style/index.js",
     "publishConfig": {
         "access": "public"
     },
@@ -107,19 +55,8 @@
         "extension": true,
         "outputDir": "../../python/xtralab/xtralab/labextension",
         "schemaDir": "schema",
-        "sharedPackages": {
-            "@jupyterlab/git": {
-                "bundled": false,
-                "singleton": true
-            },
-            "@pierre/icons": false
-        },
         "disabledExtensions": [
-            "@jupyterlab/git:notebook-diff",
-            "@jupyterlab/git:plain-text-diff",
-            "@jupyterlab/git:image-diff",
-            "@jupyterlab/help-extension:about",
-            "@jupyterlab/launcher-extension"
+            "@jupyterlab/help-extension:about"
         ]
     }
 }

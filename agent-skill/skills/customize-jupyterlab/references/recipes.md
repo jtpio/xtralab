@@ -95,10 +95,10 @@ Menu IDs come from the contributing extension's schema. Inspect with `Settings â
 
 ### Hide the default file browser tab
 
-xtralab already hides this tab by default (shipped `xtralab:sidebar` override). To bring it back:
+xtralab already hides this tab by default (shipped `xtralab-layout:sidebar` override). To bring it back:
 
 **Surface (xtralab):** user setting
-**File:** `lab/user-settings/xtralab/sidebar.jupyterlab-settings`
+**File:** `lab/user-settings/xtralab-layout/sidebar.jupyterlab-settings`
 
 ```json5
 { showDefaultFileBrowser: true }
@@ -120,7 +120,7 @@ xtralab already hides this tab by default; set `showRunningSessions: true` in th
 ### Hide other sidebar tabs (terminals, xtralab file browser, git, search and replace)
 
 **Surface (xtralab):** user setting
-**File:** `lab/user-settings/xtralab/sidebar.jupyterlab-settings`
+**File:** `lab/user-settings/xtralab-layout/sidebar.jupyterlab-settings`
 
 ```json5
 {
@@ -428,12 +428,12 @@ xtralab already disables noisy plugins (announcements, extension manager, ToC, n
 
 ---
 
-## xtralab launcher
+## xtralab agents and editors
 
 ### Hide a built-in agent card (e.g. Kiro)
 
 **Surface:** user setting
-**File:** `lab/user-settings/xtralab/launcher.jupyterlab-settings`
+**File:** `lab/user-settings/jupyterlab-coding-agents/agent-registry.jupyterlab-settings`
 
 ```json5
 { agents: [{ id: 'kiro', enabled: false }] }

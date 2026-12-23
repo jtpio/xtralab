@@ -52,6 +52,9 @@ Repository = "https://github.com/jtpio/xtralab.git"
 [project.entry-points."jupyterlite.addon.v0"]
 xtralite = "xtralite.addon:XtraliteAddon"
 
+[tool.uv.sources]
+xtralab = { path = "../xtralab", editable = true }
+
 [tool.hatch.version]
 path = "xtralite/_version.py"
 

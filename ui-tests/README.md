@@ -17,7 +17,7 @@ therefore starts from the same repository state: a modified `README.md`,
 ## Run it
 
 Set up the development environment first (see `../CONTRIBUTING.md`), so that
-`.venv` exists and the labextension is built. Then:
+`.venv` exists and the labextensions are built. Then:
 
 ```bash
 cd ui-tests
@@ -70,14 +70,23 @@ on screen while it runs.
 
 ## UI tests
 
-`menu.spec.ts` tests the main menu with touch input. It uses the same server
-and demo workspace as the screenshots:
+`menu.spec.ts` tests the main menu with touch input, `sidebar.spec.ts` tests
+the sidebar tabs, and `file-browser.spec.ts` tests the file browser. They use
+the same server and demo workspace as the screenshots:
 
 ```bash
 pnpm test
 ```
 
-The `Build` workflow runs these tests on each pull request.
+`standalone.spec.ts` tests one extension on its own, for example
+`jupyterlab-rich-git-diff`. Install only that extension in `.venv`, then run:
+
+```bash
+pnpm test:standalone
+```
+
+The `Build` workflow runs these tests on each pull request, and
+`standalone.spec.ts` once for each extension.
 
 ## README images
 

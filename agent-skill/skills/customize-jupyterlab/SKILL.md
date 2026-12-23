@@ -53,13 +53,13 @@ For every customization request:
 
 ## xtralab-specific knobs
 
-If the user is on xtralab (not vanilla JupyterLab), some requests have a dedicated setting that is friendlier than disabling plugins. The full settings UI is at `Settings → Settings Editor → xtralab …`:
+If the user is on xtralab (not vanilla JupyterLab), some requests have a dedicated setting that is friendlier than disabling plugins. The full settings UI is at `Settings → Settings Editor`, in entries such as `Coding Agents`, `File Tree Browser` and `xtralab sidebar`:
 
-- **Sidebar tab visibility** (terminals, xtralab file browser, git, default file browser, running sessions, search and replace): `xtralab:sidebar` settings — `showTerminals`, `showFileBrowser`, `showGitPanel`, `showDefaultFileBrowser`, `showRunningSessions`, `showSearchReplace`. xtralab ships `showDefaultFileBrowser` and `showRunningSessions` as `false`. Prefer this over `page_config.disabledExtensions` because it preserves discoverability via the View menu.
-- **Launcher agents and editors**: `xtralab:launcher` — `agents[]` and `editors[]` arrays merge with built-ins by `id`. See xtralab's README for the schema; set `enabled: false` to hide a default agent, or add a new entry to introduce one.
-- **File browser**: `xtralab:file-browser` settings — `showHiddenFiles` and `toolbar` (disable a button by name: `new-launcher`, `new-directory`, `uploader`, `refresh`, `collapse-all`, `toggle-file-filter`). Its context menu items and shortcuts are defined in xtralab's `schema/file-browser.json`; override them with the standard context menu and shortcut settings. Disable the `xtralab:file-browser-download` plugin to remove **Download** and **Copy Download Link**.
+- **Sidebar tab visibility** (terminals, xtralab file browser, git, default file browser, running sessions, search and replace): `xtralab-layout:sidebar` settings — `showTerminals`, `showFileBrowser`, `showGitPanel`, `showDefaultFileBrowser`, `showRunningSessions`, `showSearchReplace`. xtralab ships `showDefaultFileBrowser` and `showRunningSessions` as `false`. Prefer this over `page_config.disabledExtensions` because it preserves discoverability via the View menu.
+- **Agents and editors** (launcher, terminals panel, omnibox, ask-agent): `jupyterlab-coding-agents:agent-registry` — `agents[]` and `editors[]` arrays merge with built-ins by `id`. See https://jtpio.github.io/xtralab/customize/launcher/ for the schema; set `enabled: false` to hide a default agent, or add a new entry to introduce one.
+- **File browser**: `jupyterlab-file-tree-browser:file-browser` settings — `showHiddenFiles` and `toolbar` (disable a button by name: `new-launcher`, `new-directory`, `uploader`, `refresh`, `collapse-all`, `toggle-file-filter`). Its context menu items and shortcuts are defined in the `packages/file-tree-browser/schema/file-browser.json` file of the xtralab repo; override them with the standard context menu and shortcut settings. Disable the `jupyterlab-file-tree-browser:file-browser-download` plugin to remove **Download** and **Copy Download Link**.
 
-Write xtralab-specific overrides to the _same_ user config dir, as `default_setting_overrides.d/99-xtralab-user.json` or as a `lab/user-settings/xtralab/<name>.jupyterlab-settings` file.
+Write xtralab-specific overrides to the _same_ user config dir, as `default_setting_overrides.d/99-xtralab-user.json` or as a `lab/user-settings/<package>/<name>.jupyterlab-settings` file.
 
 ## When to ask vs. when to act
 
@@ -73,7 +73,7 @@ These are JupyterLab-specific traps that an agent will fall into without warning
 
 - **`page_config.d/` and `default_setting_overrides.d/` are read at server start, not at page reload.** A browser refresh will not pick up the change. The user has to restart `jupyter lab` (or quit and relaunch the xtralab desktop app).
 - **The xtralab desktop app and the `xtralab` command do not read `~/.jupyter/`.** Both set `JUPYTER_CONFIG_DIR` to the xtralab directory (`~/Library/Application Support/xtralab/jupyter/config/` on macOS, `~/.config/xtralab/jupyter/config/` on Linux). Writing to `~/.jupyter/` has no effect on them — always confirm with `jupyter --paths` from inside the running environment, or with `xtralab paths`.
-- **User-settings filenames split the plugin ID on `:`.** Plugin ID `xtralab:launcher` lives at `lab/user-settings/xtralab/launcher.jupyterlab-settings`, _not_ `lab/user-settings/xtralab:launcher.jupyterlab-settings`. The directory is the part before the colon; the filename is the part after, with extension `.jupyterlab-settings`.
+- **User-settings filenames split the plugin ID on `:`.** Plugin ID `xtralab-layout:sidebar` lives at `lab/user-settings/xtralab-layout/sidebar.jupyterlab-settings`, _not_ `lab/user-settings/xtralab-layout:sidebar.jupyterlab-settings`. The directory is the part before the colon; the filename is the part after, with extension `.jupyterlab-settings`.
 - **`disabledExtensions: { "<id>": false }` re-enables a plugin that a lower-priority file disabled.** Omitting the entry is not the same as setting it to `false` — to revert xtralab's `00-xtralab.json` disabling the debugger, write a `99-user.json` with `false` explicitly.
 - **Three priority layers can silently hide your change.** From highest to lowest: a `lab/user-settings/...jupyterlab-settings` file, then `default_setting_overrides.d/*.json` (lexically last wins), then the plugin's schema default. And `page_config.d/`'s `disabledExtensions` short-circuits all of this — a disabled plugin ignores every setting. If a change "doesn't apply", check each layer in that order.
 - **`jupyter.lab.menus` and `jupyter.lab.shortcuts` overrides merge with shipped items, they don't replace them.** To remove a menu entry, use `{ "id": "...", "disabled": true }`, not omission.
@@ -124,4 +124,5 @@ jupyter server --debug 2>&1 | head -200
 - Jupyter Server configuration (config files, drop-in `.d/` directories): https://jupyter-server.readthedocs.io/en/latest/operators/configuring-extensions.html
 - jupyterlab-lsp language server configuration: https://jupyterlab-lsp.readthedocs.io/en/latest/Configuring.html
 - jupyterlab-lsp pre-baked language server specs (Python, TypeScript, R, …): https://jupyterlab-lsp.readthedocs.io/en/latest/Language%20Servers.html
-- xtralab README (launcher and sidebar settings): https://github.com/jtpio/xtralab
+- xtralab launcher settings: https://jtpio.github.io/xtralab/customize/launcher/
+- xtralab sidebar settings: https://jtpio.github.io/xtralab/features/defaults/#sidebar-tabs

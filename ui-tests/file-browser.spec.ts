@@ -2,7 +2,7 @@
 import { expect, test } from '@jupyterlab/galata';
 import type { Locator, Page } from '@playwright/test';
 
-const TREE = '.jp-xtralab-FileBrowser file-tree-container';
+const TREE = '.jp-FileTreeBrowser file-tree-container';
 const RENAME_INPUT = `${TREE} [data-item-rename-input]`;
 
 /**
@@ -26,12 +26,16 @@ function menuItem(page: Page, label: string): Locator {
 
 test.beforeEach(async ({ page }) => {
   // The sidebar can start without a current tab.
-  await page.sidebar.openTab('xtralab:file-browser');
+  await page.sidebar.openTab('jupyterlab-file-tree-browser');
 });
 
 test('creates, renames and deletes a folder', async ({ page, tmpPath }) => {
   await row(page, `${tmpPath}/`).click();
-  await page.locator('[data-command="xtralab:create-new-directory"]').click();
+  await page
+    .locator(
+      '[data-command="jupyterlab-file-tree-browser:create-new-directory"]'
+    )
+    .click();
   await page.locator(RENAME_INPUT).fill('data');
   await page.keyboard.press('Enter');
   await expect(row(page, `${tmpPath}/data/`)).toBeVisible();

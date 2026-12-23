@@ -2,19 +2,27 @@
 
 ## Repository layout
 
-The repository is a monorepo with two Python packages, released together with
-the same version:
+The repository is a monorepo. All the packages have the same version and are
+released together.
 
-| Folder              | Content                                                                                                                    |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `packages/xtralab`  | The `xtralab` labextension (TypeScript), for JupyterLab and JupyterLite.                                                   |
-| `packages/xtralite` | The `xtralite` labextension: the chat personas as agents of the launcher.                                                  |
-| `python/xtralab`    | The `xtralab` Python package: the labextension, the server extension, the Jupyter configuration and the `xtralab` command. |
-| `python/xtralite`   | The `xtralite` Python package: the labextension, and the JupyterLite addon that configures `jupyter lite build`.           |
-| `lite`              | The JupyterLite demo site, built and deployed with the docs.                                                               |
-| `desktop`           | The Electron desktop app.                                                                                                  |
-| `docs`              | The documentation site.                                                                                                    |
-| `ui-tests`          | The Galata suite: the screenshots of the docs, and the UI tests.                                                           |
+| Folder                     | Content                                                                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/<name>`          | The TypeScript of an extension. The npm package of `packages/rich-git-diff` is `jupyterlab-rich-git-diff`, and so on.                                      |
+| `packages/agent-common`    | `jupyterlab-agent-common`: the tokens and the helpers that the extensions share.                                                                           |
+| `packages/layout`          | The TypeScript of `xtralab-layout`, the look of xtralab.                                                                                                   |
+| `packages/xtralab`         | The `xtralab` labextension: the About dialog, and the shortcut for search and replace.                                                                     |
+| `packages/xtralite`        | The `xtralite` labextension: the chat personas as agents of the launcher.                                                                                  |
+| `python/jupyterlab-<name>` | The Python package of an extension, with the built labextension. `jupyterlab-coding-agents` and `jupyterlab-agent-terminals` also have a server extension. |
+| `python/xtralab-layout`    | The Python package of `xtralab-layout`.                                                                                                                    |
+| `python/xtralab`           | The `xtralab` meta-package: it installs all the extensions, and has the Jupyter configuration and the `xtralab` command.                                   |
+| `python/xtralite`          | The `xtralite` Python package: the labextension, and the JupyterLite addon that configures `jupyter lite build`.                                           |
+| `lite`                     | The JupyterLite demo site, built and deployed with the docs.                                                                                               |
+| `desktop`                  | The Electron desktop app.                                                                                                                                  |
+| `docs`                     | The documentation site.                                                                                                                                    |
+| `ui-tests`                 | The Galata suite: the screenshots of the docs, and the UI tests.                                                                                           |
+
+The [list of extensions](https://jtpio.github.io/xtralab/customize/extensions/)
+says what each one adds to JupyterLab.
 
 `desktop`, `docs` and `ui-tests` are separate pnpm projects, with their own
 `pnpm-workspace.yaml` and lockfile. The pnpm workspace at the root has the
@@ -29,14 +37,60 @@ pnpm is `corepack enable && corepack prepare --activate`, or install it
 manually with `npm install -g pnpm`.
 
 ```bash
-uv pip install -e python/xtralab -e python/xtralite
+uv venv
+source .venv/bin/activate
+uv pip install "jupyterlab>=4.7.0"
 pnpm install
 pnpm build
-jupyter labextension develop python/xtralab --overwrite
-jupyter labextension develop python/xtralite --overwrite
+uv pip install -e python/xtralab -e python/xtralite
+jupyter-builder develop --overwrite python/*
 ```
 
-Then start JupyterLab the usual way to pick up the dev build.
+`uv pip install` also installs the extensions in development mode. Then start
+JupyterLab the usual way to pick up the dev build.
+
+To work on one extension, for example `packages/rich-git-diff`, watch it and
+its dependencies, and reload the page after each build:
+
+```bash
+pnpm --filter "jupyterlab-rich-git-diff..." --parallel run watch
+```
+
+### Extensions that work alone
+
+Each extension must also work without the other ones:
+
+- An extension does not import another extension, only `jupyterlab-agent-common`.
+- The token of another extension is `optional` in a plugin. The exception is
+  a package that the extension installs, such as `jupyterlab-coding-agents`.
+- `commands.hasCommand()` comes before the use of a command of another
+  extension.
+- The styles of an extension apply only to its own widgets. `xtralab-layout`
+  has the styles of the JupyterLab interface.
+
+The extensions that use `jupyterlab-agent-common` bundle it as a shared
+singleton, and JupyterLab loads the highest version that is installed. Thus a
+breaking change in `jupyterlab-agent-common` can break the extensions that a
+user did not upgrade.
+
+To test an extension alone, see [`ui-tests`](./ui-tests/README.md#ui-tests).
+
+### Add an extension
+
+1. Copy the folders of a small extension, such as
+   `packages/editor-breadcrumbs` and `python/jupyterlab-editor-breadcrumbs`,
+   and change the names and the descriptions. The npm package, the Python
+   package and the labextension have the same name. Use a `jupyterlab-` name
+   for an extension that is also useful without xtralab.
+2. In `python/xtralab/pyproject.toml`, add the package to `dependencies` and
+   to `[tool.uv.sources]`.
+3. Run `pnpm install`, `pixi lock` in `lite`, and `uv lock` in `desktop`.
+4. Add the package to `python_packages` in `pyproject.toml`, to the lists in
+   `.github/workflows/build.yml`, and to two pages in
+   `docs/src/content/docs`: `customize/extensions.mdx` and `installation.mdx`
+   (the `pip uninstall` command).
+5. Before the next release, make the project on PyPI: see
+   [New packages](#new-packages).
 
 ### JupyterLite
 
@@ -58,20 +112,44 @@ The notebooks run with the
 demo project, so that the example notebook can import it.
 `lite/jupyter-lite.json` starts a kernel when a notebook opens.
 
-Run `pixi lock` in `lite` after a change to the dependencies of `xtralab` or
-`xtralite`: the lock records them.
+Run `pixi lock` in `lite` after a change to the dependencies of a Python
+package: the lock records them.
 
-Without a server, the labextension must not call the xtralab or git server
-endpoints: check `hasServerExtension()` and `hasGit()` (in
-`packages/xtralab/src/server.ts`) first. The server extension sets
-`xtralabServer` in the page config.
+Without a server, an extension must not call a server endpoint: check
+`hasServer()` or `hasGit()` (in `packages/agent-common/src/server.ts`) first. A
+server extension sets a flag in the page config: `codingAgentsServer` or
+`agentTerminalsServer`.
 
 ### Releases
 
 The [Jupyter Releaser](https://github.com/jupyter-server/jupyter_releaser)
-publishes both Python packages and both npm packages. The
+publishes the Python packages to PyPI, and `jupyterlab-agent-common`,
+`xtralab` and `xtralite` to npm. The npm packages of the other extensions are
+private, since the Python packages have the built labextensions. The
 `scripts/bump_version.py` script bumps every version at once, including the
-exact pin of `xtralite` on `xtralab`.
+exact pins between the packages.
+
+If the upload of a package fails, run the second step of the release again
+with the same draft release: it skips the files that are already on PyPI and
+npm.
+
+#### New packages
+
+The release workflow uses trusted publishing, so each package must exist and
+trust the workflow before its first release:
+
+1. Upload a placeholder with the version `0.0.0` by hand, to PyPI, or to npm
+   for a public npm package. PyPI also has pending publishers for this, but
+   accepts only one at a time for the same workflow.
+2. In the settings of the project, add a trusted publisher: the
+   `jtpio/xtralab` repository, the `publish-release.yml` workflow and the
+   `release` environment. Use the same values in all the projects: PyPI gives
+   the workflow a token for the projects of one publisher only.
+
+After the release, add an output for a new Python package to the recipe of the
+[conda-forge feedstock](https://github.com/conda-forge/xtralab-feedstock), and
+require it in `xtralab`. The automatic update of the feedstock changes only the
+version, and its tests pass without the new package.
 
 ## Electron desktop app
 
@@ -148,8 +226,8 @@ offline Python bundle before launching or packaging Electron:
   `desktop/uv.lock` to `desktop/python/wheels/requirements.txt` with hashes.
 - `pnpm build:wheelhouse` downloads the matching wheels into
   `desktop/python/wheels/`.
-- `pnpm build:python` builds the local `xtralab` and `xtralab-desktop`
-  wheels into that wheelhouse.
+- `pnpm build:python` builds the wheels of the local packages, `xtralab`, its
+  extensions and `xtralab-desktop`, into that wheelhouse.
 - `pnpm build:runtime` prepares `desktop/python/runtime/` and installs the
   wheelhouse into it with `--no-index`.
 

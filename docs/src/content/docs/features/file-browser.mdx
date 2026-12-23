@@ -16,10 +16,14 @@ expands them again.
 The tree refreshes every 10 seconds, and after each file operation in
 JupyterLab. To refresh it immediately, select **Refresh File List**.
 
-The default JupyterLab file browser is hidden. To show it, see
+xtralab hides the default JupyterLab file browser. To show it, see
 [Sidebar tabs](../defaults/#sidebar-tabs). To move the tree to another
 sidebar panel, see
 [Move sections between panels](../terminals/#move-sections-between-panels).
+
+To add only the file browser to JupyterLab, install the
+`jupyterlab-file-tree-browser` package. The default file browser then stays in
+the sidebar. See [Separate extensions](../../customize/extensions/).
 
 ## Toolbar
 
@@ -140,8 +144,8 @@ overwrite it.
 | Dimmed name                    | The item matches the `.gitignore` file at the root of the project, or it is cut.  |
 | A green dot on a notebook icon | The notebook has a running kernel. **Shut Down Kernel** stops it.                 |
 
-The Git status needs Git and the xtralab server extension. Thus, it does not
-show in [JupyterLite](../../jupyterlite/).
+The Git status needs Git and the `jupyterlab-git` extension, which xtralab
+includes. It does not show in [JupyterLite](../../jupyterlite/).
 
 ## Show a file in the tree
 
@@ -156,12 +160,18 @@ them, right-click the tree and clear **Show Hidden Files**, or set
 `showHiddenFiles` to `false`.
 
 The server must allow hidden files (`ContentsManager.allow_hidden`).
-Otherwise, the server does not list them, and the context menu has no
-**Show Hidden Files** item.
+Otherwise, the server does not list them, the context menu has no
+**Show Hidden Files** item, and the tree does not dim the items that match
+`.gitignore`. xtralab allows them. If you installed only
+`jupyterlab-file-tree-browser`, start JupyterLab with this option:
+
+```bash
+jupyter lab --ContentsManager.allow_hidden=True
+```
 
 ## Settings
 
-**Settings → Settings Editor → xtralab File Browser**
+**Settings → Settings Editor → File Tree Browser**
 
 | Setting                               | Default | Description                                               |
 | ------------------------------------- | ------- | --------------------------------------------------------- |
@@ -181,12 +191,13 @@ The button names are `new-launcher`, `new-directory`, `uploader`, `refresh`,
 
 To change the context menu or the keyboard shortcuts, use **Context Menu** and
 **Keyboard Shortcuts** in the Settings Editor. The command ids of the file
-browser start with `xtralab:`, for example `xtralab:rename`, `xtralab:delete`,
-and `xtralab:create-new-file`.
+browser start with `jupyterlab-file-tree-browser:`, for example
+`jupyterlab-file-tree-browser:rename` and
+`jupyterlab-file-tree-browser:create-new-file`.
 
 To remove **Download** and **Copy Download Link**, disable the
-`xtralab:file-browser-download` plugin:
+`jupyterlab-file-tree-browser:file-browser-download` plugin:
 
 ```bash
-jupyter labextension disable xtralab:file-browser-download
+jupyter labextension disable jupyterlab-file-tree-browser:file-browser-download
 ```

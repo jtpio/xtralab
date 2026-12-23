@@ -1,0 +1,57 @@
+{
+    "name": "jupyterlab-coding-agents",
+    "version": "0.18.0",
+    "private": true,
+    "description": "The coding agents and terminal editors that JupyterLab extensions can start, and their settings.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/coding-agents"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/services": "^7.7.0",
+        "@jupyterlab/settingregistry": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/coreutils": "^2.2.3",
+        "@lumino/disposable": "^2.1.6",
+        "@lumino/signaling": "^2.1.6",
+        "jupyterlab-agent-common": "^0.18.0"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-coding-agents/jupyterlab_coding_agents/labextension",
+        "schemaDir": "schema",
+        "sharedPackages": {
+            "jupyterlab-agent-common": {
+                "bundled": true,
+                "singleton": true
+            }
+        }
+    }
+}

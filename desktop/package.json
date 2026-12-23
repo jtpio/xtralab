@@ -9,8 +9,8 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "build:python": "uv build --wheel --out-dir python/wheels ../python/xtralab && uv build --wheel --out-dir python/wheels .",
-    "build:lock": "uv export --frozen --no-dev --no-emit-project --no-emit-package xtralab --format requirements.txt --output-file python/wheels/requirements.txt",
+    "build:python": "for package in ../python/jupyterlab-* ../python/xtralab* .; do uv build --wheel --out-dir python/wheels \"$package\" || exit 1; done",
+    "build:lock": "uv export --frozen --no-dev --no-emit-local --format requirements.txt --output-file python/wheels/requirements.txt",
     "build:wheelhouse": "node scripts/build-wheelhouse.mjs",
     "build:runtime": "node scripts/build-runtime.mjs",
     "build:all": "pnpm build && pnpm build:lock && pnpm build:wheelhouse && pnpm build:python && pnpm build:runtime",

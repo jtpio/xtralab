@@ -1,0 +1,5 @@
+.jp-CodeWalkthrough-output {
+  overflow: auto;
+  padding: 8px;
+  background: var(--jp-layout-color1);
+}

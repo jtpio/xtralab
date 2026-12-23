@@ -3,7 +3,10 @@ import type { JupyterFrontEnd } from '@jupyterlab/application';
 import { PathExt } from '@jupyterlab/coreutils';
 import type { TranslationBundle } from '@jupyterlab/translation';
 import { ISignal, Signal } from '@lumino/signaling';
-import type { IAgentSession, IAgentSessionProvider } from 'xtralab';
+import type {
+  IAgentSession,
+  IAgentSessionProvider
+} from 'jupyterlab-agent-common';
 
 /**
  * The message fields that tell who a message is from and for.

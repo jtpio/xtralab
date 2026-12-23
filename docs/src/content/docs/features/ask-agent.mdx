@@ -17,6 +17,9 @@ code.
   alt='The prompt box below a selected function in the editor, with the instruction "Round the result to two decimals" and one button per agent'
 />
 
+To add only this feature to JupyterLab, install the `jupyterlab-ask-agent`
+package. See [Separate extensions](../../customize/extensions/).
+
 ## Ask about a selection
 
 <Steps>
@@ -30,7 +33,7 @@ code.
 4. Select the destination:
 
    - **New terminal** and an agent icon: the agent starts in a new terminal.
-     For a chat agent in [JupyterLite](../jupyterlite/), the button is
+     For a chat agent in [JupyterLite](../../jupyterlite/), the button is
      **New chat**.
    - A running agent: the prompt goes to that terminal or chat.
 
@@ -48,7 +51,7 @@ The prompt box shows a button next to **New terminal** for each terminal that
 runs an agent. When you select one, the prompt goes into the input of that
 agent. If the agent is busy, the agent queues the prompt.
 
-In [JupyterLite](../jupyterlite/#agents), the prompt box also shows the open
+In [JupyterLite](../../jupyterlite/#agents), the prompt box also shows the open
 chats where Pi or Jupyternaut takes part. The prompt goes to that chat, as a
 message to the persona.
 

@@ -1,15 +1,17 @@
 """A JupyterLite addon that configures ``jupyter lite build`` for xtralite.
 
 The site gets the defaults that xtralab installs for JupyterLab (read from the
-installed ``xtralab`` package), then the changes of xtralite for the browser
-(``jupyter-lite.json`` next to this module). The ``jupyter-lite.json`` and
-``overrides.json`` of the site folder win over both.
+installed ``xtralab`` package and its extensions), then the changes of xtralite
+for the browser (``jupyter-lite.json`` next to this module). The
+``jupyter-lite.json`` and ``overrides.json`` of the site folder win over both.
 """
 
 from __future__ import annotations
 
 import json
-from importlib.metadata import PackageNotFoundError, distribution
+import re
+from contextlib import suppress
+from importlib.metadata import PackageNotFoundError, PackagePath, distribution
 from pathlib import Path
 from typing import Any
 
@@ -26,27 +28,39 @@ from jupyterlite_core.constants import (
 
 HERE = Path(__file__).parent
 
-PAGE_CONFIG = "labconfig/page_config.d/00-xtralab.json"
-SETTINGS = "labconfig/default_setting_overrides.d/00-xtralab.json"
+PAGE_CONFIG = "labconfig/page_config.d"
+SETTINGS = "labconfig/default_setting_overrides.d"
+
+
+def xtralab_files() -> list[PackagePath]:
+    """
+    The installed files of ``xtralab`` and of its own extensions.
+    """
+    requires = distribution("xtralab").requires or []
+    # xtralab pins the exact version of its own extensions only.
+    extensions = [match[1] for r in requires if (match := re.match(r"([\w-]+)==", r))]
+    files = []
+    for name in ["xtralab", *extensions]:
+        with suppress(PackageNotFoundError):
+            files += distribution(name).files or []
+    return files
 
 
 def xtralab_config() -> dict[str, Any]:
     """The page config and setting overrides that xtralab installs, as lite config."""
-    try:
-        files = distribution("xtralab").files or []
-    except PackageNotFoundError:
-        return {}
     config: dict[str, Any] = {}
-    for file in files:
-        path = file.as_posix()
-        if path.endswith(PAGE_CONFIG):
+    # JupyterLab also reads the files of a `labconfig` folder by name.
+    for file in sorted(xtralab_files(), key=lambda file: file.name):
+        folder = file.parent.as_posix()
+        if folder.endswith(PAGE_CONFIG):
             page_config = json.loads(file.read_text(encoding="utf-8"))
             # JupyterLab maps the disabled plugins to booleans; JupyterLite lists them.
-            disabled = page_config.pop(DISABLED_EXTENSIONS, {})
-            config.update(page_config)
-            config[DISABLED_EXTENSIONS] = [name for name, off in disabled.items() if off]
-        elif path.endswith(SETTINGS):
-            config[SETTINGS_OVERRIDES] = json.loads(file.read_text(encoding="utf-8"))
+            disabled = page_config.get(DISABLED_EXTENSIONS, {})
+            page_config[DISABLED_EXTENSIONS] = [name for name, off in disabled.items() if off]
+            config = merge_config(config, page_config)
+        elif folder.endswith(SETTINGS):
+            overrides = json.loads(file.read_text(encoding="utf-8"))
+            config = merge_config(config, {SETTINGS_OVERRIDES: overrides})
     return config
 
 

@@ -5,16 +5,16 @@ test('xtralite loads the xtralab launcher with the lite agents', async ({
 }) => {
   await page.goto('lab/index.html');
 
-  const launcher = page.locator('.jp-xtralab-Launcher');
+  const launcher = page.locator('.jp-AgentLauncher');
   await expect(launcher).toBeVisible({ timeout: 60_000 });
 
-  const agents = launcher.locator('.jp-xtralab-Launcher-agent-label');
+  const agents = launcher.locator('.jp-AgentLauncher-agent-label');
   await expect(agents.filter({ hasText: /^Pi$/ })).toBeVisible();
   await expect(agents.filter({ hasText: 'Pi chat' })).toBeVisible();
   await expect(agents.filter({ hasText: 'Jupyternaut chat' })).toBeVisible();
   await expect(agents.filter({ hasText: 'Claude' })).toHaveCount(0);
 
-  await expect(page.locator('.jp-xtralab-FileBrowserPanel')).toBeVisible();
+  await expect(page.locator('.jp-FileTreeBrowserPanel')).toBeVisible();
   await expect(page.locator('#jp-MainLogo')).toHaveCount(0);
 });
 
@@ -61,7 +61,7 @@ async function askAboutSelection(page) {
   await page.keyboard.press('Shift+ArrowDown');
   await page.keyboard.press('Shift+ArrowDown');
   await page.keyboard.press('Control+.');
-  await expect(page.locator('.jp-xtralab-AskAgent-popup')).toBeVisible();
+  await expect(page.locator('.jp-AskAgent-popup')).toBeVisible();
 }
 
 test('the ask-agent prompt box sends to open chats', async ({ page }) => {
@@ -76,13 +76,13 @@ test('the ask-agent prompt box sends to open chats', async ({ page }) => {
     await route.fulfill({ response, json });
   });
   await page.goto('lab/index.html');
-  const launcher = page.locator('.jp-xtralab-Launcher');
+  const launcher = page.locator('.jp-AgentLauncher');
   await expect(launcher).toBeVisible({ timeout: 60_000 });
 
   // Start a chat with Pi from the launcher.
   await launcher.locator('textarea').fill('Hello Pi');
   await launcher
-    .locator('.jp-xtralab-Launcher-agent-label', { hasText: 'Pi chat' })
+    .locator('.jp-AgentLauncher-agent-label', { hasText: 'Pi chat' })
     .click();
   await expect(
     page.locator('.lm-TabBar-tab', { hasText: '.chat' })
@@ -92,13 +92,13 @@ test('the ask-agent prompt box sends to open chats', async ({ page }) => {
 
   // The open chat is a target of the prompt box.
   await askAboutSelection(page);
-  const targets = page.locator('.jp-xtralab-AskAgent-targetButton');
+  const targets = page.locator('.jp-AskAgent-targetButton');
   const chatTarget = targets.filter({ hasText: 'Pi chat' });
   await expect(chatTarget).toHaveCount(1);
   await expect(targets.filter({ hasText: 'Jupyternaut' })).toHaveCount(0);
   await chatTarget.click();
   await page
-    .locator('.jp-xtralab-AskAgent-input')
+    .locator('.jp-AskAgent-input')
     .fill('Round the result to two decimals');
   await page.keyboard.press('Enter');
   await expect(
@@ -120,7 +120,7 @@ test('the ask-agent prompt box sends to open chats', async ({ page }) => {
 
 test('the example notebook runs', async ({ page }) => {
   await page.goto('lab/index.html');
-  await expect(page.locator('.jp-xtralab-Launcher')).toBeVisible({
+  await expect(page.locator('.jp-AgentLauncher')).toBeVisible({
     timeout: 60_000
   });
 

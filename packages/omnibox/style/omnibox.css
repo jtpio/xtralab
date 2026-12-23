@@ -1,0 +1,118 @@
+/* The widget node attaches to `document.body` and carries `jp-ThemedContainer`
+   for theme variables; the React tree renders the fixed overlay below. */
+.jp-Omnibox {
+  position: absolute;
+}
+
+.jp-Omnibox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.jp-Omnibox-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 92vw);
+  max-height: 60vh;
+  overflow: hidden;
+  margin-top: calc(var(--jp-private-menubar-height, 28px) + 4px);
+  background: var(--jp-layout-color1);
+  border: var(--jp-border-width) solid
+    color-mix(in srgb, var(--jp-border-color1) 55%, transparent);
+  border-radius: 10px;
+  box-shadow: var(--jp-elevation-z6);
+}
+
+.jp-Omnibox-input {
+  padding: 11px 14px;
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size2);
+  color: var(--jp-ui-font-color0);
+  background: transparent;
+  border: none;
+  border-bottom: var(--jp-border-width) solid var(--jp-border-color2);
+  outline: none;
+}
+
+.jp-Omnibox-input::placeholder {
+  color: var(--jp-ui-font-color3);
+}
+
+.jp-Omnibox-results {
+  padding: 5px 6px;
+  overflow-y: auto;
+}
+
+.jp-Omnibox-sectionHeader {
+  /* 8px + the results container's 6px gutter = the item rows' 14px inset. */
+  padding: 6px 8px 2px;
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  color: var(--jp-ui-font-color2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.jp-Omnibox-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 8px;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color1);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 120ms ease-out;
+}
+
+/* Translucent foreground wash (not an opaque layout color) so the
+   highlight reads correctly on the frosted panel background. */
+.jp-Omnibox-item.jp-mod-active {
+  background: color-mix(in srgb, var(--jp-ui-font-color1) 8%, transparent);
+}
+
+.jp-Omnibox-itemIcon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.jp-Omnibox-itemIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jp-Omnibox-itemLabel {
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jp-Omnibox-match {
+  font-weight: 600;
+  color: var(--jp-ui-font-color0);
+}
+
+.jp-Omnibox-itemCaption {
+  flex: 0 1 auto;
+  max-width: 45%;
+  overflow: hidden;
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jp-Omnibox-empty {
+  /* 8px + the results container's 6px gutter = the item rows' 14px inset. */
+  padding: 14px 8px;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color2);
+}

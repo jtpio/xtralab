@@ -1,0 +1,64 @@
+{
+    "name": "jupyterlab-agent-terminals",
+    "version": "0.18.0",
+    "private": true,
+    "description": "A JupyterLab sidebar panel for the running terminals, with the agent of each one and desktop notifications.",
+    "keywords": [
+        "jupyter",
+        "jupyterlab",
+        "jupyterlab-extension"
+    ],
+    "homepage": "https://github.com/jtpio/xtralab",
+    "bugs": {
+        "url": "https://github.com/jtpio/xtralab/issues"
+    },
+    "license": "BSD-3-Clause",
+    "author": "Jeremy Tuloup",
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "style": "style/index.css",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jtpio/xtralab.git",
+        "directory": "packages/agent-terminals"
+    },
+    "scripts": {
+        "build": "tsc --sourceMap && jupyter-builder build --development True .",
+        "build:prod": "pnpm clean && tsc && jupyter-builder build .",
+        "clean": "rimraf lib tsconfig.tsbuildinfo",
+        "watch": "run-p watch:src watch:labextension",
+        "watch:src": "tsc -w --sourceMap",
+        "watch:labextension": "jupyter-builder watch ."
+    },
+    "dependencies": {
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/services": "^7.7.0",
+        "@jupyterlab/settingregistry": "^4.7.0",
+        "@jupyterlab/terminal": "^4.7.0",
+        "@jupyterlab/translation": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
+        "@lumino/disposable": "^2.1.6",
+        "@lumino/polling": "^2.1.6",
+        "@lumino/signaling": "^2.1.6",
+        "@lumino/widgets": "^2.11.0",
+        "jupyterlab-agent-common": "^0.18.0",
+        "react": "^18.3.1"
+    },
+    "devDependencies": {
+        "@jupyter/builder": "^1.4.0",
+        "@types/react": "^18.3.31"
+    },
+    "jupyterlab": {
+        "extension": true,
+        "outputDir": "../../python/jupyterlab-agent-terminals/jupyterlab_agent_terminals/labextension",
+        "schemaDir": "schema",
+        "sharedPackages": {
+            "jupyterlab-agent-common": {
+                "bundled": true,
+                "singleton": true
+            }
+        }
+    }
+}

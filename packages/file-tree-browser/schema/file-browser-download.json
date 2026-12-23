@@ -1,0 +1,21 @@
+{
+  "title": "File Tree Browser Download",
+  "description": "Context menu items to download files from the file tree browser.",
+  "jupyter.lab.menus": {
+    "context": [
+      {
+        "command": "jupyterlab-file-tree-browser:download",
+        "selector": ".jp-FileTreeBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 9
+      },
+      {
+        "command": "jupyterlab-file-tree-browser:copy-download-link",
+        "selector": ".jp-FileTreeBrowser [data-type=\"item\"][data-item-type=\"file\"]",
+        "rank": 13
+      }
+    ]
+  },
+  "properties": {},
+  "additionalProperties": false,
+  "type": "object"
+}

@@ -1,0 +1,6 @@
+{
+  "@jupyterlab/application-extension:shell": {
+    "dockPanelPadding": false,
+    "activityBarPosition": "top"
+  }
+}
