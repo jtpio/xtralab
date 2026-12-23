@@ -25,7 +25,6 @@ from jupyterlite_core.constants import (
     SETTINGS_OVERRIDES,
     UTF8,
 )
-from xtralab.legacy import OLD_IDS, RULE_IDS, new_default_settings
 
 HERE = Path(__file__).parent
 
@@ -49,7 +48,7 @@ def xtralab_files() -> list[PackagePath]:
 
 def xtralab_config() -> dict[str, Any]:
     """The page config and setting overrides that xtralab installs, as lite config."""
-    config: dict[str, Any] = {"xtralabOldIds": OLD_IDS}
+    config: dict[str, Any] = {}
     # JupyterLab also reads the files of a `labconfig` folder by name.
     for file in sorted(xtralab_files(), key=lambda file: file.name):
         folder = file.parent.as_posix()
@@ -86,22 +85,6 @@ def merge_config(base: dict[str, Any], top: dict[str, Any]) -> dict[str, Any]:
     return merged
 
 
-def add_new_ids(site: dict[str, Any]) -> dict[str, Any]:
-    """
-    Add the new ids to a site config with ids of xtralab 0.18.0 and older.
-    """
-    disabled = site.get(DISABLED_EXTENSIONS, [])
-    overrides = site.get(SETTINGS_OVERRIDES, {})
-    return {
-        **site,
-        DISABLED_EXTENSIONS: [
-            *disabled,
-            *(new_id for old_id, new_id in RULE_IDS if old_id in disabled),
-        ],
-        SETTINGS_OVERRIDES: new_default_settings(overrides),
-    }
-
-
 def read_config_data(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
@@ -131,7 +114,6 @@ class XtraliteAddon(BaseAddon):
         if overrides_json.exists():
             site_overrides = json.loads(overrides_json.read_text(**UTF8))
             site = merge_config(site, {SETTINGS_OVERRIDES: site_overrides})
-        site = add_new_ids(site)
         defaults = merge_config(xtralab_config(), read_config_data(HERE / JUPYTERLITE_JSON))
         # Put back only the site values that the defaults replace: the other
         # addons also change the output, for example `litePluginSettings`.

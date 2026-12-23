@@ -62,9 +62,7 @@ xtralab is a set of extensions. Each one has its own package name, which is the 
 | `jupyterlab-agent-terminals:terminals`               | `showAgentActivity` (the latest line of output of each agent)                                                            |
 | `jupyterlab-agent-terminals:terminal-notifications`  | `enabled`, `notifyOnBell`                                                                                                |
 
-To turn off a whole extension, disable its package name, for example `"jupyterlab-agent-launcher": true` in `disabledExtensions`.
-
-xtralab 0.18.0 and older have all the plugins in one package: there, replace the first part of each ID with `xtralab` (for example `xtralab:sidebar`), and use `xtralab:launcher` for the agents and editors. The commands of the file browser also start with `xtralab:` there (for example `xtralab:rename`), and its CSS class is `jp-xtralab-FileBrowser`, not `jp-FileTreeBrowser`. `jupyter labextension list` shows `xtralab-layout` in newer versions.
+To turn off a whole extension, disable its package name, for example `"jupyterlab-agent-launcher": true` in `disabledExtensions`. The packages without a row in the table are `jupyterlab-agent-launcher`, `jupyterlab-ask-agent`, `jupyterlab-code-walkthrough`, `jupyterlab-editor-breadcrumbs` and `jupyterlab-indent-detection`. `"xtralab": true` turns off only the About dialog and the search and replace shortcut.
 
 ## Plugin ID structure
 

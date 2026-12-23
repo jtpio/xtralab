@@ -69,9 +69,9 @@ Each extension must also work without the other ones:
   has the styles of the JupyterLab interface.
 
 The extensions that use `jupyterlab-agent-common` bundle it as a shared
-singleton, and JupyterLab loads the highest version that is installed. The
-extensions of a user can have different versions, so keep
-`jupyterlab-agent-common` backward compatible.
+singleton, and JupyterLab loads the highest version that is installed. Thus a
+breaking change in `jupyterlab-agent-common` can break the extensions that a
+user did not upgrade.
 
 To test an extension alone, see [`ui-tests`](./ui-tests/README.md#ui-tests).
 
@@ -117,8 +117,8 @@ package: the lock records them.
 
 Without a server, an extension must not call a server endpoint: check
 `hasServer()` or `hasGit()` (in `packages/agent-common/src/server.ts`) first. A
-server extension sets a flag in the page config: `xtralabServer`,
-`codingAgentsServer` or `agentTerminalsServer`.
+server extension sets a flag in the page config: `codingAgentsServer` or
+`agentTerminalsServer`.
 
 ### Releases
 

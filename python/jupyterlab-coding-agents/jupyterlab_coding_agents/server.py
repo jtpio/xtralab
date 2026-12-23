@@ -30,11 +30,6 @@ class AgentAvailabilityHandler(APIHandler):
         return seen
 
     @authenticated
-    def get(self) -> None:
-        commands = self.get_query_arguments("command")
-        self.finish(json.dumps(self._resolve(commands)))
-
-    @authenticated
     def post(self) -> None:
         body = self.get_json_body() or {}
         commands = body.get("commands") or []

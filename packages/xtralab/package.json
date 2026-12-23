@@ -1,7 +1,7 @@
 {
     "name": "xtralab",
     "version": "0.18.0",
-    "description": "The About dialog and the search shortcut of xtralab, and the tokens for other JupyterLab extensions.",
+    "description": "The About dialog and the search shortcut of xtralab.",
     "keywords": [
         "jupyter",
         "jupyterlab",
@@ -39,12 +39,9 @@
     "dependencies": {
         "@jupyterlab/application": "^4.7.0",
         "@jupyterlab/apputils": "^4.8.0",
-        "@jupyterlab/coreutils": "^6.7.0",
         "@jupyterlab/settingregistry": "^4.7.0",
         "@jupyterlab/translation": "^4.7.0",
         "@jupyterlab/ui-components": "^4.7.0",
-        "@lumino/disposable": "^2.1.6",
-        "jupyterlab-agent-common": "^0.18.0",
         "react": "^18.3.1"
     },
     "devDependencies": {
@@ -58,12 +55,6 @@
         "extension": true,
         "outputDir": "../../python/xtralab/xtralab/labextension",
         "schemaDir": "schema",
-        "sharedPackages": {
-            "jupyterlab-agent-common": {
-                "bundled": true,
-                "singleton": true
-            }
-        },
         "disabledExtensions": [
             "@jupyterlab/help-extension:about"
         ]

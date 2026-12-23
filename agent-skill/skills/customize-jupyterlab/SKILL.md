@@ -61,8 +61,6 @@ If the user is on xtralab (not vanilla JupyterLab), some requests have a dedicat
 
 Write xtralab-specific overrides to the _same_ user config dir, as `default_setting_overrides.d/99-xtralab-user.json` or as a `lab/user-settings/<package>/<name>.jupyterlab-settings` file.
 
-xtralab 0.18.0 and older use other IDs: see [references/known-plugin-ids.md](references/known-plugin-ids.md#xtralab-plugins).
-
 ## When to ask vs. when to act
 
 - **Act directly** for unambiguous requests with a clear recipe (hide status bar, change theme to dark, disable announcements).

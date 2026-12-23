@@ -80,11 +80,6 @@ briefly in chat too, but the panel is the durable artifact the user follows.
 | Focus the layout                      | `application:set-mode` `{ mode: "single-document" }`                                               | Hides tabs and side panels for a clean stage. `"multiple-document"` restores.                                                  |
 | Switch theme                          | `apputils:change-theme` `{ theme }`                                                                | The value is the theme's registered display name, e.g. `"Pierre Dark"`, not the package id.                                    |
 
-xtralab 0.18.0 and older have other ids for these commands:
-`xtralab:walkthrough` (add a step), `xtralab:show` (show an output),
-`xtralab:highlight-lines`, and `xtralab:clear-highlights`. Use them when
-`list_all_commands(query="jupyterlab-code-walkthrough")` finds no command.
-
 ## Workflow
 
 For any "show me / walk me through" request:

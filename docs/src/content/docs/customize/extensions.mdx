@@ -36,6 +36,8 @@ have the same version number as xtralab. Install the same version of each one.
 `xtralab-layout` puts the sidebar tabs at the top. Only `xtralab` has the other
 [default settings](../../features/defaults/), the themes, the
 [language servers](../language-servers/), the [MCP server](../../agents/mcp/),
+the **About xtralab** dialog, the
+[shortcut](../../features/defaults/#keyboard-shortcuts) for search and replace,
 and the `xtralab` command.
 
 ## Combine extensions
@@ -72,54 +74,5 @@ JupyterLab feature comes back. To turn on the extension again, use
 - If you turn off `xtralab-layout`, the JupyterLab logo stays hidden, and the
   sidebar tabs stay at the top: they are
   [defaults](../../features/defaults/) of xtralab.
-- If you turn off `xtralab`, the next start turns off all the extensions of
-  xtralab. To turn them on again, use the name of each package.
-
-## Ids of xtralab 0.18.0 and older
-
-xtralab 0.18.0 and older have all the plugins in one extension. The ids of the
-plugins, their settings, and their commands start with `xtralab:` in these
-versions, and with the package name in the newer versions.
-
-| Plugins of 0.18.0 and older      | Newer versions                                       |
-| -------------------------------- | ---------------------------------------------------- |
-| `xtralab:launcher` (settings)    | `jupyterlab-coding-agents:agent-registry`            |
-| `xtralab:command-bar`            | `jupyterlab-omnibox:command-bar`                     |
-| `xtralab:file-browser`           | `jupyterlab-file-tree-browser:file-browser`          |
-| `xtralab:file-browser-download`  | `jupyterlab-file-tree-browser:file-browser-download` |
-| `xtralab:git-diff-preferences`   | `jupyterlab-rich-git-diff:git-diff-preferences`      |
-| `xtralab:menu-bar`               | `xtralab-layout:menu-bar`                            |
-| `xtralab:omnibox`                | `jupyterlab-omnibox:omnibox`                         |
-| `xtralab:sidebar`                | `xtralab-layout:sidebar`                             |
-| `xtralab:terminal-notifications` | `jupyterlab-agent-terminals:terminal-notifications`  |
-| `xtralab:terminals`              | `jupyterlab-agent-terminals:terminals`               |
-
-| Commands of 0.18.0 and older                          | Newer versions                                                                                      |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `xtralab:ask-agent`                                   | `jupyterlab-ask-agent:open`                                                                         |
-| `xtralab:ask-agent-queue`                             | `jupyterlab-ask-agent:show-queue`                                                                   |
-| `xtralab:git:open-diff`, `xtralab:git:pin-diff`       | `jupyterlab-rich-git-diff:open-diff`, `jupyterlab-rich-git-diff:pin-diff`                           |
-| `xtralab:highlight-lines`, `xtralab:clear-highlights` | `jupyterlab-code-walkthrough:highlight-lines`, `jupyterlab-code-walkthrough:clear-highlights`       |
-| `xtralab:omnibox:open`                                | `jupyterlab-omnibox:open`                                                                           |
-| `xtralab:show`                                        | `jupyterlab-code-walkthrough:show-output`                                                           |
-| `xtralab:start-agent:<id>`                            | `jupyterlab-coding-agents:start:<id>`                                                               |
-| `xtralab:walkthrough`                                 | `jupyterlab-code-walkthrough:add-step`                                                              |
-| Main menu and sidebar tabs: `xtralab:<name>`          | `xtralab-layout:<name>`, for example `xtralab-layout:toggle-menu-bar`                               |
-| File browser: `xtralab:<name>`                        | `jupyterlab-file-tree-browser:<name>`, for example `jupyterlab-file-tree-browser:rename`            |
-
-The old command ids also work in the newer versions of xtralab.
-
-When xtralab starts, it copies your settings to the new ids. It also adds the
-new ids to the configuration files that disable plugins or set default settings,
-and changes the ids in your keyboard shortcuts, menus, and workspaces.
-If it cannot change a file, the server log shows a warning: change the ids in
-this file yourself. Do this also in `.json5` files.
-
-The CSS classes of the extensions also have new names, for example
-`jp-FileTreeBrowser` for `jp-xtralab-FileBrowser`. If you have custom CSS with
-a `jp-xtralab-` class, change it yourself.
-
-The build of a [JupyterLite](../../jupyterlite/) site accepts the old ids in
-the `jupyter-lite.json` and `overrides.json` files of the site folder. The
-site also uses the settings and workspaces that a visitor saved with the old
-ids.
+- If you turn off `xtralab`, only its **About xtralab** dialog and its shortcut
+  for search and replace go away. The other extensions and the defaults stay.

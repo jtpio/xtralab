@@ -64,10 +64,8 @@ async function askAboutSelection(page) {
   await expect(page.locator('.jp-AskAgent-popup')).toBeVisible();
 }
 
-/**
- * Open the site with `window.jupyterapp`, as Galata does.
- */
-async function openWithApp(page) {
+test('the ask-agent prompt box sends to open chats', async ({ page }) => {
+  // Expose `window.jupyterapp`, as Galata does.
   await page.route('**/jupyter-lite.json', async route => {
     const response = await route.fetch();
     const json = await response.json();
@@ -78,43 +76,8 @@ async function openWithApp(page) {
     await route.fulfill({ response, json });
   });
   await page.goto('lab/index.html');
-  await expect(page.locator('.jp-AgentLauncher')).toBeVisible({
-    timeout: 60_000
-  });
-}
-
-test('the ids of xtralab 0.18.0 and older also work', async ({ page }) => {
-  await openWithApp(page);
-  await expect(page.locator('#jp-MainMenu')).toBeHidden();
-  await page.waitForFunction(() =>
-    window.jupyterapp.commands.hasCommand('xtralab:start-agent:pi')
-  );
-
-  // The settings that an older site saved in the browser.
-  await page.evaluate(async () => {
-    const { settings } = window.jupyterapp.serviceManager;
-    await settings.save('xtralab:menu-bar', '{ "visible": true }');
-    await settings.save(
-      '@jupyterlab/shortcuts-extension:shortcuts',
-      `{ "shortcuts": [{
-        "command": "xtralab:rename",
-        "keys": ["F4"],
-        "selector": ".jp-xtralab-FileBrowser-content"
-      }] }`
-    );
-  });
-  await page.reload();
-  await expect(page.locator('#jp-MainMenu')).toBeVisible({ timeout: 60_000 });
-  await page.locator('[data-item-path="notebooks/"]').click();
-  await page.keyboard.press('F4');
-  await expect(page.locator('[data-item-rename-input]')).toHaveValue(
-    'notebooks'
-  );
-});
-
-test('the ask-agent prompt box sends to open chats', async ({ page }) => {
-  await openWithApp(page);
   const launcher = page.locator('.jp-AgentLauncher');
+  await expect(launcher).toBeVisible({ timeout: 60_000 });
 
   // Start a chat with Pi from the launcher.
   await launcher.locator('textarea').fill('Hello Pi');

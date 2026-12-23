@@ -624,9 +624,6 @@ importers:
       '@jupyterlab/apputils':
         specifier: ^4.8.0
         version: 4.8.0
-      '@jupyterlab/coreutils':
-        specifier: ^6.7.0
-        version: 6.7.0
       '@jupyterlab/settingregistry':
         specifier: ^4.7.0
         version: 4.7.0(react@18.3.1)
@@ -636,12 +633,6 @@ importers:
       '@jupyterlab/ui-components':
         specifier: ^4.7.0
         version: 4.7.0(react@18.3.1)
-      '@lumino/disposable':
-        specifier: ^2.1.6
-        version: 2.1.6
-      jupyterlab-agent-common:
-        specifier: ^0.18.0
-        version: link:../agent-common
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -679,9 +670,9 @@ importers:
       '@lumino/widgets':
         specifier: ^2.11.0
         version: 2.11.0
-      xtralab:
+      jupyterlab-agent-common:
         specifier: ^0.18.0
-        version: link:../xtralab
+        version: link:../agent-common
     devDependencies:
       '@jupyter/builder':
         specifier: ^1.4.0

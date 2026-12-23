@@ -10,7 +10,10 @@ import type {
 import { ITranslator, nullTranslator } from '@jupyterlab/translation';
 import { LabIcon } from '@jupyterlab/ui-components';
 import type { Widget } from '@lumino/widgets';
-import { IAgentRegistry, type IAgentStartOptions } from 'xtralab';
+import {
+  IAgentRegistry,
+  type IAgentStartOptions
+} from 'jupyterlab-agent-common';
 
 import { ChatSessions } from './chatSessions';
 
