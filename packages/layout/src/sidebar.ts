@@ -185,9 +185,9 @@ const plugin: JupyterFrontEndPlugin<void> = {
     };
 
     /**
-     * Show another tab of a sidebar whose current tab was hidden, which
-     * would otherwise stay open and empty (the default file browser is the
-     * current tab of a new workspace).
+     * Show another tab of a sidebar whose current tab was hidden or is gone,
+     * which would otherwise stay open and empty (the default file browser is
+     * the current tab of a new workspace).
      */
     const showReplacement = (area: 'left' | 'right'): void => {
       const replacement =
@@ -256,13 +256,20 @@ const plugin: JupyterFrontEndPlugin<void> = {
       }
     }
 
-    void app.restored.then(() => {
+    void app.restored.then(async () => {
       // Capture every widget before applying, so tabs hidden on startup
       // stay recoverable.
       for (const target of TARGETS) {
         captureWidget(target.id);
       }
       applyAll();
+
+      // The current tab of a saved workspace can be gone, for example when
+      // its extension is turned off.
+      const { leftArea } = await labShell.restored;
+      if (leftArea && !leftArea.collapsed && labShell.leftCollapsed) {
+        showReplacement('left');
+      }
     });
   }
 };

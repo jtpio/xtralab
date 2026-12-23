@@ -89,14 +89,10 @@ const plugin: JupyterFrontEndPlugin<void> = {
       }
     });
 
-    // With the sidebar tabs at the top, JupyterLab shows the right area of a
-    // new workspace without a panel.
-    void labShell.restored.then(layout => {
-      if (
-        !layout.rightArea &&
-        labShell.rightCollapsed &&
-        !labShell.isEmpty('right')
-      ) {
+    // With the sidebar tabs at the top, JupyterLab can show the right area
+    // without a panel, for example in a new workspace.
+    void labShell.restored.then(() => {
+      if (labShell.rightCollapsed && !labShell.isEmpty('right')) {
         labShell.collapseRight();
       }
     });

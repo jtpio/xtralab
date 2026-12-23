@@ -70,9 +70,9 @@ on screen while it runs.
 
 ## UI tests
 
-`menu.spec.ts` tests the main menu with touch input, and
-`file-browser.spec.ts` tests the file browser. They use the same server and
-demo workspace as the screenshots:
+`menu.spec.ts` tests the main menu with touch input, `sidebar.spec.ts` tests
+the sidebar tabs, and `file-browser.spec.ts` tests the file browser. They use
+the same server and demo workspace as the screenshots:
 
 ```bash
 pnpm test
