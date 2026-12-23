@@ -25,14 +25,16 @@ the current agent session continues in the terminal.
    ```
 
    To update xtralab to the latest release first, run
-   `uvx xtralab@latest open <folder>`.
+   `uvx xtralab@latest open <folder>`. A server that already serves the folder
+   keeps its version, so stop it before: `uvx xtralab stop <folder>`.
 
    Run it as a normal foreground command, not as a background task: it returns
    as soon as the server is up, and the server continues to run after the
    agent session ends.
 
 3. Report the lines the command prints: the URL, the folder, the log file, and
-   the stop command. Do not open the browser yourself: the server opens it.
+   the stop command. Do not open the browser yourself: a new server opens it.
+   A reused server opens no new tab, so tell the user to open the URL.
 
 ## Behavior
 
@@ -42,12 +44,14 @@ the current agent session continues in the terminal.
   visible in xtralab.
 - The `xtralab` command keeps its JupyterLab settings and Jupyter config in the
   xtralab folder of the user, shared with the xtralab desktop app, not in
-  `~/.jupyter`. `xtralab paths` prints the folder.
+  `~/.jupyter`. `uvx xtralab paths` prints the `lab/user-settings` and
+  `lab/workspaces` folders in it.
 - To stop the server, run the stop command that was printed:
   `uvx xtralab stop <port>`.
-- To drive the new server with the `jupyter` MCP tools, the MCP proxy must
-  connect to it: reconnect the server (in Claude Code, `/mcp`) or start a new
-  agent session in the same folder.
+- The `jupyter` MCP tools find the new server only from its folder, or from a
+  folder under it. When this session runs there, reconnect the MCP server (in
+  Claude Code, `/mcp`). If not, for example for a worktree, start a new agent
+  session in the folder of the server.
 
 ## Troubleshooting
 

@@ -69,7 +69,10 @@ pip install xtralite
 jupyter lite build
 ```
 
-See the [JupyterLite docs](https://jtpio.github.io/xtralab/jupyterlite/).
+The build needs
+[micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
+and [Node.js](https://nodejs.org). See the
+[JupyterLite docs](https://jtpio.github.io/xtralab/jupyterlite/).
 
 The desktop app (DMG on macOS, AppImage on Linux) is on the
 [releases page](https://github.com/jtpio/xtralab/releases/latest). It
@@ -136,9 +139,8 @@ inside xtralab:
 claude mcp add jupyter -- jupyter-server-mcp-proxy
 ```
 
-The launcher shows this command for each installed agent. See the
-[MCP docs](https://jtpio.github.io/xtralab/agents/mcp/) for Codex, GitHub
-Copilot, and other agents.
+The launcher shows this command for Claude Code, Codex, and GitHub Copilot. See
+the [MCP docs](https://jtpio.github.io/xtralab/agents/mcp/) for the other agents.
 
 [mcp]: https://github.com/jupyter-ai-contrib/jupyter-server-mcp
 [uv]: https://docs.astral.sh/uv/

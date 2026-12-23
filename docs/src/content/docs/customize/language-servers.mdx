@@ -27,7 +27,8 @@ gives completions, diagnostics, and code navigation in editors and notebooks.
 
 `ty` reads its configuration from the server folder: the `[tool.ty]` table of
 `pyproject.toml`, or a `ty.toml` file. For example, to show names that are not
-defined as warnings:
+defined as warnings, add this to `pyproject.toml` (in `ty.toml`, the table is
+`[rules]`):
 
 ```toml
 [tool.ty.rules]
@@ -48,8 +49,8 @@ In a notebook, the language server starts after the kernel starts. xtralab
 [starts no kernel](../../features/defaults/#editor-and-notebook-defaults) when
 you open a notebook, so select a kernel first.
 
-IPython magics and shell commands, such as `%timeit` and `!ls`, show no error:
-xtralab hides the `get_ipython` diagnostic of `ty`.
+IPython magics and shell commands, such as `%timeit` and `!ls`, show no error.
+xtralab also hides the error of `ty` for a call of `get_ipython()`.
 
 ## Install the TypeScript server
 
@@ -69,10 +70,14 @@ xtralab hides the `get_ipython` diagnostic of `ty`.
 
 <Steps>
 
-1. Install the language server.
+1. Install the language server. For a server in the
+   [`jupyterlab-lsp` list](https://jupyterlab-lsp.readthedocs.io/en/latest/Language%20Servers.html),
+   go to step 4: xtralab finds it without a file. It finds a Python server only
+   in its own Python environment: for a server in a different environment,
+   continue with step 2.
 
-2. Run `jupyter --paths` and find a `jupyter_server_config.d/` folder in the
-   `config` list.
+2. In the [settings folder](../../installation/#settings-folder) of xtralab,
+   make a `jupyter_server_config.d/` folder if it does not exist.
 
 3. Add a JSON file with the server specification to that folder. See the
    [`jupyterlab-lsp` documentation](https://jupyterlab-lsp.readthedocs.io/en/latest/Configuring.html)

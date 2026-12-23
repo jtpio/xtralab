@@ -20,6 +20,10 @@ browser.
 
 ## Build a site
 
+Install [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
+and [Node.js](https://nodejs.org) before you build the site. The JupyterLite
+terminal downloads its shell commands (WebAssembly) with them during the build.
+
 <Steps>
 
 1. Install xtralite in a Python environment. It installs JupyterLite and the
@@ -42,10 +46,6 @@ browser.
    ```
 
 </Steps>
-
-The JupyterLite terminal downloads its shell commands (WebAssembly) with
-[micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
-during the build. Install micromamba before you build the site.
 
 `jupyter lite build` applies the xtralab defaults (the layout, the settings,
 and the disabled extensions), then the changes of xtralite for the browser.
@@ -109,7 +109,7 @@ The launcher shows:
 
 The omnibox and the ask-agent prompt show the same agents. The ask-agent
 prompt also lists the open chats where Pi or Jupyternaut takes part: the
-persona sent a message in the chat, or you sent or mentioned a message to it.
+persona sent a message in the chat, or you sent it a message or mentioned it.
 The prompt goes to the chat as a message to that persona.
 
 The ask-agent prompt does not list the terminals where Pi runs: without a
@@ -121,17 +121,20 @@ you send a prompt:
 - For Pi, run **Pi: Add a Model Provider** from the command palette, or type
   `/login` in the `pi` command of a terminal. Pi uses the same provider in
   the terminal and in the chat.
-- For Jupyternaut, open the **AI Agent** settings.
+- For Jupyternaut, run **Jupyternaut Settings** from the command palette and
+  select **Add Provider**.
 
 The provider must accept requests from a web page (CORS). See the
-[pi documentation](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite)
+[pi documentation](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/blob/main/docs/index.md#choose-a-model)
 for the providers that do.
 
 ## Configure the site
 
 Put a `jupyter-lite.json` file or an `overrides.json` file in the folder of
 the site to change the configuration. Their values replace the values of
-xtralab and xtralite.
+xtralab and xtralite. The `disabledExtensions` list is different: the site can
+add extensions to it, but it cannot turn on an extension that xtralab or
+xtralite disables.
 
 For example, to make Jupyternaut the default persona of the chats, add this
 `jupyter-lite.json`:
@@ -149,3 +152,5 @@ The launcher shows a terminal agent only when the command exists in the
 JupyterLite terminal. Without a server, xtralab cannot check the commands:
 set `requireAvailable` to `false` for each agent to show, in the `agents`
 setting of `jupyterlab-coding-agents:agent-registry`. xtralite does this for Pi.
+Your `agents` list replaces the list of xtralite: to keep the **Pi** button, add
+an entry for `pi`, too.

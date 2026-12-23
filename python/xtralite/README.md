@@ -16,6 +16,10 @@ pip install xtralite
 jupyter lite build
 ```
 
+The build needs
+[micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
+and [Node.js](https://nodejs.org).
+
 `jupyter lite build` applies the xtralab defaults and disables the
 extensions that need a server (git, language servers, search and replace).
 

@@ -1,6 +1,6 @@
 # Config paths
 
-JupyterLab and Jupyter Server read configuration from multiple directories, in order. The first non-system writable config directory whose scope matches the request is where customizations should live. **Run `jupyter --paths` first to see the actual search order on this machine.**
+The config dirs of rule 2 of [SKILL.md](../SKILL.md): where they are, and what is in them.
 
 ## The four directories `jupyter --paths` lists
 
@@ -19,27 +19,24 @@ runtime:
     <user-runtime>
 ```
 
-For UI customization, only **config** matters. **data** holds installed kernels and labextensions — don't modify _existing_ entries there, but _adding a new sub-directory_ under `<data>/labextensions/<your-name>/` is the intended install location for an ad-hoc labextension (see [adhoc-extensions.md](adhoc-extensions.md)).
+When two directories set the same key, the one that comes first in the list wins, whatever the file names. The order above is the one of a virtual environment or an active conda env. With system Python, conda `base`, and the xtralab desktop app, `<user-config>` comes before `<env-config>`. The environment variable `JUPYTER_PREFER_ENV_PATH=0` also puts it first.
+
+For UI customization, only **config** matters; **data** holds the kernels and the labextensions.
 
 ## Which path to use
 
-**Default priority** (when no other signal from the user):
+Rule 2 of [SKILL.md](../SKILL.md) gives the priority. For each environment:
 
-1. **Active project env's `etc/jupyter/`** — `<venv>/etc/jupyter/`, `$CONDA_PREFIX/etc/jupyter/`, or whatever `sys.prefix/etc/jupyter` resolves to. Scopes the change to this project; this is what users usually want when they're already working inside a normal venv or conda env. **Trade-off:** rebuilding the env (`rm -rf .venv && uv sync`, force-reinstall, `conda env remove`) wipes it — always mention this when writing here.
-2. **The user-config entry from `jupyter --paths`** — usually `~/.jupyter/`, but `JUPYTER_CONFIG_DIR` replaces this slot when it is set (the xtralab desktop app and the `xtralab` command set it to the xtralab directory). Use this when no project env is active, when the user explicitly wants the change to apply to _every_ JupyterLab they run as themselves, or when the env-config path is an installed/bundled runtime rather than the user's project env. This survives normal env rebuilds.
-3. **System config** (`/usr/local/etc/jupyter/`, `/etc/jupyter/`) — only with explicit user/admin intent.
-
-| Environment                                 | Default writable config dir                                             | Fallback / alternative                                     |
-| ------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
-| pip install, system Python (no venv active) | `~/.jupyter/`                                                           | —                                                          |
-| pip install, virtualenv active              | `<venv>/etc/jupyter/` (per-env, project-scoped)                         | `~/.jupyter/` if the user wants the change for _every_ env |
-| `conda env` active                          | `$CONDA_PREFIX/etc/jupyter/` (per-env)                                  | `~/.jupyter/` (per-user)                                   |
-| xtralab desktop app (macOS)                 | `~/Library/Application Support/xtralab/jupyter/config/`                 | Set by the Electron shell via `JUPYTER_CONFIG_DIR`.        |
-| xtralab desktop app (Linux)                 | `~/.config/xtralab/jupyter/config/`                                     | Same mechanism.                                            |
-| Docker (JupyterStack, etc.)                 | depends on the image; check `jupyter --paths` from inside the container | Often a baked-in path like `/etc/jupyter/`.                |
-| JupyterHub / managed deploy                 | depends on the deployment; use the writable user-config entry if shown  | Ask the operator before writing system config.             |
-
-**Rule of thumb:** if the user invoked the skill from inside a normal venv/conda env shell, prefer the env path. If they're asking about "my JupyterLab" in general or no project env is active, use the user-config entry from `jupyter --paths` (`JUPYTER_CONFIG_DIR` when set, `~/.jupyter/` otherwise). When in doubt, default to the env path _and_ tell the user where you wrote so they can correct you.
+| Environment                                 | Default writable config dir                                             | Fallback / alternative                                                                                                                              |
+| ------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pip install, system Python (no venv active) | `~/.jupyter/`; with the `xtralab` command, the xtralab user-config dir  | —                                                                                                                                                   |
+| pip install, virtualenv active              | `<venv>/etc/jupyter/` (per-env, project-scoped)                         | `<user-config>` if the user wants the change for _every_ env                                                                                        |
+| `conda env` active                          | `$CONDA_PREFIX/etc/jupyter/` (per-env)                                  | `<user-config>` (per-user)                                                                                                                          |
+| `uvx xtralab`, `uv tool install xtralab`    | the xtralab user-config dir (same path as the desktop app)              | For a key that the env sets: `lab/user-settings/` (a setting), or start with `JUPYTER_PREFER_ENV_PATH=0`. An update can delete files in the uv env. |
+| xtralab desktop app (macOS)                 | `~/Library/Application Support/xtralab/jupyter/config/`                 | Set by the Electron shell via `JUPYTER_CONFIG_DIR`.                                                                                                 |
+| xtralab desktop app (Linux)                 | `~/.config/xtralab/jupyter/config/`                                     | Same mechanism.                                                                                                                                     |
+| Docker (JupyterStack, etc.)                 | depends on the image; check `jupyter --paths` from inside the container | Often a baked-in path like `/etc/jupyter/`.                                                                                                         |
+| JupyterHub / managed deploy                 | depends on the deployment; use the writable user-config entry if shown  | Ask the operator before writing system config.                                                                                                      |
 
 ## What lives in each config directory
 
@@ -53,17 +50,18 @@ A populated config directory looks like this:
 │   └── ...
 ├── jupyter_notebook_config.py               ← legacy classic Notebook config (rarely needed)
 └── labconfig/
+    ├── page_config.json                     ← written by `jupyter labextension enable`/`disable` and the Plugin Manager; wins over page_config.d/
     ├── page_config.d/                       ← drop-in JupyterLab page-config snippets
     │   └── *.json
     ├── default_setting_overrides.d/         ← drop-in default-settings overrides
     │   └── *.json
-    └── overrides.json                       ← single-file default-setting overrides (older form)
+    └── default_setting_overrides.json       ← single-file default-setting overrides
 ```
 
 And the live user-settings tree:
 
 ```
-~/.jupyter/lab/user-settings/                ← per-user overrides (highest priority)
+<user-config>/lab/user-settings/             ← per-user overrides (highest priority)
 └── @jupyterlab/
     └── apputils-extension/
         └── themes.jupyterlab-settings       ← e.g. selected theme
@@ -76,13 +74,13 @@ And the live user-settings tree:
 ```json
 {
   "disabledExtensions": {
-    "@jupyterlab/statusbar-extension:plugin": true,
+    "@jupyterlab/apputils-extension:announcements": true,
     "@jupyterlab/extensionmanager-extension:plugin": true
   }
 }
 ```
 
-Keys also allowed at top level (less common): `federated_extensions`, `themeName`, `quitButton`, `collaborative`, `notebookStartsKernel`, `disabledLabExtensions`. Setting a key to `true` disables; to `false` re-enables one previously disabled by a lower-priority file.
+Keys also allowed at top level (less common): `notebookStartsKernel`, `quitButton`, `copyAbsolutePath`. In `disabledExtensions`, `true` disables a plugin; `false` re-enables one previously disabled by a lower-priority file.
 
 ### `default_setting_overrides.d/*.json`
 
@@ -101,29 +99,15 @@ Keys are JupyterLab plugin IDs. Values match each plugin's `schema/*.json`. Thes
 
 ### `jupyter_server_config.d/*.json`
 
+The server reads only `ServerApp.jpserver_extensions` and `LanguageServerManager.language_servers` from these files. Set all other traits in `jupyter_server_config.py`. The shipped files have no number and sort after `99-*`: to change a language server that they register, use a name such as `zz-lsp.json`.
+
 For enabling a server extension:
 
 ```json
 { "ServerApp": { "jpserver_extensions": { "my_ext": true } } }
 ```
 
-For registering a language server (jupyterlab-lsp):
-
-```json
-{
-  "LanguageServerManager": {
-    "language_servers": {
-      "bash-language-server": {
-        "version": 2,
-        "argv": ["bash-language-server", "start"],
-        "languages": ["bash", "sh"],
-        "mime_types": ["text/x-sh", "application/x-sh"],
-        "display_name": "bash-language-server"
-      }
-    }
-  }
-}
-```
+For registering a language server, see [recipes.md](recipes.md#language-servers-jupyterlab-lsp).
 
 ### `lab/user-settings/<plugin-id-prefix>/<plugin-name>.jupyterlab-settings`
 
@@ -141,13 +125,6 @@ Path: `<plugin-id>` is split on `:` into directory + filename. For `@jupyterlab/
 - directory: `@jupyterlab/apputils-extension/`
 - file: `themes.jupyterlab-settings`
 
-## Priority order (highest wins)
-
-1. `<user-config>/lab/user-settings/...` — written via the in-app Settings Editor
-2. `default_setting_overrides.d/*.json` from any visible config dir (lexical: `99-*` beats `00-*`)
-3. The plugin's own schema default
-4. `page_config.d/*.json` is _not_ a settings layer — it controls whether the plugin loads at all
-
 ## xtralab desktop app
 
 The Electron shell (`desktop/src/main.ts`) sets these env vars before launching the supervised Jupyter Server:
@@ -155,7 +132,7 @@ The Electron shell (`desktop/src/main.ts`) sets these env vars before launching 
 ```
 JUPYTER_CONFIG_DIR  = <Electron userData>/jupyter/config
 JUPYTER_DATA_DIR    = <Electron userData>/jupyter/data
-JUPYTER_RUNTIME_DIR = <platform-default runtime dir>
+JUPYTER_RUNTIME_DIR = <Electron userData>/jupyter/runtime
 ```
 
 `<Electron userData>` is:
@@ -164,17 +141,13 @@ JUPYTER_RUNTIME_DIR = <platform-default runtime dir>
 - Linux: `~/.config/xtralab/`
 - Windows: `%APPDATA%\xtralab\`
 
-To customize the desktop app, write under `<JUPYTER_CONFIG_DIR>/labconfig/page_config.d/`, `default_setting_overrides.d/`, etc., creating the directories if they do not exist yet. The desktop app's bundled runtime under `desktop/python/runtime/etc/jupyter/` may appear before `JUPYTER_CONFIG_DIR` in `jupyter --paths`, but it is the _installed_ layer — never write there.
-
-## What `jupyter --paths` does _not_ show
-
-- The labextension-specific `disabledExtensions` array can also be set inline via `--LabApp.disabled_extensions=...` flags. Don't recommend this for persistent config; use `page_config.d/`.
-- Federated extensions installed via `pip install` register under `<env-data>/labextensions/`. To install a new third-party extension, `pip install` it (read-only data dir means you can't drop files manually).
+To customize the desktop app, write under `<JUPYTER_CONFIG_DIR>/labconfig/page_config.d/`, `default_setting_overrides.d/`, etc., creating the directories if they do not exist yet. The `etc/jupyter/` of the bundled runtime comes after `JUPYTER_CONFIG_DIR` in `jupyter --paths`, so your files win. It is the _installed_ layer — never write there.
 
 ## Diagnosing "my change didn't apply"
 
 1. Re-run `jupyter --paths` to confirm you wrote to a directory that is actually in the search list.
-2. Did you restart JupyterLab? Page config and setting overrides are read at server start.
-3. Is the JSON valid? A single malformed file makes the whole `.d/` directory get skipped.
-4. For user-settings: check `~/.jupyter/lab/user-settings/<...>` is not overriding what you set as a default.
-5. For the desktop app: did you write under the right `JUPYTER_CONFIG_DIR`? Run `xtralab` from a terminal and `echo $JUPYTER_CONFIG_DIR` inside its supervised process, or check the Electron logs.
+2. Did you restart JupyterLab? Setting overrides and the server config are read at server start. For the page config, a browser refresh is enough.
+3. Does a config dir that comes first in `jupyter --paths`, or `labconfig/page_config.json` in the same dir, set the same key? That one wins.
+4. Is the JSON valid? The server skips a malformed file and logs `Invalid JSON in <file>, skipping`.
+5. For user-settings: check `<user-config>/lab/user-settings/<...>` (`jupyter lab paths` or `xtralab paths` prints it) is not overriding what you set as a default.
+6. For the desktop app: did you write under the right `JUPYTER_CONFIG_DIR`? Run `echo $JUPYTER_CONFIG_DIR` in a terminal of the app.

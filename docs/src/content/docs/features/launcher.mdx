@@ -50,17 +50,20 @@ The launcher shows a button only for the agents whose command is on your
 | Mistral Vibe       | `vibe`     | Yes                            |
 | Pi                 | `pi`       | Yes                            |
 
-The agents without first-prompt support start without the prompt. To add an
-agent, change a command, or hide a button, see
+While the box contains text, the buttons of the agents without first-prompt
+support are off. To add an agent, change a command, or hide a button, see
 [Launcher entries](../../customize/launcher/).
 
 ## Connect agents to JupyterLab
 
-Expand **Connect agents to JupyterLab (MCP)** to see the command that
-registers the xtralab MCP server with each installed agent. Select **Copy** to
-copy a command, then run it in a terminal. See
-[Connect agents with MCP](../../agents/mcp/). If you installed only
-`jupyterlab-agent-launcher`, the launcher does not have this part.
+Expand **Connect agents to JupyterLab (MCP)** to see the commands that register
+the xtralab MCP server with Claude Code, Codex, and GitHub Copilot. Select
+**Copy** to copy a command, then run it in an xtralab terminal. For the other
+agents, see
+[Connect agents with MCP](../../agents/mcp/). The commands show only for the
+installed agents. When none of these three agents is installed, or when you
+installed only `jupyterlab-agent-launcher`, the launcher does not have this
+part.
 
 <Screenshot
   src={launcherMcp}
@@ -78,6 +81,7 @@ copy a command, then run it in a terminal. See
 
 ## Open the diff of a changed file
 
-The **Changes** list shows the modified (**M**) and untracked (**U**) files in
-the Git repository. Select a file to open its
-[diff](../git-diffs/). To update the list, select the refresh button.
+The **Changes** list shows the changed files in the Git repository: modified
+(**M**), untracked (**U**), added (**A**), deleted (**D**), and renamed (**R**).
+Select a file to open its [diff](../git-diffs/). To update the list, select the
+refresh button.

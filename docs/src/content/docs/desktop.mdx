@@ -41,6 +41,9 @@ signed and notarized.
 
 1. Start the app. The launcher window opens.
 
+   On Linux, make the AppImage executable before the first start:
+   `chmod +x xtralab-x86_64.AppImage`.
+
 2. Select **Open folder...**, or select a folder in **Recent folders**.
 
    The project opens in a new window.
@@ -65,7 +68,8 @@ as with the [`xtralab` command](../installation/#notebook-kernels). For
 example, an environment with `ipykernel` gives
 **Python 3 (ipykernel) [.venv]**. The JupyterLab server continues to run from
 the bundled runtime. Without an environment in the folder, the Python 3 kernel
-is the one of the bundled runtime.
+is the one of the bundled runtime. The app does not show the kernels in the
+user Jupyter folder.
 
 The bundled `ty` language server uses the environment of the Python 3 kernel.
 See [Language servers](../customize/language-servers/).
@@ -104,10 +108,10 @@ as separate windows.
 
 ## Updates
 
-| Platform | Update method                                                                                                                                                                                                   |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS    | The app checks for releases in the background and asks before it downloads one. When the download is complete, select **Restart to update**. To check now, select **Check for updates** in the launcher window. |
-| Linux    | No automatic updates. Download the new AppImage from the [releases page](https://github.com/jtpio/xtralab/releases).                                                                                            |
+| Platform | Update method                                                                                                                                                                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS    | The app checks for releases in the background and asks before it downloads one. When the download is complete, select **Restart** in the dialog, or **Restart to update** in the launcher window. To check now, select **Check for updates** in the launcher window. |
+| Linux    | No automatic updates. Download the new AppImage from the [releases page](https://github.com/jtpio/xtralab/releases).                                                                                                                                                 |
 
 The launcher window shows the app version in its bottom corner.
 

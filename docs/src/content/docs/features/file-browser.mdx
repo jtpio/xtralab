@@ -27,14 +27,14 @@ the sidebar. See [Separate extensions](../../customize/extensions/).
 
 ## Toolbar
 
-| Button                   | Action                                   |
-| ------------------------ | ---------------------------------------- |
-| **+** (New Launcher)     | Opens a launcher for the current folder. |
-| **New Folder**           | Makes a folder in the current folder.    |
-| **Upload Files**         | Uploads files to the current folder.     |
-| **Refresh File List**    | Refreshes the tree.                      |
-| **Collapse All Folders** | Collapses all folders.                   |
-| **Toggle File Filter**   | Opens or closes the filter box.          |
+| Button                   | Action                                |
+| ------------------------ | ------------------------------------- |
+| **+** (New Launcher)     | Opens a launcher.                     |
+| **New Folder**           | Makes a folder in the current folder. |
+| **Upload Files**         | Uploads files to the current folder.  |
+| **Refresh File List**    | Refreshes the tree.                   |
+| **Collapse All Folders** | Collapses all folders.                |
+| **Toggle File Filter**   | Opens or closes the filter box.       |
 
 New items, uploads, and pasted items go into the current folder:
 
@@ -75,7 +75,9 @@ one or more times.
 | Arrow keys                       | Move the focus.                               |
 
 When you right-click an item that is not selected, the tree selects it. The
-commands of the context menu apply to all selected items.
+commands of the context menu apply to all selected items. When you right-click
+the empty space below the tree, the tree clears the selection, and the current
+folder is the root of the project.
 
 ## Context menu
 
@@ -137,12 +139,12 @@ overwrite it.
 
 ## Indicators
 
-| Indicator                      | Meaning                                                                           |
-| ------------------------------ | --------------------------------------------------------------------------------- |
-| A letter and a color on a file | The Git status: `M` modified, `U` untracked, `A` added, `D` deleted, `R` renamed. |
-| A dot on a folder              | The folder contains changed files.                                                |
-| Dimmed name                    | The item matches the `.gitignore` file at the root of the project, or it is cut.  |
-| A green dot on a notebook icon | The notebook has a running kernel. **Shut Down Kernel** stops it.                 |
+| Indicator                      | Meaning                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| A letter and a color on a file | The Git status: `M` modified, `U` untracked, `A` added, `R` renamed. Deleted files do not show. |
+| A dot on a folder              | The folder contains changed files.                                                              |
+| Dimmed name                    | The item matches the `.gitignore` file at the root of the project, or it is cut.                |
+| A green dot on a notebook icon | The notebook has a running kernel. **Shut Down Kernel** stops it.                               |
 
 The Git status needs Git and the `jupyterlab-git` extension, which xtralab
 includes. It does not show in [JupyterLite](../../jupyterlite/).
@@ -189,14 +191,16 @@ to the `toolbar` setting. For example, to remove **Upload Files**:
 The button names are `new-launcher`, `new-directory`, `uploader`, `refresh`,
 `collapse-all`, and `toggle-file-filter`.
 
-To change the context menu or the keyboard shortcuts, use **Context Menu** and
-**Keyboard Shortcuts** in the Settings Editor. The command ids of the file
-browser start with `jupyterlab-file-tree-browser:`, for example
+To change the keyboard shortcuts, use **Keyboard Shortcuts** in the Settings
+Editor. <kbd>Enter</kbd> and <kbd>F2</kbd> always work. To change the context
+menu, use **Application Context Menu** in the **JSON Settings Editor**. The
+command ids of the file browser start with `jupyterlab-file-tree-browser:`, for example
 `jupyterlab-file-tree-browser:rename` and
 `jupyterlab-file-tree-browser:create-new-file`.
 
 To remove **Download** and **Copy Download Link**, disable the
-`jupyterlab-file-tree-browser:file-browser-download` plugin:
+`jupyterlab-file-tree-browser:file-browser-download` plugin in an xtralab
+terminal, then reload the page. In the desktop app, add `--level=user`:
 
 ```bash
 jupyter labextension disable jupyterlab-file-tree-browser:file-browser-download

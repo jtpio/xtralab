@@ -128,8 +128,8 @@ uvx xtralab open path/to/folder
 ```
 
 The command prints the URL of the server, reuses a server that already serves
-the folder, and returns. The server opens a browser tab and continues to run
-after the terminal closes. `uvx xtralab stop path/to/folder` stops it,
+the folder, and returns. A new server opens a browser tab. The server continues
+to run after the terminal closes. `uvx xtralab stop path/to/folder` stops it,
 `uvx xtralab list` shows the running xtralab servers, and
 `uvx xtralab stop --all` stops all of them. The
 [agent skills](../agents/skills/) use these commands.
@@ -137,8 +137,12 @@ after the terminal closes. `uvx xtralab stop path/to/folder` stops it,
 ### Install as a tool
 
 ```bash
-uv tool install xtralab
+uv tool install --with-executables-from jupyter-core,jupyter-server-mcp,ty xtralab
 ```
+
+The option also adds the `jupyter`, `jupyter-server-mcp-proxy`, and `ty`
+commands. The [MCP server](../agents/mcp/) and the Python
+[language server](../customize/language-servers/) need them.
 
 ### Add to a project
 
@@ -193,6 +197,8 @@ xtralab adds the kernels of the environments in the folder where you start it:
 - A kernel of the folder replaces a kernel with the same name from a different
   location. Thus the Python 3 kernel of a notebook starts in the environment
   of the folder.
+- When more than one environment of the folder has a kernel with the same name,
+  only the kernel of the first one shows, in the order above.
 
 The other kernels show as in JupyterLab: the kernels of the environment that
 xtralab runs in, and the kernels in the user and system Jupyter folders.
@@ -220,8 +226,9 @@ Jupyter data stay in the default Jupyter folders.
 | Linux   | `~/.config/xtralab/jupyter/config`                     |
 | Windows | `%APPDATA%\xtralab\jupyter\config`                      |
 
-`xtralab paths` prints the settings folder. To use a different folder, set the
-`JUPYTER_CONFIG_DIR` environment variable before you start xtralab.
+`xtralab paths` prints the `lab/user-settings` and `lab/workspaces` folders in
+this folder. To use a different folder, set the `JUPYTER_CONFIG_DIR`
+environment variable before you start xtralab.
 
 ## Included packages
 
@@ -230,14 +237,14 @@ xtralab is a meta-package. It installs its own
 [`pyproject.toml`](https://github.com/jtpio/xtralab/blob/main/python/xtralab/pyproject.toml)
 for the versions.
 
-| Package                                             | Provides                                              |
-| --------------------------------------------------- | ----------------------------------------------------- |
-| [`ajlab`](https://github.com/jtpio/ajlab)           | The agent-ready JupyterLab base                       |
-| `jupyterlab`                                        | JupyterLab 4.7 or newer                               |
-| `jupyterlab-git`                                    | The Git panel and Git commands                        |
-| `jupyterlab-lsp`, `ty`                              | Language server support and a Python language server  |
-| `jupyterlab-quickopen`                              | The file index of the [omnibox](../features/omnibox/) |
-| `jupyterlab-search-replace`                         | Search and replace in all files of the project        |
-| `jupyterlab-vim`                                    | Vim key bindings, disabled by default                 |
-| `jupyter-server-mcp`, `jupyterlab-commands-toolkit` | The [MCP server](../agents/mcp/) and its tools        |
-| Pierre, Cursor, Day, and Night themes               | Light and dark [themes](../features/defaults/#themes) |
+| Package                                             | Provides                                                                                                                                                                   |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ajlab`](https://github.com/jtpio/ajlab)           | The agent-ready JupyterLab base                                                                                                                                            |
+| `jupyterlab`                                        | JupyterLab 4.7 or newer                                                                                                                                                    |
+| `jupyterlab-git`                                    | The Git panel and Git commands                                                                                                                                             |
+| `jupyterlab-lsp`, `ty`                              | Language server support and a Python language server                                                                                                                       |
+| `jupyterlab-quickopen`                              | The file index of the [omnibox](../features/omnibox/)                                                                                                                      |
+| `jupyterlab-search-replace`                         | Search and replace in all files of the project. It needs [ripgrep](https://github.com/BurntSushi/ripgrep): conda, Pixi, and the desktop app include it, pip and uv do not. |
+| `jupyterlab-vim`                                    | Vim key bindings, disabled by default                                                                                                                                      |
+| `jupyter-server-mcp`, `jupyterlab-commands-toolkit` | The [MCP server](../agents/mcp/) and its tools                                                                                                                             |
+| Pierre, Cursor, Day, and Night themes               | Light and dark [themes](../features/defaults/#themes)                                                                                                                      |

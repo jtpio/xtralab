@@ -41,6 +41,8 @@ running xtralab server with its folder, URL, MCP URL, and stop command.
 - `stop <folder>` stops only the server of that folder. Other servers continue
   to run.
 - The commands cover xtralab servers only. Other Jupyter servers on the
-  machine are not listed and not stopped, also when they serve the folder.
-- Each stop waits up to 5 seconds for the server to exit, then reports an
-  error if it still runs.
+  machine are not listed and not stopped, also when they serve the folder. The
+  exception is `stop <port>`: it stops the Jupyter server on that port, also when
+  it is not an xtralab server.
+- Each stop waits up to 5 seconds for the server to exit, then ends the process
+  if it still runs (on Windows, it reports an error).

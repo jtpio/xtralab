@@ -33,8 +33,7 @@ change.
          // add an agent
          "id": "aider",
          "label": "Aider",
-         "command": "aider",
-         "promptArgs": []
+         "command": "aider"
        }
      ]
    }
@@ -46,17 +45,17 @@ change.
 
 ## Agent fields
 
-| Field              | Type                    | Description                                                                                                                                                          |
-| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`               | string                  | Required. A built-in id changes that agent. A new id adds an agent.                                                                                                  |
-| `label`            | string                  | The button label. The default for a new id is the id.                                                                                                                |
-| `caption`          | string                  | The button tooltip and the command palette caption.                                                                                                                  |
-| `command`          | string                  | The text typed in the new terminal. Shell aliases work. The default for a new id is the id.                                                                          |
-| `promptArgs`       | string array, or `null` | The arguments between `command` and the quoted prompt. `[]` adds the prompt at the end. `["-i"]` adds `-i` before the prompt. `null` turns off first-prompt support. |
-| `iconSvg`          | string                  | An inline SVG icon. Without it, a new agent gets a terminal icon.                                                                                                    |
-| `rank`             | number                  | The position of the button.                                                                                                                                          |
-| `enabled`          | boolean                 | `false` hides the agent from the launcher and the command palette.                                                                                                   |
-| `requireAvailable` | boolean                 | `true` shows the button only when `command` is on the `PATH`. The default is `true`, and `false` when you change `command`.                                          |
+| Field              | Type                    | Description                                                                                                                                                                                     |
+| ------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`               | string                  | Required. A built-in id changes that agent. A new id adds an agent.                                                                                                                             |
+| `label`            | string                  | The button label. The default for a new id is the id.                                                                                                                                           |
+| `caption`          | string                  | The button tooltip and the caption of the command in the omnibox.                                                                                                                               |
+| `command`          | string                  | The text typed in the new terminal. Shell aliases work. The default for a new id is the id.                                                                                                     |
+| `promptArgs`       | string array, or `null` | The arguments between `command` and the quoted prompt. `[]` adds the prompt at the end. `["-i"]` adds `-i` before the prompt. `null`, the default for a new id, turns off first-prompt support. |
+| `iconSvg`          | string                  | An inline SVG icon, with the `xmlns` attribute. Without `iconSvg`, a new agent gets a terminal icon.                                                                                            |
+| `rank`             | number                  | The position of the button.                                                                                                                                                                     |
+| `enabled`          | boolean                 | `false` hides the agent in all parts of xtralab.                                                                                                                                                |
+| `requireAvailable` | boolean                 | `true` shows the button only when `command` is on the `PATH`. The default is `true`. A built-in agent with a changed `command` always shows.                                                    |
 
 The built-in agent ids are `claude`, `codex`, `antigravity`, `copilot`,
 `goose`, `opencode`, `kiro`, `mistral-vibe`, and `pi`.

@@ -1,8 +1,7 @@
 # Walkthrough recipes
 
 Concrete sequences you can adapt. Each is a list of `execute_command` calls.
-Narrate each step in chat as you run it so the user follows the UI motion. All
-command ids and arguments match the [catalog](commands.md).
+All command ids and arguments match the [catalog](commands.md).
 
 Two house rules run through every recipe: **commands act on the active widget**,
 so open or activate the target first; and **line numbers are illustrative**, so
@@ -49,7 +48,7 @@ real range from the file first.
 
 ````jsonc
 // Step 1: reset clears any prior tour. The editor opens src/index.ts and
-// highlights the array; the step shows prose + an "Open src/index.ts:30" button.
+// highlights the array; the step shows prose + a "src/index.ts:30" button.
 execute_command("jupyterlab-code-walkthrough:add-step", {
   "reset": true,
   "title": "1. The plugin array",
@@ -71,9 +70,9 @@ execute_command("jupyterlab-code-walkthrough:add-step", {
 })
 ````
 
-The panel accumulates all three steps; the user can scroll back and click any
-"Open …" button to revisit that spot. Narrate a single "here's the tour →" in
-chat rather than repeating the whole thing.
+The panel accumulates all three steps; the user can scroll back and click the
+file button of a step to revisit that spot. Narrate a single "here's the tour →"
+in chat rather than repeating the whole thing.
 
 Optionally set a focused stage at the start and restore it at the end:
 
@@ -156,31 +155,6 @@ running code) are in [rich-display.md](rich-display.md).
 
 ## 6. Full tour: one panel, narrated and visualized
 
-The complete "walk me through this module" answer is recipe 2 with a closing
-summary step. Build it entirely in the Walkthrough panel:
-
-1. `jupyterlab-code-walkthrough:add-step` with `reset: true` and step 1 (the
-   entry point, with its `path`/`line`/`endLine`).
-2. A `jupyterlab-code-walkthrough:add-step` call per stop, each with a `body`
-   and the code it is about, so the editor follows full-width and highlights.
-3. A closing `jupyterlab-code-walkthrough:add-step` call that summarizes: a
-   `body` with a Mermaid data-flow diagram, or a `media` Vega-Lite chart of a
-   figure you computed from the source.
-4. Optionally bracket the tour with `application:set-mode`
-   `{ "mode": "single-document" }` at the start and `"multiple-document"` at the
-   end for a focused stage.
-
-The whole tour now lives in one read-only panel beside the code, so a one-line
-"here's the walkthrough →" in chat is all the narration you need.
-
-## Before you start any recipe
-
-Confirm a frontend is connected with a cheap probe:
-
-```jsonc
-list_all_commands(query="docmanager:open")
-```
-
-A normal result means a JupyterLab tab is connected and the recipes will work.
-A `"Command timed out after 10.0 seconds"` error means no frontend is listening:
-ask the user to open or focus their xtralab window, then retry.
+The complete "walk me through this module" answer is recipe 2, with one step per
+stop and a closing step that summarizes: a `body` with a Mermaid data-flow
+diagram, or a `media` Vega-Lite chart of a figure you computed from the source.

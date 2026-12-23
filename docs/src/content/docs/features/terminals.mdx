@@ -64,10 +64,11 @@ These sidebar sections are movable:
 
 </Steps>
 
-In the new panel, you can drag the section header to change the order, and
-select it to collapse the section. To move the section back, right-click it
-and select the original panel. JupyterLab restores the arrangement when you
-reload the page.
+In the new panel, select the section header to collapse the section. To change
+the order, right-click the header, select **Enable Section Reordering**, then
+drag the handle at the left of the header. To move the section back,
+right-click it and select the original panel. JupyterLab restores the
+arrangement when you reload the page.
 
 ### Custom Panel
 
@@ -98,7 +99,10 @@ environment variables in its terminals:
 | `TERM_PROGRAM`         | `iTerm.app` |
 | `TERM_PROGRAM_VERSION` | `3.5.0`     |
 
-With these values, most agents send OSC 9 by default.
+With these values, Claude Code and Codex send OSC 9. Mistral Vibe rings the
+terminal bell. For the other agents, turn on the notifications in the settings
+of the agent, for example with `copilot config beep true` for GitHub Copilot
+CLI.
 
 :::note[Claude Code]
 Claude Code is the reason for these variables. Its default notification

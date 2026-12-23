@@ -34,64 +34,29 @@ Arguments (also discoverable via `list_all_commands(query="jupyterlab-code-walkt
   `split-bottom`, `tab-after`, ...) only to split the document area instead.
 
 It returns a short confirmation string, or an error if the MIME type has no
-renderer.
+renderer. A walkthrough step returns success also when its `media` type has no
+renderer: the step then shows no visual.
 
 ## What renders
 
 These were verified rendering through `jupyterlab-code-walkthrough:show-output`
 in a stock xtralab frontend, with no kernel:
 
-| `mimeType`                         | `data`                | Use it for                                                                                                                                              |
-| ---------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text/markdown`                    | Markdown string       | Explainers. Renders headings, code, lists, math, and **Mermaid** diagrams from a ` ```mermaid ` fenced block.                                           |
-| `application/vnd.vegalite.v5+json` | Vega-Lite spec object | Interactive charts (bars, lines, scatter, ...) with tooltips, zoom, and an export menu. The best chart option: you emit a JSON spec, no library needed. |
-| `text/html`                        | HTML string           | Arbitrary formatted content and simple tables. Scripts in the HTML are sanitized away, so use this for markup, not for JS widgets.                      |
-| `image/svg+xml`                    | SVG string            | Vector diagrams you draw or generate.                                                                                                                   |
-| `image/png`                        | base64 PNG string     | A raster image you already have.                                                                                                                        |
+| `mimeType`                         | `data`                | Use it for                                                                                                                                                                                                        |
+| ---------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text/markdown`                    | Markdown string       | Explainers. Renders headings, code, lists, math, and **Mermaid** diagrams from a ` ```mermaid ` fenced block.                                                                                                     |
+| `application/vnd.vegalite.v5+json` | Vega-Lite spec object | Charts (bars, lines, scatter, ...) with an export menu. The best chart option: you emit a JSON spec, no library needed. For tooltips, set `"mark": { "type": "bar", "tooltip": true }`.                           |
+| `text/html`                        | HTML string           | Arbitrary formatted content and simple tables. Scripts in the HTML **run in the JupyterLab page**, also from raw HTML in Markdown, so show only HTML that you wrote, never HTML copied from a file or a web page. |
+| `image/svg+xml`                    | SVG string            | Vector diagrams you draw or generate.                                                                                                                                                                             |
+| `image/png`                        | base64 PNG string     | A raster image you already have.                                                                                                                                                                                  |
 
-For a chart, prefer **Vega-Lite**: you write the spec as JSON (which a coding
-agent does well), it renders interactively, and it needs nothing installed in
-any kernel. For a flow/structure diagram, prefer **Mermaid inside a
-`text/markdown` payload**. For prose with emphasis and code, use
+For a chart, prefer **Vega-Lite**: you write the spec as JSON, and it needs
+nothing installed in any kernel. For a flow/structure diagram, prefer **Mermaid
+inside a `text/markdown` payload**. For prose with emphasis and code, use
 `text/markdown`.
 
-## Example: a chart of something you computed
-
-The agent computes the value from the source it just read, then emits a
-Vega-Lite spec. For example, to chart how many plugins `src/index.ts` registers,
-count the array entries, **expanding any spread entries** (an entry like
-`...gitPlugins` is itself an array of several plugins, so it counts as more than
-one). Then:
-
-```jsonc
-execute_command("jupyterlab-code-walkthrough:show-output", {
-  "mimeType": "application/vnd.vegalite.v5+json",
-  "label": "Plugins by kind",
-  "data": {
-    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-    "data": { "values": [
-      { "kind": "editor", "n": 5 },
-      { "kind": "git", "n": 4 },
-      { "kind": "agent", "n": 3 }
-    ] },
-    "mark": "bar",
-    "encoding": {
-      "x": { "field": "kind", "type": "nominal" },
-      "y": { "field": "n", "type": "quantitative" }
-    }
-  }
-})
-```
-
-## Example: an explainer with a diagram
-
-````jsonc
-execute_command("jupyterlab-code-walkthrough:show-output", {
-  "mimeType": "text/markdown",
-  "label": "How plugins load",
-  "data": "# Plugin loading\n\n`src/index.ts` exports an **array**; JupyterLab activates each plugin independently.\n\n```mermaid\ngraph TD;\n  index[\"src/index.ts\"] --> arr[\"plugins array\"];\n  arr --> a[\"plugin A\"];\n  arr --> b[\"plugin B\"];\n```\n"
-})
-````
+Examples: [an explainer with a diagram](recipes.md#4-an-explainer-panel-beside-the-code)
+and [a chart](recipes.md#5-a-chart-beside-the-code).
 
 ## When you actually need a kernel
 
@@ -104,9 +69,10 @@ data), that needs a kernel, and the path is to author a notebook and run it:
    resolved relative to the server root, not your shell's cwd).
 2. Open it with a kernel preference so no dialog blocks the bridge:
    `docmanager:open` `{ "path": "tour.ipynb", "kernelPreference": { "name": "python3", "autoStartDefault": true, "shouldStart": true }, "options": { "mode": "split-right" } }`.
-   With `shouldStart` + `autoStartDefault` the kernel attaches immediately, so
-   calling `notebook:run-all-cells` right after is safe (execution queues until
-   the kernel is ready).
+   With `shouldStart` + `autoStartDefault` the kernel starts with no dialog. The
+   command returns before the notebook is loaded, so wait two seconds before the
+   next step: too early, `notebook:run-all-cells` runs no cell, or only the first
+   ones, and still returns `success: true`.
 3. `execute_command("notebook:run-all-cells")`.
 
 Caveats that make this the fallback, not the default:
@@ -114,12 +80,21 @@ Caveats that make this the fallback, not the default:
 - The **shipped xtralab kernel is minimal** (only `ipykernel` and
   `matplotlib_inline`); matplotlib, pandas, numpy, and altair are **not**
   guaranteed to be installed. A chart attempt can fail with
-  `ModuleNotFoundError`. Probe with a `try`/`except` import first, or install
-  what you need from a terminal when the user agrees.
-- matplotlib renders as a static `image/png`; **plotly and bokeh render nothing**
-  unless their JupyterLab renderer extensions are installed.
-- It leaves a notebook file on disk; delete it afterward unless the user wants
-  to keep it.
+  `ModuleNotFoundError`. Probe with a `try`/`except` import first. When
+  the user agrees, install what you need, together with `ipykernel`, in the
+  `.venv` of the root folder of the server, for example with
+  `uv pip install --python .venv ipykernel matplotlib` (after `uv venv`, if
+  there is no `.venv`). Then run the code in a new notebook: its `python3`
+  kernel runs there. A notebook that already had a kernel keeps the old one,
+  also after you open it again or restart the kernel.
+- matplotlib renders as a static `image/png`, and bokeh renders after
+  `output_notebook()`. **plotly renders nothing** when only the `.venv` has it:
+  install `nbformat` too, and set `plotly.io.renderers.default = "notebook"`
+  before `fig.show()`.
+- It leaves a notebook file on disk; delete it afterward with
+  `docmanager:delete-file` `{ path }`, unless the user wants to keep it. The
+  command also closes the tab and stops the kernel. If you delete only the file,
+  the open tab can save it again.
 
 Because of all this, reach for `jupyterlab-code-walkthrough:show-output` first.
 Drop to a notebook only when you must run code to get the result.

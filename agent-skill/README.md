@@ -27,7 +27,7 @@ agent-skill/
     ├── customize-jupyterlab/
     │   ├── SKILL.md                    # configure JupyterLab from plain English
     │   └── references/
-    │       ├── config-paths.md         # where configs live, decision tree
+    │       ├── config-paths.md         # where configs live, for each environment
     │       ├── recipes.md              # cookbook of common requests
     │       ├── known-plugin-ids.md     # commonly-toggled plugin IDs
     │       └── adhoc-extensions.md     # ship a labextension without a build
@@ -36,7 +36,7 @@ agent-skill/
         └── references/
             ├── commands.md             # curated MCP command catalog
             ├── recipes.md              # open/highlight/visualize sequences
-            └── rich-display.md         # charts and plots via the kernel
+            └── rich-display.md         # charts, diagrams, and tables without a kernel
 ```
 
 ## Install
@@ -50,7 +50,7 @@ claude plugin marketplace add jtpio/xtralab
 claude plugin install xtralab@xtralab
 ```
 
-The first command registers this repo as a marketplace; the second installs the `xtralab` plugin from it. Inside Claude Code, the same commands are `/plugin marketplace add jtpio/xtralab` and `/plugin install xtralab@xtralab`. Updates land via `claude plugin marketplace update xtralab`.
+The first command registers this repo as a marketplace; the second installs the `xtralab` plugin from it. Inside Claude Code, the same commands are `/plugin marketplace add jtpio/xtralab` and `/plugin install xtralab@xtralab`. To update, run `claude plugin marketplace update xtralab`, then `claude plugin update xtralab@xtralab`, and restart Claude Code.
 
 The plugin starts the MCP proxy with `uvx --from jupyter-server-mcp jupyter-server-mcp-proxy`, so [uv](https://docs.astral.sh/uv/) must be installed. The proxy connects to the xtralab server whose folder contains the folder of the session, and to no other server. See [Connect agents with MCP](https://jtpio.github.io/xtralab/agents/mcp/).
 
@@ -75,7 +75,7 @@ These two agents start the MCP proxy in the plugin folder, not in the folder of 
 | Desktop app (xtralab terminal) | Works       | Works              | Not found |
 | Browser tab                    | Works       | Not found          | Not found |
 
-In the desktop app, Copilot gets the URL of the server from the environment of the xtralab terminal. In a browser tab, `JUPYTER_SERVER_MCP_URL=<url> copilot` does the same; `xtralab list` prints the URL. When the plugin cannot find the server, register the proxy with the `mcp add` command of the agent instead: see [Connect agents with MCP](https://jtpio.github.io/xtralab/agents/mcp/).
+In the desktop app, Copilot gets the URL of the server from the environment of the xtralab terminal. In a browser tab, `JUPYTER_SERVER_MCP_URL=<url> copilot` does the same; `uvx xtralab list` shows this URL on the **MCP** line. When the plugin cannot find the server, register the proxy with the `mcp add` command of the agent instead: see [Connect agents with MCP](https://jtpio.github.io/xtralab/agents/mcp/).
 
 ### Claude Code (no install, one command — for testing)
 
@@ -132,29 +132,29 @@ ln -s ../../agent-skill/skills/guided-code-walkthrough .agents/skills/guided-cod
 
 **open.** After install, `/xtralab:open [folder]` (or a request such as "open xtralab in this worktree") runs `uvx xtralab open <folder>`, which:
 
-- Starts an xtralab server for the folder, detached from the agent session, so the server outlives it. The first run downloads xtralab into the uv cache; later runs reuse that environment. `uvx xtralab@latest open <folder>` updates xtralab first.
+- Starts an xtralab server for the folder, detached from the agent session, so the server outlives it. The first run downloads xtralab into the uv cache; later runs reuse that environment. `uvx xtralab@latest open <folder>` updates xtralab first; a server that already runs keeps its version until you stop it.
 - Reuses the server that already serves the folder instead of starting a second one.
-- Waits for the server, then prints its URL with the folder, the log file, and the `uvx xtralab stop <port>` command. The server opens the browser tab itself.
+- Waits for the server, then prints its URL with the folder, the log file, and the `uvx xtralab stop <port>` command. A new server opens the browser tab itself; a reused one opens no tab.
 - Keeps settings in the xtralab config folder (the same one as the desktop app), not in `~/.jupyter`.
 
 Try it after install: `/xtralab:open .` in any project, or "start xtralab in the worktree you just created".
 
-**stop.** `/xtralab:stop [folder]` (or "stop xtralab for this worktree") runs `uvx xtralab stop <folder>`, which finds the server by its root folder and shuts it down. A port works too: `uvx xtralab stop 8888`. Other servers keep running. "Which xtralab servers are running?" runs `uvx xtralab list`, and "stop all xtralab servers" runs `uvx xtralab stop --all`. The commands cover xtralab servers only.
+**stop.** `/xtralab:stop [folder]` (or "stop xtralab for this worktree") runs `uvx xtralab stop <folder>`, which finds the server by its root folder and shuts it down. A port works too: `uvx xtralab stop 8888`. Other servers keep running. "Which xtralab servers are running?" runs `uvx xtralab list`, and "stop all xtralab servers" runs `uvx xtralab stop --all`. The commands cover xtralab servers only, but `stop <port>` stops any Jupyter server on that port.
 
 **customize-jupyterlab.** After install, the agent will:
 
 - Run `jupyter --paths` before touching anything, to find the right writable config directory.
-- Never edit files inside a venv / installed package.
+- Never edit the files that a package installed.
 - Pick the right config surface (`page_config.d/`, `default_setting_overrides.d/`, `jupyter_server_config.d/`, or `lab/user-settings/`) for the request type.
 - Write a minimal JSON snippet at `99-*.json` rather than overwriting shipped files.
-- Tell the user to restart JupyterLab (or quit-and-relaunch the xtralab desktop app) to pick up changes.
+- Tell the user to refresh the page or restart JupyterLab (or quit-and-relaunch the xtralab desktop app) to pick up changes.
 - Map xtralab-specific knobs (`jupyterlab-coding-agents:agent-registry`, `xtralab-layout:sidebar`) to their dedicated settings instead of blunt plugin-disable.
 
 Try it after install: open a project and ask "change my JupyterLab theme to dark" or "hide the status bar by default".
 
 **guided-code-walkthrough.** After install, the agent will:
 
-- Drive the running app through the `jupyter` MCP server, using only `list_all_commands` and `execute_command` (no edits on disk except notebooks it authors).
+- Drive the running app through the `jupyter` MCP server, using only `list_all_commands` and `execute_command` (no edits on disk except the notebooks it authors and the theme that it sets).
 - Reach for a curated subset of the 480+ frontend commands rather than scanning them all, so it acts precisely.
 - Build a read-only **Walkthrough panel** in the side area with `jupyterlab-code-walkthrough:add-step`: each step carries prose, an optional embedded visual, and an optional code reference that opens the file full-width (no editor split) and highlights it. The tour persists beside the code so the user reads at their own pace instead of chasing the chat.
 - Open files and paint a persistent line-range highlight with `jupyterlab-code-walkthrough:highlight-lines` (clearing with `jupyterlab-code-walkthrough:clear-highlights`).
@@ -169,24 +169,24 @@ This skill assumes the `jupyter` MCP server is registered with the agent and a J
 
 The skill is open-standard SKILL.md, so any of these channels work:
 
-| Channel                                                       | How                                                                                                                   | Audience                                 |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **Agent Skills marketplace** ([skills.sh](https://skills.sh)) | submit each skill directory as a public skill; users install with `npx skills add`                                    | any skills-compatible agent              |
-| **Claude Code community marketplace**                         | submit this directory as a plugin via [claude.ai/settings/plugins/submit](https://claude.ai/settings/plugins/submit)  | Claude Code users                        |
-| **Codex plugin marketplace**                                  | `plugin.json` follows the Agent Plugins format that Codex CLI reads; add the repo with `codex plugin marketplace add` | Codex CLI users                          |
-| **As part of xtralab pip release**                            | exclude from the published wheel (skill is not Python code); document the manual install path in xtralab's README     | xtralab installers who also use an agent |
-| **As a separate Git repo** (`xtralab-skills`)                 | move this directory out into its own repo for cleaner versioning                                                      | all of the above                         |
+| Channel                                                       | How                                                                                                                                | Audience                                 |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| **Agent Skills marketplace** ([skills.sh](https://skills.sh)) | no submission: users install with `npx skills add jtpio/xtralab`, and skills.sh then lists the skills                              | any skills-compatible agent              |
+| **Anthropic's plugin directory**                              | submit this directory as a plugin in the developer portal: see [Publish a plugin](https://code.claude.com/docs/en/plugins/publish) | claude.ai, Cowork, and Claude Code users |
+| **Codex plugin marketplace**                                  | `plugin.json` follows the Agent Plugins format that Codex CLI reads; add the repo with `codex plugin marketplace add`              | Codex CLI users                          |
+| **As part of xtralab pip release**                            | exclude from the published wheel (skill is not Python code); document the manual install path in xtralab's README                  | xtralab installers who also use an agent |
+| **As a separate Git repo** (`xtralab-skills`)                 | move this directory out into its own repo for cleaner versioning                                                                   | all of the above                         |
 
 A reasonable order of operations:
 
 1. Iterate on the SKILL.md content here, where it's adjacent to the code it describes.
-2. Submit to the Agent Skills marketplace first (one submission covers every cross-agent client).
-3. If Claude Code's namespaced plugin install (`/plugin install ...`) becomes the dominant install path for xtralab users, add a marketplace listing in `claude-plugins-community`.
+2. Announce `npx skills add jtpio/xtralab` first (one command covers every cross-agent client).
+3. If Claude Code's namespaced plugin install (`/plugin install ...`) becomes the dominant install path for xtralab users, submit the plugin to Anthropic's directory.
 4. Consider splitting into its own repo once the skill stabilizes — the plugin manifest already declares `version`, so independent releases just need a separate tag stream.
 
 ## Notes on content
 
-- The plugin version is in `plugin.json` and in `.claude-plugin/plugin.json`. Keep the two values the same.
+- The plugin version is in `plugin.json` and in `.claude-plugin/plugin.json`. Keep the two values the same, and raise them with each change of the skills: an installed plugin does not update while the version is the same.
 - `SKILL.md` is intentionally short. Detail lives in `references/*.md` so the agent only loads what it needs.
 - Recipes prefer xtralab-native settings (`xtralab-layout:sidebar`, `jupyterlab-coding-agents:agent-registry`) when they exist, and fall back to upstream JupyterLab plugin IDs otherwise.
 - The customize-jupyterlab recipes match xtralab's _shipped_ defaults: if you change `page_config.d/00-xtralab.json` or a file in `default_setting_overrides.d/` in this repo, update [`recipes.md`](skills/customize-jupyterlab/references/recipes.md) and [`known-plugin-ids.md`](skills/customize-jupyterlab/references/known-plugin-ids.md) in the same change.

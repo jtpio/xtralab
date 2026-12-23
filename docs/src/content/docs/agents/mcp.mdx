@@ -79,13 +79,15 @@ Use this procedure for the other agents, or when uv is not installed.
      </TabItem>
    </Tabs>
 
-3. Start a new agent session. The agent loads the `jupyter` server when the
-   session starts.
+3. Start a new agent session in an xtralab terminal. The agent loads the
+   `jupyter` server when the session starts.
 
 </Steps>
 
 Register the server one time for each agent. The registration continues to
-work after JupyterLab restarts.
+work after JupyterLab restarts. Codex and Copilot use it in all folders. Claude
+Code uses it only in the project folder where you ran the command: to use it in
+all folders, add `--scope user` after `claude mcp add`.
 
 The [launcher](../../features/launcher/#connect-agents-to-jupyterlab) shows
 the same commands for the installed agents, with a **Copy** button.
@@ -93,7 +95,8 @@ the same commands for the installed agents, with a **Copy** button.
 :::note
 Run the command in an xtralab terminal. The `jupyter-server-mcp-proxy` command
 then gets the environment of the server and finds the running server. You do
-not need to give a port.
+not need to give a port. In the desktop app, Codex and Mistral Vibe need
+[one more setting](#codex-and-mistral-vibe-in-the-desktop-app).
 :::
 
 :::caution
@@ -103,11 +106,35 @@ together. With the two together, the agent gets each tool two times.
 
 ## Other agents
 
-Goose, OpenCode, Kiro, Mistral Vibe, and Antigravity do not have an
-`mcp add` command. Add a stdio MCP server to the configuration of the agent,
-with the command `jupyter-server-mcp-proxy`. See the
+| Agent        | Command                                                                             |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Antigravity  | `agy mcp add jupyter -- jupyter-server-mcp-proxy`                                   |
+| OpenCode     | `opencode mcp add jupyter --global -- jupyter-server-mcp-proxy`                     |
+| Kiro CLI     | `kiro-cli mcp add --name jupyter --command jupyter-server-mcp-proxy --scope global` |
+| Mistral Vibe | `vibe mcp add jupyter --transport stdio --command jupyter-server-mcp-proxy`         |
+| Pi           | `pi mcp add jupyter -- jupyter-server-mcp-proxy`                                    |
+
+OpenCode 1 does not have the `--global` option: leave it out there.
+
+For Goose, run `goose configure` and add a command-line extension with the
+command `jupyter-server-mcp-proxy`. See the
 [`jupyter-server-mcp` README](https://github.com/jupyter-ai-contrib/jupyter-server-mcp)
 for other clients.
+
+## Codex and Mistral Vibe in the desktop app
+
+These two agents do not pass the environment of the terminal to the
+`jupyter-server-mcp-proxy` command. In the desktop app, the command thus does
+not find the server without this setting:
+
+- Codex: add `env_vars = ["JUPYTER_SERVER_MCP_URL"]` to the
+  `[mcp_servers.jupyter]` table of `~/.codex/config.toml`.
+- Mistral Vibe: register the server with this command, in an xtralab terminal of
+  the desktop app. The registration then works only in the desktop app.
+
+  ```bash
+  vibe mcp add jupyter --transport stdio --command jupyter-server-mcp-proxy --env JUPYTER_RUNTIME_DIR="$JUPYTER_RUNTIME_DIR"
+  ```
 
 ## Tools
 
